@@ -1,3 +1,55 @@
+
+.footerButton .sapMBtnInner {
+   border: 1px solid #010b14e7 !important;
+   background: #FFFFFF !important;
+   color: #010b14e7 !important;
+   border-radius: 4px !important;
+   padding: 0.55rem 1.8rem !important;
+   display: inline-flex !important;
+   align-items: center !important;
+   justify-content: center !important;
+   font-size: 0.9rem !important;
+   font-weight: 500 !important;
+}
+/* Hover effect */
+.footerButton .sapMBtnInner:hover {
+   background: #E8F3FD !important;
+}
+/* Fix default UI5 spacing */
+.footerButton {
+   margin-left: 0.75rem !important;
+}
+/* Browse button matches same shape */
+.browseButton .sapMBtnInner {
+   border: 1px solid #0A6ED1 !important;
+   border-radius: 4px !important;
+   color: #0A6ED1 !important;
+   background: #FFFFFF !important;
+}
+.browseButton .sapMBtnInner:hover {
+   background: #E8F3FD !important;
+}
+ 
+/* Browse button outline style */
+
+.browseButton .sapMBtnInner {
+
+    border: 1px solid #0A6ED1 !important;
+
+    background: white !important;
+
+    color: #0A6ED1 !important;
+
+    border-radius: 4px !important;
+
+}
+
+.browseButton .sapMBtnInner:hover {
+
+    background: #E8F3FD !important;
+
+}
+ 
 .customHeaderBox {
    background-color: white;
    padding: 1.5rem 2rem;
@@ -169,7 +221,7 @@
 .uploaderLabel {
  margin-top: 0;
  margin-bottom: 0.25rem;
- margin-right: 2rem;
+ margin-right: 8rem;
 }
 .uploaderField {
  margin-bottom: 1rem;

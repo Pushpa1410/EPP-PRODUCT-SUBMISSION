@@ -35,11 +35,11 @@
 <Text text=" &#160;Once complete, return here and upload your Excel file. The system will validate your data and display any issues to correct before submission."/>
 </HBox>
 <HBox class="rowLine" alignItems="Center">
-<Label text="Upload Excel file" class="uploaderLabel"/>
+<Label text="Upload file" class="uploaderLabel"/>
 <u:FileUploader
        id="excelUploader"
        name="excelFile"
-       placeholder="Browse or drop Excel file here"
+       placeholder="Browse or drop a file"
        buttonText="Browse..."
        width="420px"
        fileType="xlsx,xls"
@@ -53,8 +53,8 @@
 </VBox>
 <Toolbar class="footerBar" design="Transparent" width="100%">
 <ToolbarSpacer/>
-<Button text="Back" press=".onBackPress" class="footerButton"/>
-<Button text="Continue" type="Emphasized" press=".onUploadPress" class="footerButton"/>
+<Button text="Back" type="Transparent" press=".onBackPress" class="footerButton"/>
+<Button text="Continue" type="Transparent" press=".onUploadPress" class="footerButton"/>
 </Toolbar>
 </VBox>
 </f:content>
