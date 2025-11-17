@@ -1,0 +1,193 @@
+.customHeaderBox {
+   background-color: white;
+   padding: 1.5rem 2rem;
+   border-bottom: 1px solid #dcdcdc;
+}
+.boldTitle {
+    font-weight: 700 !important;
+}
+.instructionLine {
+   display: flex;
+   align-items: flex-start;
+   margin-bottom: 0.8rem;
+}
+.instructionNumber {
+   font-weight: 700;
+   margin-right: 0.5rem;
+}
+.instructionBold {
+   font-weight: 700;
+   margin-right: 0.4rem;
+}
+.instructionBold {
+   font-weight: 700;
+   white-space: nowrap;          
+}
+.instructionText {
+   flex: 1;                      
+   white-space: normal;
+}
+.instructionLine .sapMText {
+   margin: 0;
+   padding: 0;
+}
+.topHeaderBox {
+   background-color: #ffffff;
+   padding: 1.5rem 2rem;
+   width: 100%;
+   border-bottom: 1px solid #dcdcdc;  
+}
+.topHeaderTitle {
+   font-size: 1.8rem;
+   font-weight: 600;
+}
+.pageContent {
+   padding: 1.5rem 2rem; 
+}
+.sectionTitle {
+   font-size: 2rem !important;
+   font-weight: 700;
+   margin-bottom: 1rem;
+}
+.headerBar {
+   background-color: #f7f7f7;      
+   padding: 1rem 2rem;
+   border-bottom: 1px solid #d0d0d0; 
+   margin-bottom: 1.5rem;
+}
+
+.headerTitle {
+   font-size: 1.6rem;
+   font-weight: 600;
+}
+.pageWrapper {
+   width: 100%;
+}
+.bodyContent {
+   margin: 0 2rem;
+}
+.sectionTitle {
+   font-size: 1.3rem;
+   font-weight: 600;
+   margin-bottom: 1rem;
+}
+.mainHeaderBox {
+   background-color: #ffffff;
+   padding: 1.5rem 2rem;
+   margin: 1rem;
+   border-radius: 8px;
+   box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.mainTitle {
+   font-size: 1.8rem;
+   font-weight: bold;
+}
+.pageWrapper {
+   width: 100%;
+}
+.pageContent {
+   margin: 1rem 2rem;
+}
+.sectionTitle {
+   font-size: 1.3rem;
+   font-weight: 600;
+   margin-bottom: 1rem;
+}
+
+.mainHeaderBox {
+   background-color: #ffffff;
+   padding: 1.5rem 2rem;
+   margin: 1rem;
+   border-radius: 8px;
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.mainTitle {
+   font-size: 1.8rem;
+   font-weight: bold;
+}
+.pageContent {
+   margin: 1rem 2rem; 
+}
+.sectionTitle {
+   font-size: 1.3rem;
+   font-weight: 600;
+   margin-bottom: 1rem;
+}
+.pageWhiteBox {
+   background-color: white;
+   padding: 2rem;
+   margin: 1rem;
+   border-radius: 8px;
+}
+.mainPageTitle {
+   font-size: 1.8rem;
+   font-weight: bold;
+   margin-bottom: 1.5rem;
+}
+.sectionTitle {
+   font-size: 1.3rem;
+   font-weight: 600;
+   margin-bottom: 1rem;
+}
+.instructionsBox {
+   margin-top: 1rem;
+}
+.pageContentBox {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: flex-start;
+ padding-top: 1rem;
+ width: 100%;
+}
+.sectionHeader {
+ width: 100%;
+ margin-bottom: 1rem;
+ padding-bottom: 0.25rem;
+}
+.sectionSubTitle {
+ text-align: left;
+ font-size: 1.25rem;
+ font-weight: 600;
+ color: #000;
+}
+.instructionCard {
+ background-color: #ffffff;
+ border-radius: 6px;
+ box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+ padding: 1.5rem 2rem;
+ margin-bottom: 1.5rem;
+ width: 80%;
+}
+.rowLine {
+ margin: 0.5rem 0;
+ line-height: 1.5;
+}
+.inlineLink {
+ margin: 0 0.25rem;
+}
+.uploaderLabel {
+ margin-top: 0;
+ margin-bottom: 0.25rem;
+ margin-right: 2rem;
+}
+.uploaderField {
+ margin-bottom: 1rem;
+ display: inline-block;
+}
+.footerBar {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.sapFDynamicPageFooter {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-top: none !important;
+}
+.sapFDynamicPageContentWrapper {
+    background: transparent !important;
+}
+.footerBar {
+    padding: 0 2rem !important;
+}

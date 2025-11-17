@@ -1,0 +1,91 @@
+{
+  "_version": "1.32.0",
+  "sap.app": {
+    "id": "product.submission.ui",
+    "type": "application",
+    "title": "Product Submission Dashboard"
+  },
+
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "product.submission.ui.view.Bulk",
+      "type": "XML",
+      "id":"appView"
+    },
+   
+		"dependencies": {
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.f": {},
+				"sap.ui.layout": {}
+			}
+		},
+     "preload":{
+"enabled": false
+    },
+		"config": {
+			"sample": {
+				"stretch": true,
+				"files": [
+					"controller/Bulk.controller.js",
+					"view/Bulk.view.xml",
+					"manifest.json"
+				]
+			}
+		},
+    "resources":{
+      "css":[
+        {
+          "uri":"css/style.css"
+        }
+      ]
+    },
+    "routing":{
+      "config":{
+        "routerClass":"sap.m.routing.Router",
+        "viewPath":"product.submission.ui.view",
+        "controlId":"app",
+        "controlAggregation":"pages",
+        "transition":"slide",
+        "async":true
+      },
+ "routes": [
+ 
+ {
+   "pattern": "bulk",
+   "name": "bulk",
+   "target": "bulk"
+ }
+],
+"targets": {
+
+ "bulk": {
+   "viewName": "Bulk",
+   "viewId": "bulkView",
+   "viewLevel": 1
+ }
+}
+},
+   
+    "models": {
+ "": {
+   "type": "sap.ui.model.json.JSONModel",
+   "settings": {
+     "data": "/mockdata/products.json"
+   }
+ }
+},
+    "dataSources": {
+      "mainService": {
+        "uri": "",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  }
+}
+
+	
