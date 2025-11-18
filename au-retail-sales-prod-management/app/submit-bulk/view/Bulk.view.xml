@@ -20,7 +20,7 @@
 <HBox class="rowLine">
 <Text class="boldTitle"  text="1. Download the Excel template —"/>
 <Link text="This file"
-             href="./template/BulkUploadTemplate.xlsx"
+             href="./template/EDG_SupplierMassSubmissionTemplate.xlsx"
              target="_blank"
              class="inlineLink"/>
 <Text text=" includes all required fields and built-in validation rules to help prevent errors."/>
