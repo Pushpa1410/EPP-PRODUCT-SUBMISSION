@@ -67,79 +67,54 @@ sap.ui.define([
 // },
 
 onFileChange: function (oEvent) {
-
-    const file = oEvent.getParameter("files")[0];
-
-    if (!file) {
-
-        MessageToast.show("No file selected.");
-
-        return;
-
-    }
-
-    // Store raw file object
-
-    const oModel = this.getView().getModel("uploadModel");
-
-    oModel.setProperty("/file", file);
-
-    oModel.setProperty("/fileName", file.name);
-
-    MessageToast.show("Selected file: " + file.name);
-
+   const file = oEvent.getParameter("files")[0];
+   if (!file) {
+       MessageToast.show("No file selected.");
+       return;
+   }
+   const ext = file.name.split(".").pop().toLowerCase();
+   if (ext !== "xlsx") {
+       MessageBox.error("Invalid file type. Please upload a .xlsx Excel file.");
+       this.byId("fileUploader").clear();
+       return;
+   }
+   const sizeMB = file.size / (1024 * 1024);
+   if (sizeMB > 5) {
+       MessageBox.error("File too large. Maximum allowed size is 5MB.");
+       this.byId("fileUploader").clear();
+       return;
+   }
+   const oModel = this.getView().getModel("uploadModel");
+   oModel.setProperty("/file", file);
+   oModel.setProperty("/fileName", file.name);
+   MessageToast.show("Selected file: " + file.name);
 },
- 
 onUploadPress: async function () {
-
-    const oModel = this.getView().getModel("uploadModel");
-
-    const file = oModel.getProperty("/file");
-
-    const fileName = oModel.getProperty("/fileName");
-
-    if (!file) {
-
-        MessageToast.show("Please select an Excel file first.");
-
-        return;
-
-    }
-
-    const formData = new FormData();
-
-    formData.append("file", file, fileName);   // MUST be named "file"
-
-    MessageToast.show("Uploading...");
-
-    try {
-
-        const response = await fetch("/odata/v4/upload/uploadBulk", {
-
-            method: "POST",
-
-            body: formData        // DO NOT set headers manually
-
-        });
-
-        const result = await response.json();
-
-        if (response.ok) {
-
-            MessageBox.success("Uploaded: " + result.success + " rows");
-
-        } else {
-
-            MessageBox.error("Upload failed: " + JSON.stringify(result.error || result));
-
-        }
-
-    } catch (err) {
-
-        MessageBox.error("Unexpected error: " + err.message);
-
-    }
-
+   const oModel = this.getView().getModel("uploadModel");
+   const file = oModel.getProperty("/file");
+   const fileName = oModel.getProperty("/fileName");
+   if (!file) {
+       MessageToast.show("Please select an Excel file first.");
+       return;
+   }
+   const formData = new FormData();
+   formData.append("file", file, fileName);
+   MessageToast.show("Uploading...");
+   try {
+       const response = await fetch("/odata/v4/upload/uploadBulk", {
+           method: "POST",
+           body: formData,  
+           credentials:"include"  
+       });
+       const result = await response.json();
+       if (response.ok) {
+           MessageBox.success("Uploaded successfully. Rows: " + result.success);
+       } else {
+           MessageBox.error("Upload failed: " + JSON.stringify(result.error || result));
+       }
+   } catch (err) {
+       MessageBox.error("Unexpected error: " + err.message);
+   }
 },
    onUploadComplete: function () {
      MessageToast.show("File upload complete.");
