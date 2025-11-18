@@ -80,48 +80,50 @@ entity Products {
  productDescription : String;
  productHasGtin    : Boolean;
  productNumber     : Integer;
- promoDetails : String;
- promoFreq : String;
- segment: String;
- smarticle: Integer;
- stateOrigin : String;
- stdDrinks : Integer;
- subCategory : String;
- supplierRefCode: String;
- tiPalletConfig : Integer;
- volume : Decimal;
- volumeUoM : String;
- wineRegion: String;
- wineSubRegion: String;
- wineVarietal : String;
- wineVintage  : String;
+ promoDetails      : String;
+ promoFreq         : String;
+ segment           : String;
+ smarticle         : Integer;
+ stateOrigin       : String;
+ stdDrinks         : Integer;
+ subCategory       : String;
+ supplierRefCode   : String;
+ tiPalletConfig    : Integer;
+ volume            : Decimal;
+ volumeUoM         : String;
+ wineRegion        : String;
+ wineSubRegion     : String;
+ wineVarietal      : String;
+ wineVintage       : String;
 }
 
 entity CostDetails {
- key submissionID : String;
- key stateID      : String;
- submission       : Association to Submissions;
- deferredDeal     : Decimal;
- deferredDealPer  : Decimal;
- firstCostPrice   : Decimal(10,2);
- freightValue     : Decimal(10,2);
- freightValuePer  : Decimal;
- miscChangeValue   : Decimal(10,2);
- miscChargeValuePer : String;
- miscDealVal     :  Decimal;
- miscDealValPer    :  Decimal;
- offInvoiceDealVal       : Decimal;
- offInvoiceDealValPer    : String;
- state            : String;
+ key submissionID   : String;
+ key stateID          : String;
+ costState            : String;
+ submission           : Association to Submissions;
+ deferredDeal         : Decimal;
+ deferredDealPer      : Decimal;
+ firstCostPrice       : Decimal(10,2);
+ freightValue         : Decimal(10,2);
+ freightValuePer      : Decimal;
+ miscChangeValue      : Decimal(10,2);
+ miscChargeValuePer   : String;
+ miscDealVal          :  Decimal;
+ miscDealValPer       :  Decimal;
+ offInvoiceDealVal    : Decimal;
+ offInvoiceDealValPer : String;
+
 }
 
 entity CDSDetails {
- key submissionID : String;
- submission       : Association to Submissions;
- cdsActDsSupplied    : Decimal;
- cdsActSalesOrg      : String;
+ key submissionID   : String;
+ submission         : Association to Submissions;
+ cdsActDsSupplied   : Decimal;
+ cdsActSalesOrg     : String;
  cdsRegNumber       : String;
- cdsServiceCost      : Decimal(10,2);
+ cdsServiceCost     : Decimal(10,2);
+ cdsState           : String;
 }
 
 entity PackSizes {
