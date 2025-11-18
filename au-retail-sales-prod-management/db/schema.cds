@@ -6,10 +6,11 @@ entity Suppliers {
  description    : String;
  supplierNumber : Integer;
  subRange       : String;
- contacts       : Composition of many Contacts;
+ contacts       : Composition of many Contacts on contacts.contact =$self;
 }
 entity Contacts {
  key contactID  : String;
+ contact        : Association to Suppliers;
  key supplierID : String;
  countryCode    : String;
  email          : String;
@@ -41,18 +42,18 @@ entity Submissions {
  unitsStoreWeekBWS       : Integer;
  unitsStoreWeekDM      : Integer;
  // 1:n added
- products             : Composition of many Products;
- costDetails          : Composition of many CostDetails;
- cdsDetails           : Composition of many CDSDetails;
- packSizes            : Composition of many PackSizes;
- attachments          : Composition of many Attachments;
- internalNotes        : Composition of many SubmissionInternalNotes;
- externalNotes        : Composition of many SubmissionExternalNotes;
+ products             : Composition of many Products on products.submission =$self;
+costDetails : Composition of many CostDetails on costDetails.submission = $self;
+cdsDetails : Composition of many CDSDetails on cdsDetails.submission = $self;
+packSizes : Composition of many PackSizes on packSizes.submission = $self;
+attachments : Composition of many Attachments on attachments.submission = $self;
+internalNotes : Composition of many SubmissionInternalNotes on internalNotes.submission = $self;
+externalNotes : Composition of many SubmissionExternalNotes on externalNotes.submission = $self;
 }
 
 entity Products {
  key ID           : UUID;
- parent           : Association to Submissions;
+ submission       : Association to Submissions;
  alcoholvolume    : Double;
  category         : String;
  cdsApplicable    : Boolean;
@@ -99,6 +100,7 @@ entity Products {
 entity CostDetails {
  key submissionID : String;
  key stateID      : String;
+ submission       : Association to Submissions;
  deferredDeal     : Decimal;
  deferredDealPer  : Decimal;
  firstCostPrice   : Decimal(10,2);
@@ -115,6 +117,7 @@ entity CostDetails {
 
 entity CDSDetails {
  key submissionID : String;
+ submission       : Association to Submissions;
  cdsActDsSupplied    : Decimal;
  cdsActSalesOrg      : String;
  cdsRegNumber       : String;
@@ -124,6 +127,7 @@ entity CDSDetails {
 entity PackSizes {
  key packSizeID   : String;
  key submissionID : String;
+ submission:Association to Submissions;
  gtin             : String;
  hasGtin          : Boolean;
  height           : Integer;
@@ -132,12 +136,13 @@ entity PackSizes {
  size             : Integer;
  width            : Integer;
  weight           : Double;
- prices           : Composition of many Prices;
+ prices           : Composition of many Prices on prices.packSize =$self;
 }
 
 entity Prices {
  key packSizeID : String;
  key rangingBannerID      : String;
+ packSize         : Association to PackSizes ;
  bannerID         : String;
  hasPromoFounding         : Boolean;
  proposedPromo       : Decimal(10,2);
@@ -147,19 +152,22 @@ entity Prices {
 
 entity Attachments {
  key attachmentID : UUID;
+ submission       :Association to Submissions;
  key submissionID : String;
  attachment       : LargeString;
 }
 
 entity SubmissionInternalNotes {
  key noteID       : UUID;
-key submissionID : String;
+ key submissionID : String;
+ submission       :Association to Submissions;
  creator          : String;
  note             : String;
 }
 entity SubmissionExternalNotes {
  key noteID       : UUID;
  key submissionID : String;
+ submission       :Association to Submissions;
  creator          : String;
  note             : String;
 }
