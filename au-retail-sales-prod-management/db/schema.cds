@@ -6,12 +6,19 @@ entity Suppliers {
  description    : String;
  supplierNumber : Integer;
  subRange       : String;
- contacts       : Composition of many Contacts on contacts.contact =$self;
+ // 1:N supplier to many contacts
+ contacts       : Composition of many Contacts on contacts.supplierID = supplierID;
+ // 1:1 supllier to one submission
+ submission     : Association to Submissions on submission.supplierID = supplierID;
 }
 entity Contacts {
- key contactID  : String;
- contact        : Association to Suppliers;
- key supplierID : String;
+ key contactID  : UUID;
+ //fk for supplier
+ supplierID     : String;
+ supplier       : Association to Suppliers on supplierID = supplier.supplierID;
+ //fk for submission
+ submissionID   : UUID;
+ submission     : Association to Submissions on submissionID = submission.submissionID;
  countryCode    : String;
  email          : String;
  firstName      : String;
@@ -20,11 +27,18 @@ entity Contacts {
 }
 
 entity Submissions {
- key submissionID     : String;
+ key submissionID     : UUID;
+ // 1:1 product
+ productID            : UUID;
+ product              : Association to Products on productID = product.productID;
  assignedTo           : String;
  assignedWorkstream   : String;
- contactID            : String;
+ //1:1 contact
+ contactID            : UUID;
+ contact              : Association to Contacts on contactID = contact.contactID;
+ // 1: 1 supplier
  supplierID           : String;
+ supplier             : Association to Suppliers on supplierID = supplier.supplierID;
  dateCreated          : Timestamp; 
  dateInfoProvided     : Timestamp;
  dateLive             : Timestamp;
@@ -42,18 +56,16 @@ entity Submissions {
  unitsStoreWeekBWS       : Integer;
  unitsStoreWeekDM      : Integer;
  // 1:n added
- products             : Composition of many Products on products.submission =$self;
 costDetails : Composition of many CostDetails on costDetails.submission = $self;
 cdsDetails : Composition of many CDSDetails on cdsDetails.submission = $self;
 packSizes : Composition of many PackSizes on packSizes.submission = $self;
 attachments : Composition of many Attachments on attachments.submission = $self;
-internalNotes : Composition of many SubmissionInternalNotes on internalNotes.submission = $self;
-externalNotes : Composition of many SubmissionExternalNotes on externalNotes.submission = $self;
+submissionNotes : Composition of many SubmissionNotes on submissionNotes.submission = $self;
+
 }
 
 entity Products {
- key ID           : UUID;
- submission       : Association to Submissions;
+ key productID           : UUID;
  alcoholvolume    : Double;
  category         : String;
  cdsApplicable    : Boolean;
@@ -98,10 +110,10 @@ entity Products {
 }
 
 entity CostDetails {
- key submissionID   : String;
  key stateID          : String;
+ key submissionID     : UUID;
+ submission           : Association to Submissions on submissionID = submission.submissionID;
  costState            : String;
- submission           : Association to Submissions;
  deferredDeal         : Decimal;
  deferredDealPer      : Decimal;
  firstCostPrice       : Decimal(10,2);
@@ -117,8 +129,9 @@ entity CostDetails {
 }
 
 entity CDSDetails {
- key submissionID   : String;
- submission         : Association to Submissions;
+ key stateID        : String;
+ key submissionID   : UUID;
+ submission         : Association to Submissions on submissionID = submission.submissionID;
  cdsActDsSupplied   : Decimal;
  cdsActSalesOrg     : String;
  cdsRegNumber       : String;
@@ -127,9 +140,9 @@ entity CDSDetails {
 }
 
 entity PackSizes {
- key packSizeID   : String;
- key submissionID : String;
- submission:Association to Submissions;
+ key packSizeID   : UUID;
+ key submissionID : UUID;
+ submission       : Association to Submissions on submissionID = submission.submissionID;
  gtin             : String;
  hasGtin          : Boolean;
  height           : Integer;
@@ -142,34 +155,27 @@ entity PackSizes {
 }
 
 entity Prices {
- key packSizeID : String;
+ key packSizeID           : UUID;
  key rangingBannerID      : String;
- packSize         : Association to PackSizes ;
- bannerID         : String;
+ packSize                 : Association to PackSizes on packSizeID = packSize.packSizeID ;
  hasPromoFounding         : Boolean;
- proposedPromo       : Decimal(10,2);
+ proposedPromo            : Decimal(10,2);
  proposedMargin           : Decimal(5,2);
- retailPrice      : Decimal(10,2);
+ retailPrice              : Decimal(10,2);
 }
 
 entity Attachments {
  key attachmentID : UUID;
- submission       :Association to Submissions;
  key submissionID : String;
+ submission       : Association to Submissions on submissionID = submission.submissionID;
  attachment       : LargeString;
 }
 
-entity SubmissionInternalNotes {
+entity SubmissionNotes {
  key noteID       : UUID;
- key submissionID : String;
- submission       :Association to Submissions;
- creator          : String;
- note             : String;
-}
-entity SubmissionExternalNotes {
- key noteID       : UUID;
- key submissionID : String;
- submission       :Association to Submissions;
+ key submissionID : UUID;
+ submission       : Association to Submissions on submissionID = submission.submissionID;
+ type             : String enum { external; internal; };
  creator          : String;
  note             : String;
 }
