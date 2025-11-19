@@ -10,8 +10,7 @@ service UploadService {
    entity PackSizes as projection on esp.PackSizes;
    entity Prices as projection on esp.Prices;
    entity Attachments as projection on esp.Attachments;
-   entity SubmissionInternalNotes as projection on esp.SubmissionInternalNotes;
-   entity SubmissionExternalNotes as projection on esp.SubmissionExternalNotes;
+   entity SubmissionNotes as projection on esp.SubmissionNotes;
 
    @path: '/uploadBulk'
    @upload
