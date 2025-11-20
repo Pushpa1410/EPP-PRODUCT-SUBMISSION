@@ -101,7 +101,7 @@ onUploadPress: async function () {
    formData.append("file", file, fileName);
    MessageToast.show("Uploading...");
    try {
-       const response = await fetch("/odata/v4/upload/uploadBulk", {
+       const response = await fetch("/uploadBulk", {
            method: "POST",
            body: formData,  
            credentials:"include"  

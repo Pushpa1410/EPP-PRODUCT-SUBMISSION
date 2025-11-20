@@ -13,11 +13,6 @@ service UploadService {
    entity SubmissionNotes as projection on esp.SubmissionNotes;
 
    @path: '/uploadBulk'
-   @upload
-   action uploadBulk(
-       file : LargeBinary
-   ) returns {
-       success    : Integer;
-       failed     : Integer;
-   };
+    @upload
+    action uploadBulk() 
 }

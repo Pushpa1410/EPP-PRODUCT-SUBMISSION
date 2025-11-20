@@ -5,9 +5,11 @@
   "dependencies": {
     "@cap-js/hana": "^2",
     "@sap/cds": "^9",
-    "express": "^4",
+    "@sap/xssec": "^4",
     "csvtojson": "^2.0.10",
-    "@sap/xssec": "^4"
+    "express": "^4",
+    "multer": "^2.0.2",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
@@ -19,6 +21,7 @@
   "private": true,
   "cds": {
     "requires": {
+      "cors": true,
       "[production]": {
         "auth": "xsuaa"
       }
