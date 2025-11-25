@@ -1,0 +1,7 @@
+
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+  <HBox>
+    <Text text="Step 1 of 6" />
+    <ProgressIndicator percentValue="20" displayValue="20%" width="200px" />
+  </HBox>
+</mvc:View>
