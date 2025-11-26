@@ -81,7 +81,7 @@ entity Products {
  hiPalletConfig   : Integer;
  isDangerous      : Boolean;
  isHazardous      : Boolean;
- licenceBrewed    : Boolean;
+ licenseBrewed    : Boolean;
  maxShelfLife     : Integer;
  minShelfLife     : Integer;
  netLUC           : Decimal(10,2);
@@ -120,7 +120,7 @@ entity CostDetails {
  freightValue         : Decimal(10,2);
  freightValuePer      : Decimal;
  miscChangeValue      : Decimal(10,2);
- miscChargeValuePer   : String;
+ miscChargeValuePer   : Decimal;
  miscDealVal          :  Decimal;
  miscDealValPer       :  Decimal;
  offInvoiceDealVal    : Decimal;
@@ -158,7 +158,7 @@ entity Prices {
  key packSizeID           : UUID;
  key rangingBannerID      : String;
  packSize                 : Association to PackSizes on packSizeID = packSize.packSizeID ;
- hasPromoFounding         : Boolean;
+ hasPromoFunding         : Boolean;
  proposedPromo            : Decimal(10,2);
  proposedMargin           : Decimal(5,2);
  retailPrice              : Decimal(10,2);
