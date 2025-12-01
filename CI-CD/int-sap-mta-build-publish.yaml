@@ -20,12 +20,14 @@ steps:
 
 # Install dependencies
 - script: |
+    cd "$(Build.SourcesDirectory)/au-retail-sales-prod-management"
     npm install
     npm ci
   displayName: 'Install NPM dependencies'
 
 # Run ESlint and Audit 
 - script: |
+      cd "$(Build.SourcesDirectory)/au-retail-sales-prod-management"
       npm run lint
       npm run security:audit
       npm audit fix
@@ -38,13 +40,6 @@ steps:
     cp mbt /usr/local/bin/
     mbt --version
   displayName: 'Install Cloud MTA Build Tool'
-
-# Run ESlint and Audit 
-- script: |
-      npm run lint
-      npm run security:audit
-      npm audit fix
-  displayName: 'Run ESLint and audit'
 
 # Build SAP MTA
 - script: mbt build -p=cf -t=mta_build_output
