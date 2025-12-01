@@ -1,0 +1,61 @@
+name: '$(Build.BuildId)-$(Date:yyyyMMdd)$(Rev:.r)'
+trigger:
+  branches:
+    include:
+      - release
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+- group: SAP-BTP-Variable-Group
+
+steps:
+
+# Install Node.js
+- task: NodeTool@0
+  inputs:
+    versionSpec: '$(node_version)'
+  displayName: 'Install Node.js'
+
+# Install dependencies
+- script: |
+    npm install
+    npm ci
+  displayName: 'Install NPM dependencies'
+
+# Run ESlint and Audit 
+- script: |
+      npm run lint
+      npm run security:audit
+      npm audit fix
+  displayName: 'Run ESLint and audit'
+
+# Install Cloud MTA Build Tool 
+- script: |
+    curl -L https://github.com/SAP/cloud-mta-build-tool/releases/download/v$(mbt_version)/cloud-mta-build-tool_$(mbt_version)_Linux_amd64.tar.gz -o mbt.tar.gz
+    tar -xzf mbt.tar.gz
+    cp mbt /usr/local/bin/
+    mbt --version
+  displayName: 'Install Cloud MTA Build Tool'
+
+# Run ESlint and Audit 
+- script: |
+      npm run lint
+      npm run security:audit
+      npm audit fix
+  displayName: 'Run ESLint and audit'
+
+# Build SAP MTA
+- script: mbt build -p=cf -t=mta_build_output
+  displayName: Build MTA
+
+# Publish Build Artifact
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish pipeline artifact'
+  inputs:
+    PathtoPublish: 'mta_build_output'
+    ArtifactName: 'SAPMTABuild'
+    publishLocation: 'Container'
+

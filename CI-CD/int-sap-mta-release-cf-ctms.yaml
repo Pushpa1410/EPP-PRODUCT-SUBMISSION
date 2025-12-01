@@ -1,0 +1,94 @@
+
+# This is the release pipeline.
+# ⚠️ Important Note: Make sure to update the build pipeline name in the 'source' field 
+# under the 'resources' section to match your repository's build pipeline name.
+
+trigger: none
+
+
+resources:
+  pipelines:
+  -
+    pipeline: Build
+    project: SAP-BTP-APP-POC
+    source: int-sap-mta-build-publish
+    trigger: none
+
+parameters:
+-
+  name: buildId
+  displayName: Build ID
+  type: string
+  # The default value is used on auto-triggered runs.
+  default: latest
+
+variables:
+- group: SAP-BTP-Variable-Group
+
+stages:
+- stage: DeployToSAPBTP
+  jobs:
+  - deployment: Deploy
+    environment: 'SAPBTP'
+    pool:
+      vmImage: 'ubuntu-latest'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: DownloadPipelineArtifact@2
+            displayName: 'Download Pipeline Artifact'
+            inputs:
+              source: specific
+              project: $(resources.pipeline.Build.projectID)
+              pipeline: $(resources.pipeline.Build.pipelineID)
+              artifact: SAPMTABuild
+              path: $(Pipeline.Workspace)/download
+              ${{ if eq(parameters.buildId, 'latest') }}:
+                # When auto-triggered, download artifacts from the triggering pipeline run.
+                preferTriggeringPipeline: true
+                runVersion: latestFromBranch
+                runBranch: $(Build.SourceBranch)
+              ${{ if ne(parameters.buildId, 'latest') }}:
+                runVersion: specific
+                runId: ${{ parameters.buildId }}
+
+          - task: Bash@3
+            displayName: 'Deploy MTAR to SAP BTP'
+            inputs:
+              targetType: 'inline'
+              script: |
+                echo "Downloading CF CLI..."
+                curl -L "https://packages.cloudfoundry.org/stable?release=linux64-binary&source=github" -o cf8-cli_$(cfCli_version)_linux_x86-64.tgz
+                tar -xzf cf8-cli_$(cfCli_version)_linux_x86-64.tgz
+                cp cf /usr/local/bin/
+                cf --version
+                cf install-plugin -f "multiapps"
+                echo "Logging into Cloud Foundry..."
+
+                cf login -a "$(cf_api)" -u "$(cf_user)" -p "$(cf_password)" --origin "$(cf_origin)"
+
+                echo "Deploying MTAR to SAP BTP Cloud Foundry..."
+                cf deploy $(Pipeline.Workspace)/download/*.mtar -f
+
+
+- stage: CreateTransportRequest
+  jobs:
+  - deployment: CreateJob
+    environment: CTMS  # Replace with your actual environment name
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - script: echo "Creating transport request"
+
+- stage: UploadToCTMS
+  jobs:
+  - deployment: UploadJob
+    environment: CTMS  # Replace with your actual environment name
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - script: echo "Uploading to CTMS"
+
