@@ -10,8 +10,8 @@ resources:
   pipelines:
   -
     pipeline: Build
-    project: SAP-BTP-APP-POC
-    source: int-sap-mta-build-publish
+    project: Endeavour-Supplier-Portal
+    source: int-epp-product-submission-mta-build-publish
     trigger: none
 
 parameters:
