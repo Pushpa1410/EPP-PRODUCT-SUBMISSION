@@ -1,7 +1,7 @@
 using esp.productsubmission as esp from '../db/schema';
 
-service IntManageSubmitsrv {
-   entity Submissions as projection on esp.Submissions;
+service ManageInternal {
+   @odata.draft.enabled: true entity Submissions as projection on esp.Submissions;
    entity Suppliers    as projection on esp.Suppliers;
    entity Contacts     as projection on esp.Contacts;
    entity Product      as projection on esp.Products;
@@ -12,3 +12,6 @@ service IntManageSubmitsrv {
    entity Attachments as projection on esp.Attachments;
    entity SubmissionNotes as projection on esp.SubmissionNotes;
 }
+
+
+
