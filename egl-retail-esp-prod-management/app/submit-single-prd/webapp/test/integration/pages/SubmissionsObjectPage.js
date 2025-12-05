@@ -8,9 +8,9 @@ sap.ui.define(['sap/fe/test/ObjectPage'], function(ObjectPage) {
 
     return new ObjectPage(
         {
-            appId: 'esp.productsubmission.submitsingle',
-            componentId: 'ProductObjectPage',
-            contextPath: '/Product'
+            appId: 'esp.productsubmission.submitsingleprd',
+            componentId: 'SubmissionsObjectPage',
+            contextPath: '/Submissions'
         },
         CustomPageDefinitions
     );

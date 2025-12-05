@@ -3,7 +3,7 @@ sap.ui.define(
     function (Component) {
         "use strict";
 
-        return Component.extend("esp.productsubmission.submitsingle.Component", {
+        return Component.extend("esp.productsubmission.submitsingleprd.Component", {
             metadata: {
                 manifest: "json"
             },

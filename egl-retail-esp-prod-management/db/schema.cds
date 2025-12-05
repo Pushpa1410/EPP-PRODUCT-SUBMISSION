@@ -179,16 +179,17 @@ entity SubmissionNotes {
  creator          : String;
  note             : String;
 }
-
 entity Categories {
-    key ID            : UUID;
-    name          : String(100);
-    subCategories : Composition of many SubCategories on subCategories.category = $self;
+    key ID                  : UUID;
+        categoryCode        : String(5);
+        categoryDescription : String(100);
+        subCategories       : Composition of many SubCategories
+                                  on subCategories.category = $self;
 }
-
 entity SubCategories {
-    key ID       : UUID;
-    name     : String(100);
-    category : Association to Categories;
+    key ID                     : UUID;
+        subCategoryCode        : String(5);
+        subCategoryDescription : String(100);
+        category               : Association to Categories;
 }
  

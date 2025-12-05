@@ -1,5 +1,4 @@
-
-using from './submit-single/annotations';
+using from './submit-single-prd/annotations';
 
 
 using from './manage-external/annotations';

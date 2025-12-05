@@ -2,7 +2,7 @@
 
 specVersion: "3.1"
 metadata:
-  name: esp.productsubmission.submitsingle
+  name: esp.productsubmission.submitsingleprd
 type: application
 server:
   customMiddleware:
