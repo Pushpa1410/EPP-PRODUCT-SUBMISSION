@@ -2,9 +2,9 @@ using { esp.productsubmission as db } from '../db/schema';
 
 service ProductSubmissionService {
 
-  @Capabilities.InsertRestrictions.Insertable  : true
-  @Capabilities.UpdateRestrictions.Updatable   : true
-  @Capabilities.DeleteRestrictions.Deletable   : true
+  @Capabilities.InsertRestrictions.Insertable : true
+  @Capabilities.UpdateRestrictions.Updatable  : true
+  @Capabilities.DeleteRestrictions.Deletable : true
 
   entity ProductSubmissions
     @odata.draft.enabled
@@ -22,4 +22,21 @@ service ProductSubmissionService {
       assignedWorkstream             as Workstream,
       dateCreated                    as SubmitDate
   };
+
+  // ==========================================================
+  //  Unbound actions for header buttons (3 actions only)
+  //  (Behavior will be implemented in productsubmission-service.js)
+  // ==========================================================
+
+  @Common.Label : 'Create a Request'
+  action createRequest(SubmissionID : UUID)
+    returns ProductSubmissions;
+
+  @Common.Label : 'Withdraw'
+  action withdraw(SubmissionID : UUID)
+    returns ProductSubmissions;
+
+  @Common.Label : 'Submit'
+  action submit(SubmissionID : UUID)
+    returns ProductSubmissions;
 }

@@ -1,6 +1,8 @@
 using ProductSubmissionService as service from '../../srv/productsubmission-service';
 
-// ----- Give nice labels to the projected fields -----
+// ======================================================================
+// 1. Simple labels
+// ======================================================================
 annotate service.ProductSubmissions with {
   @Common.Label : 'Submission ID'
   SubmissionID;
@@ -27,11 +29,80 @@ annotate service.ProductSubmissions with {
   SubmitDate;
 };
 
-// ----- List Report configuration (filters + table) -----
+// ======================================================================
+// 2. Main UI annotations (header, filters, list, tabs, datapoints)
+// ======================================================================
 annotate service.ProductSubmissions with @(
 
-  // FILTER BAR – order & which fields appear
-  // (Search comes automatically on the left)
+  // ---------- OBJECT PAGE HEADER (title + subtitle) ----------
+  UI.HeaderInfo : {
+    TypeName       : 'Product Submission',
+    TypeNamePlural : 'Product Submissions',
+    Title : {
+      $Type : 'UI.DataField',
+      Value : ProductName
+    },
+    Description : {
+      $Type : 'UI.DataField'
+      // We are not showing SubmissionID here anymore
+      // Value : SubmissionID
+    }
+  },
+
+  // ---------- HEADER FACETS (5 tiles in one row) ----------
+  // Left tile = small block (Submitted / Location / Submission ID)
+  // Next 4 tiles = DataPoints (Status, Actions Required, Retail Price, Last Updated)
+  UI.HeaderFacets : [
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrSubmitInfo',
+      Target : '@UI.FieldGroup#HdrSubmitInfo'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrStatus',
+      Target : '@UI.DataPoint#HdrStatus'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrActionRequired',
+      Target : '@UI.DataPoint#HdrActionRequired'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrRetailPrice',
+      Target : '@UI.DataPoint#HdrRetailPrice'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrLastUpdated',
+      Target : '@UI.DataPoint#HdrLastUpdated'
+    }
+  ],
+
+  // ---------- DATA POINTS for the 4 right header tiles ----------
+  UI.DataPoint #HdrStatus : {
+    Title : 'Status',
+    Value : Status
+  },
+
+  UI.DataPoint #HdrActionRequired : {
+    Title : 'Actions Required',
+    Value : ActionRequired
+  },
+
+  UI.DataPoint #HdrRetailPrice : {
+    Title : 'Retail Price',
+    // placeholder value for now (no RetailPrice field yet)
+    Value : Workstream
+  },
+
+  UI.DataPoint #HdrLastUpdated : {
+    Title : 'Last Updated',
+    Value : SubmitDate
+  },
+
+  // ---------- FILTER BAR ----------
   UI.SelectionFields : [
     SubmissionID,
     Category,
@@ -42,7 +113,7 @@ annotate service.ProductSubmissions with @(
     Workstream
   ],
 
-  // TABLE COLUMNS
+  // ---------- LIST REPORT COLUMNS ----------
   UI.LineItem : [
     {
       $Type : 'UI.DataField',
@@ -76,32 +147,87 @@ annotate service.ProductSubmissions with @(
     }
   ],
 
-  // OBJECT PAGE – simple General section (optional but nice)
-  UI.FieldGroup #General : {
+  // ---------- HEADER FIELD GROUP (left tile) ----------
+  UI.FieldGroup #HdrSubmitInfo : {
+    $Type : 'UI.FieldGroupType',
+    Data  : [
+      {
+        $Type : 'UI.DataField',
+        // placeholder: later bind to SubmittedBy
+        Value : Workstream,
+        Label : 'Submitted By'
+      },
+      {
+        $Type : 'UI.DataField',
+        // placeholder: later bind to Location
+        Value : Category,
+        Label : 'Location'
+      },
+      {
+        $Type : 'UI.DataField',
+        Value : SubmissionID,
+        Label : 'Submission ID'
+      }
+    ]
+  },
+
+  // ---------- OBJECT PAGE BODY – FIELD GROUPS (tabs content) ----------
+
+  // Tab 1: Supplier Details
+  UI.FieldGroup #SupplierDetails : {
     $Type : 'UI.FieldGroupType',
     Data : [
-      { $Type : 'UI.DataField', Value : ProductName,    Label : 'Product Name' },
-      { $Type : 'UI.DataField', Value : SubmissionID,   Label : 'Submission ID' },
-      { $Type : 'UI.DataField', Value : Category,       Label : 'Category' },
-      { $Type : 'UI.DataField', Value : SubCategory,    Label : 'Sub Category' },
+      { $Type : 'UI.DataField', Value : ProductName,  Label : 'Product Name' },
+      { $Type : 'UI.DataField', Value : SubmissionID, Label : 'Submission ID' },
+      { $Type : 'UI.DataField', Value : Workstream,   Label : 'Workstream' }
+    ]
+  },
+
+  // Tab 2: Product Details
+  UI.FieldGroup #ProductDetails : {
+    $Type : 'UI.FieldGroupType',
+    Data : [
+      { $Type : 'UI.DataField', Value : Category,    Label : 'Category' },
+      { $Type : 'UI.DataField', Value : SubCategory, Label : 'Sub Category' }
+    ]
+  },
+
+  // Tab 3: Submission Status
+  UI.FieldGroup #SubmissionStatus : {
+    $Type : 'UI.FieldGroupType',
+    Data : [
       { $Type : 'UI.DataField', Value : Status,         Label : 'Status' },
       { $Type : 'UI.DataField', Value : ActionRequired, Label : 'Action Required' },
-      { $Type : 'UI.DataField', Value : Workstream,     Label : 'Workstream' },
       { $Type : 'UI.DataField', Value : SubmitDate,     Label : 'Submission Date' }
     ]
   },
 
+  // ---------- FACETS (tabs themselves) ----------
   UI.Facets : [
     {
       $Type  : 'UI.ReferenceFacet',
-      ID     : 'General',
-      Label  : 'General Information',
-      Target : '@UI.FieldGroup#General'
+      ID     : 'SupplierDetails',
+      Label  : 'Supplier Details',
+      Target : '@UI.FieldGroup#SupplierDetails'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'ProductDetails',
+      Label  : 'Product Details',
+      Target : '@UI.FieldGroup#ProductDetails'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'SubmissionStatus',
+      Label  : 'Submission Status',
+      Target : '@UI.FieldGroup#SubmissionStatus'
     }
   ]
 );
 
-// ----- EXTRA: make filters dropdowns via ValueListWithFixedValues -----
+// ======================================================================
+// 3. Value-help dropdowns for filters
+// ======================================================================
 annotate service.ProductSubmissions with {
 
   // Status dropdown
@@ -189,3 +315,27 @@ annotate service.ProductSubmissions with {
     }
   };
 };
+
+// ======================================================================
+// 4. Header toolbar buttons (Object Page) – 3 buttons only
+// ======================================================================
+annotate service.ProductSubmissions with @(
+
+  UI.Identification : [
+    {
+      $Type  : 'UI.DataFieldForAction',
+      Action : 'ProductSubmissionService.createRequest',
+      Label  : 'Create a Request'
+    },
+    {
+      $Type  : 'UI.DataFieldForAction',
+      Action : 'ProductSubmissionService.withdraw',
+      Label  : 'Withdraw'
+    },
+    {
+      $Type  : 'UI.DataFieldForAction',
+      Action : 'ProductSubmissionService.submit',
+      Label  : 'Submit'
+    }
+  ]
+);
