@@ -12,60 +12,7 @@ sap.ui.define([
        fileData: ""
      }), "uploadModel");
    },
-  //  onFileChange: async function (oEvent) {
-  //    const oFile = oEvent.getParameter("files")[0];
-  //    if (!oFile) {
-  //      MessageToast.show("No file selected.");
-  //      return;
-  //    }
-  //    if (!oFile.name.endsWith(".xlsx") && !oFile.name.endsWith(".xls")) {
-  //      MessageBox.error("Invalid file type. Please select an Excel (.xlsx) file.");
-  //      return;
-  //    }
-  //    const reader = new FileReader();
-  //    reader.onload = (e) => {
-  //      const base64File = e.target.result.split(",")[1];
-  //      this.getView().getModel("uploadModel").setProperty("/fileName", oFile.name);
-  //      this.getView().getModel("uploadModel").setProperty("/fileData", base64File);
-  //      MessageToast.show("File selected: " + oFile.name);
-  //    };
-  //    reader.readAsDataURL(oFile);
-  //  },
-   
-//   onUploadPress: async function () {
-//    try {
-//        const oModel = this.getView().getModel("uploadModel");
-//        const fileName = oModel.getProperty("/fileName");
-//        const fileData = oModel.getProperty("/fileData");
-//        const mimeType = oModel.getProperty("/mimeType");
-//        if (!fileData) {
-//            sap.m.MessageToast.show("Please select an Excel file first.");
-//            return;
-//        }
-//        sap.m.MessageToast.show("Uploading file...");
-//        const response = await fetch("/odata/v4/upload/uploadBulk", {
-//            method: "POST",
-//            headers: {
-//                "Content-Type": "application/json"
-//            },
-//            body: JSON.stringify({
-//                file: fileData,
-//                fileName: fileName,
-//                mimeType: mimeType
-//            })
-//        });
-//        const result = await response.json();
-//        if (response.ok) {
-//            sap.m.MessageBox.success(`Upload Successful:\n${result.success} records added\n${result.failed} failed`);
-//        } else {
-//            sap.m.MessageBox.error("Upload failed: " + (result.error || response.statusText));
-//        }
-//    } catch (err) {
-//        console.error(err);
-//        sap.m.MessageBox.error("Unexpected error during upload: " + err.message);
-//    }
-// },
-
+//file change logic
 onFileChange: function (oEvent) {
    const file = oEvent.getParameter("files")[0];
    if (!file) {
@@ -89,8 +36,10 @@ onFileChange: function (oEvent) {
    oModel.setProperty("/fileName", file.name);
    MessageToast.show("Selected file: " + file.name);
 },
+//continue button click upload api call
 onUploadPress: async function () {
    const oModel = this.getView().getModel("uploadModel");
+   const oPage = this.byId("bulkPageId")
    const file = oModel.getProperty("/file");
    const fileName = oModel.getProperty("/fileName");
    if (!file) {
@@ -100,6 +49,8 @@ onUploadPress: async function () {
    const formData = new FormData();
    formData.append("file", file, fileName);
    MessageToast.show("Uploading...");
+  oPage.setBusy(true); // busy loader call
+
    try {
        const response = await fetch("/uploadBulk", {
            method: "POST",
@@ -108,13 +59,24 @@ onUploadPress: async function () {
        });
        const result = await response.json();
        if (response.ok) {
-           MessageBox.success("Uploaded successfully. Rows: " + result.success);
+           
+MessageBox.success("Uploaded successfully. Rows: " + result.rowCount, {
+        onClose: function () {
+            // Refresh the page after user clicks OK
+            location.reload();
+        }
+    });
+
        } else {
            MessageBox.error("Upload failed: " + JSON.stringify(result.error || result));
        }
    } catch (err) {
        MessageBox.error("Unexpected error: " + err.message);
    }
+finally {
+    oPage.setBusy(false); //END busy loadr
+     }
+
 },
    onUploadComplete: function () {
      MessageToast.show("File upload complete.");
