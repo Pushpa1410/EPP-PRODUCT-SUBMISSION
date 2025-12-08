@@ -40,35 +40,32 @@ sap.ui.define([
     onPressSubmit: function () {
       debugger;
 
-     
-  // Get the FE Object Page view
-      var oView = (this.base && this.base.getView) ? this.base.getView() : this.getView();
+   
+// webapp/ext/controller/ObjectPageExtension.controller.js
 
-      // Try common FE ObjectPageLayout id, else find it
-      var oOPL = oView.byId("objectPage");
-      if (!oOPL) {
-        var aOPLs = oView.findAggregatedObjects(false, function (c) {
-          return c && c.isA && c.isA("sap.uxap.ObjectPageLayout");
-        });
-        oOPL = aOPLs && aOPLs[0];
-      }
+  const api = this.base.getExtensionAPI();
 
-      var sSectionId = "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::ReviewProductSubmission";
-      var oSection = sap.ui.getCore().byId(sSectionId) || oView.byId(sSectionId);
+  // Replace with your actual last tab/subsection ID (stable, not inner DOM id)
+  const LAST_TAB_ID = "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::i18nReviewProductSubmission";
 
-      if (oOPL && oSection) {
-        // Immediately select the facet (tab)
-        oOPL.setSelectedSection(oSection);
+  // Preferred FE API: navigate using subsection/facet id
+  if (typeof api.navigateToSubSection === "function") {
+    try {
+      api.navigateToSubSection(LAST_TAB_ID);
+      return;
+    } catch (e) {
+      // Fallback below
+    }
+  }
 
-        // Optional: smooth scroll to ensure it's fully in view
-        oOPL.scrollToSection(sSectionId, 0);
-      } else {
-        MessageToast.show("Review section not found or Object Page not ready.");
-      }
-    
+  // Fallback: manual scroll via ObjectPageLayout
+  const oOP = this._view.getAggregation('content') && this._view.getAggregation('content')[0];
+  if (oOP && typeof oOP.scrollToSection === "function") {
+    oOP.scrollToSection(LAST_TAB_ID, 0);
+  }
+},
 
-
-    },
+   
     onPressNext: function () {
       debugger;
       MessageToast.show("Custom handler invoked.");
@@ -141,12 +138,24 @@ sap.ui.define([
     
     },
 
-    onPressNextt: function () {
-      debugger;
-    },
-    productCancel: function () {
-      MessageToast.show("Cancelled.");
-    },
+  
+   _findObjectPage: function(oSource) {
+    // walk up the parents to find ObjectPageLayout
+    let p = oSource;
+    while (p && p.getParent && !(p.getMetadata && p.getMetadata().getName() === "sap.uxap.ObjectPageLayout")) {
+      p = p.getParent();
+    }
+    return p;
+  },
+
+  
+productCancel: function (oEvent) {
+  sap.m.MessageToast.show("Cancelled.");
+  debugger;
+
+},
+
+
     onPressBack: function () {
       MessageToast.show("Back section.");
 

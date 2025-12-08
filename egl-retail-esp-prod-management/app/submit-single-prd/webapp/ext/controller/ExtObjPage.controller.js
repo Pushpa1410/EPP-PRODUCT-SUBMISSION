@@ -54,8 +54,8 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 				}.bind(this), 300)
 			},
 
-			onAfterRendering: function () {
-
+			onCancel: function () {
+debugger;
 				// var oFooter = this.base.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::ObjectPage-footerWrapper");
 				// var aButtons = oFooter.getContent();
 				// aButtons.forEach(function (btn) {
@@ -66,7 +66,7 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 
 			},
 
-			onPressNext: function () {
+			onPressSubmit: function () {
 				debugger;
 				// MessageToast.show("Custom handler invoked.");
 			},

@@ -152,7 +152,14 @@
                     "creationMode": {
                       "createAtEnd": false
                     },
-                    "selectionMode": "Single"
+                    "selectionMode": "Single",
+                    "enableFullScreen": true
+                  }
+                },
+                "cdsDetails/@com.sap.vocabularies.UI.v1.LineItem#cdstble": {
+                  "tableSettings": {
+                    "enableFullScreen": true,
+                    "type": "GridTable"
                   }
                 }
               },
