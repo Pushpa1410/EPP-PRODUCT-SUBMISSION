@@ -11,11 +11,16 @@ service ManageInternal {
    entity Prices as projection on esp.Prices;
    entity Attachments as projection on esp.Attachments;
    entity SubmissionNotes as projection on esp.SubmissionNotes; 
+   entity Categories as projection on esp.Categories;
+   entity SubCategories as projection on esp.SubCategories;
 
   action assignedTo(submissionID : String) returns Boolean;
   action approveSubmission(submissionID : String) returns Boolean;
   action rejectSubmission(submissionID : String) returns Boolean;
-  
+  action withdrawSubmission(submissionID : String) returns Boolean;
+  action RequestSample(submissionID : String) returns Boolean;
+  action restartSubmission(submissionID : String) returns Boolean;
+  action finaliseSubmission(submissionID : String) returns Boolean;
    
 }
 
