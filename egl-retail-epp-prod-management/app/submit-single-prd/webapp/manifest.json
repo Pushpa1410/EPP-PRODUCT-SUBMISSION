@@ -1,0 +1,189 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "esp.productsubmission.submitsingleprd",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "Submit a New Product",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:feop",
+      "version": "1.19.5",
+      "toolsId": "65f67f43-2ade-4683-ab93-562a34b787e4"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/submit-singlesrv/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "esp.productsubmission.submitsingleprd.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": "Submissions({key}):?query:",
+          "name": "SubmissionsObjectPage",
+          "target": [
+            "SubmissionsObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+        "SubmissionsObjectPage": {
+          "type": "Component",
+          "id": "SubmissionsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Submissions",
+              "content": {
+                "header": {
+                  "visible": true,
+                  "anchorBarVisible": true
+                },
+                "footer": {
+                  "actions": {
+                    "BtnBack": {
+                      "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressBack",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Back"
+                    },
+                    "ExtObjectPage": {
+                      "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressNext",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Next"
+                    },
+                    "productCancel": {
+                      "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.productCancel",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Cancel"
+                    },
+                    "SubmitId": {
+                      "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressSubmit",
+                      "visible": false,
+                      "enabled": true,
+                      "text": "Submit",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "ExtObjectPage"
+                      }
+                    }
+                  }
+                }
+              },
+              "sectionLayout": "Tabs",
+              "controlConfiguration": {
+                "Submissions": {
+                  "creationMode": "None"
+                },
+                "packSizes/@com.sap.vocabularies.UI.v1.LineItem#DanMurphysPricingTable": {
+                  "tableSettings": {
+                    "enableExport": false,
+                    "disableCopyToClipboard": false,
+                    "type": "GridTable",
+                    "creationMode": {
+                      "createAtEnd": false
+                    },
+                    "selectionMode": "Single",
+                    "enableFullScreen": true
+                  }
+                },
+                "cdsDetails/@com.sap.vocabularies.UI.v1.LineItem#cdstble": {
+                  "tableSettings": {
+                    "enableFullScreen": true,
+                    "type": "GridTable"
+                  }
+                }
+              },
+              "variantManagement": "Control"
+            }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ObjectPage.ObjectPage": {
+            "controllerName": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions"
+          },
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "esp.productsubmission.submitsingleprd.ext.controller.ExtObjPage"
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
