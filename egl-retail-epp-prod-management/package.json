@@ -8,8 +8,8 @@
     "@sap/xssec": "^4",
     "csvtojson": "^2.0.10",
     "express": "^4",
-    "multer": "^2.0.2",
-    "xlsx": "^0.18.5"
+    "multer": "^2.0.2"
+    
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
