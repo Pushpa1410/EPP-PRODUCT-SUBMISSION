@@ -7,16 +7,16 @@
     "@sap/cds": "^9",
     "@sap/xssec": "^4",
     "csvtojson": "^2.0.10",
+    "exceljs": "^4.4.0",
     "express": "^4",
     "multer": "^2.0.2"
-    
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
     "@sap/cds-dk": "^9",
     "cds-plugin-ui5": "^0.13.0",
-    "rimraf": "^5.0.5",
-    "mbt": "^1.2.29"
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
   },
   "scripts": {
     "start": "cds-serve",
@@ -32,6 +32,7 @@
   "cds": {
     "requires": {
       "cors": true,
+      
       "[production]": {
         "auth": "xsuaa"
       }

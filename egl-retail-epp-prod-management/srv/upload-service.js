@@ -1,6 +1,7 @@
 import cds from "@sap/cds";
 import multer from "multer";
-import * as XLSX from "xlsx";
+// import * as XLSX from "xlsx";
+import ExcelJS from "exceljs";
 import { v4 as uuidv4 } from "uuid";
 const upload = multer();
 const { INSERT, SELECT } = cds.ql;
@@ -355,12 +356,80 @@ export default cds.service.impl(async function () {
       if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
 
       // Parse Excel
-      const buffer = req.file.buffer;
-      const workbook = XLSX.read(buffer, { type: 'buffer' });
-      const inputSheet = workbook.Sheets['Updated Input Tab'];
-      if (!inputSheet) return res.status(400).json({ error: 'Updated Input Tab sheet not found' });
+      // const buffer = req.file.buffer;
+      // const workbook = XLSX.read(buffer, { type: 'buffer' });
+      // const inputSheet = workbook.Sheets['Updated Input Tab'];
+      // if (!inputSheet) return res.status(400).json({ error: 'Updated Input Tab sheet not found' });
 
-      const sheetData = XLSX.utils.sheet_to_json(inputSheet, { header: 1, defval: null });
+      // const sheetData = XLSX.utils.sheet_to_json(inputSheet, { header: 1, defval: null });
+      
+// Parse Excel (exceljs)
+
+
+// Inside your async handler:
+const buffer = req.file.buffer;
+
+const wb = new ExcelJS.Workbook();
+await wb.xlsx.load(buffer);
+
+// Log available sheet names
+console.log('Available sheets:', wb.worksheets.map(w => w.name));
+
+const worksheet =
+  wb.getWorksheet('Updated Input Tab') ||
+  wb.worksheets[0];
+
+if (!worksheet) {
+  return res.status(400).json({ error: 'Updated Input Tab sheet not found' });
+}
+
+function normalizeCellValue(v) {
+  if (v == null || v === '') return null;
+  if (v instanceof Date) return v; // keep Date instances
+  if (typeof v === 'object') {
+    const anyV = v;
+    if (anyV && anyV.text != null) return anyV.text;           // RichText/plain text
+    if (anyV && anyV.result != null) return anyV.result;        // Formula result
+    if (anyV && anyV.hyperlink && anyV.text != null) return anyV.text;
+    return String(v);                                           // fallback stringify
+  }
+  return v; // number, string, boolean
+}
+
+// More robust 2D array builder
+function worksheetToArray(ws) {
+  const rows = [];
+  let globalMaxCol = ws.columnCount;
+
+  // In case columnCount under‑reports (merged/empty tails), probe rows:
+  ws.eachRow({ includeEmpty: true }, (row) => {
+    const probe = Math.max(
+      ws.columnCount || 0,
+      (row.values?.length || 1) - 1,       // row.values is 1‑indexed; index 0 is empty
+      row.cellCount || 0
+    );
+    if (probe > globalMaxCol) globalMaxCol = probe;
+  });
+
+  ws.eachRow({ includeEmpty: true }, (row, rowNumber) => {
+    const arr = new Array(globalMaxCol).fill(null);
+    for (let c = 1; c <= globalMaxCol; c++) {
+      const cell = row.getCell(c);
+      arr[c - 1] = normalizeCellValue(cell.value);
+    }
+    rows.push(arr);
+  });
+
+  return rows;
+}
+
+const sheetData = worksheetToArray(worksheet);
+
+// Quick sanity logs (optional)
+console.log('Row count:', sheetData.length);
+console.log('First header row (index 6, i.e. Excel row 7):', sheetData[6]?.slice(9, 20));
+console.log('Header question row (index 8):', sheetData[8]?.slice(9, 20));
+
 
       // Template specifics
       const headerRowIndex = 6;        // Excel row 7 (Field Names)
