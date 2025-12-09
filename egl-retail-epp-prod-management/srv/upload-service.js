@@ -10,114 +10,130 @@ const bannerAliasToID = {
   "dan murphy's": "DM_MASTER_ID"
 };
 
+// ---------- Helpers ----------
+function addRowError(rowErrors, row, message, type = 'validation') {
+  if (!row) return;
+  if (!message) return;
+  rowErrors.push({ row, type, message });
+}
+function addSkip(skippedFields, fieldName, entity, reason, value, columnIndex) {
+  skippedFields.push({
+    field: fieldName,
+    entity,
+    reason,            // 'mapped_but_blank' | 'validation_failed' | 'row_error_prevented_insert' | 'db_error'
+    value: value ?? null,
+    columnIndex: Number.isFinite(columnIndex) ? columnIndex : undefined
+  });
+}
+
+// ---------- Header → Entity Mapping ----------
 const headerMapping = {
   // Suppliers
   supplierNumber: { field: "supplierNumber", entity: "Suppliers" },
-  abn: { field: "abn", entity: "Suppliers" },
-  description: { field: "description", entity: "Suppliers" },
-  firstName: { field: "firstName", entity: "Suppliers" },
-  lastName: { field: "lastName", entity: "Suppliers" },
-  subRange: { field: "subRange", entity: "Suppliers" },
+  abn:            { field: "abn",            entity: "Suppliers" },
+  description:    { field: "description",    entity: "Suppliers" },
+  firstName:      { field: "firstName",      entity: "Suppliers" },
+  lastName:       { field: "lastName",       entity: "Suppliers" },
+  subRange:       { field: "subRange",       entity: "Suppliers" },
 
   // Contacts
   countryCode: { field: "countryCode", entity: "Contacts" },
   phoneNumber: { field: "phoneNumber", entity: "Contacts" },
-  email: { field: "email", entity: "Contacts" },
-
+  email:       { field: "email",       entity: "Contacts" },
   // Submissions (core)
+  netLUC:                { field: "netLUC",                entity: "Submissions" },
   submissionDescription: { field: "submissionDescription", entity: "Submissions" },
-  category: { field: "category", entity: "Submissions" },
-  subCategory: { field: "subCategory", entity: "Submissions" },
-  segment: { field: "segment", entity: "Submissions" },
-  productBrand: { field: "productBrand", entity: "Submissions" },
-  countryOrigin: { field: "countryOrigin", entity: "Submissions" },
-  stateOrigin: { field: "stateOrigin", entity: "Submissions" },
-  wineVarietal: { field: "wineVarietal", entity: "Submissions" },
-  wineRegion: { field: "wineRegion", entity: "Submissions" },
-  wineSubRegion: { field: "wineSubRegion", entity: "Submissions" },
-  wineVintage: { field: "wineVintage", entity: "Submissions" },
-  productAge: { field: "productAge", entity: "Submissions" },
-  licenseBrewed: { field: "licenseBrewed", entity: "Submissions" },
-  hasCiderWET: { field: "hasCiderWET", entity: "Submissions" },
-  productDescription: { field: "productDescription", entity: "Submissions" },
-  volume: { field: "volume", entity: "Submissions" },
-  volumeUoM: { field: "volumeUoM", entity: "Submissions" },
-  alcoholVolume: { field: "alcoholVolume", entity: "Submissions" },
-  stdDrinks: { field: "stdDrinks", entity: "Submissions" },
-  containerType: { field: "containerType", entity: "Submissions" },
-  orderUnit: { field: "orderUnit", entity: "Submissions" },
-  // netLUC: { field: "netLUC", entity: "Submissions" }, not applicable seen in their sheet Supplier Bulk Submission Template Updates
-  currency: { field: "currency", entity: "Submissions" },
-  rangingBanner: { field: "rangingBanner", entity: "Submissions" },
-  unitsStoreWeek: { field: "unitsStoreWeek", entity: "Submissions" },
-  submissionReason: { field: "submissionReason", entity: "Submissions" },
-  stockAvailability: { field: "stockAvailability", entity: "Submissions" },
-  fbe: { field: "fbe", entity: "Submissions" },
-  dsdViability: { field: "dsdViability", entity: "Submissions" },
-  hasConsideredStm: { field: "hasConsideredStm", entity: "Submissions" },
-  productDeleteStm: { field: "productDeleteStm", entity: "Submissions" },
-  supplierRefCode: { field: "supplierRefCode", entity: "Submissions" },
-  goodsLocation: { field: "goodsLocation", entity: "Submissions" },
-  maxShelfLife: { field: "maxShelfLife", entity: "Submissions" },
-  isHazardous: { field: "isHazardous", entity: "Submissions" },
-  isDangerous: { field: "isDangerous", entity: "Submissions" },
-  packMaterialType: { field: "packMaterialType", entity: "Submissions" },
-  tiPalletConfig: { field: "tiPalletConfig", entity: "Submissions" },
-  hiPalletConfig: { field: "hiPalletConfig", entity: "Submissions" },
+  category:              { field: "category",              entity: "Submissions" },
+  subCategory:           { field: "subCategory",           entity: "Submissions" },
+  segment:               { field: "segment",               entity: "Submissions" },
+  productBrand:          { field: "productBrand",          entity: "Submissions" },
+  countryOrigin:         { field: "countryOrigin",         entity: "Submissions" },
+  stateOrigin:           { field: "stateOrigin",           entity: "Submissions" },
+  wineVarietal:          { field: "wineVarietal",          entity: "Submissions" },
+  wineRegion:            { field: "wineRegion",            entity: "Submissions" },
+  wineSubRegion:         { field: "wineSubRegion",         entity: "Submissions" },
+  wineVintage:           { field: "wineVintage",           entity: "Submissions" },
+  productAge:            { field: "productAge",            entity: "Submissions" },
+  licenseBrewed:         { field: "licenseBrewed",         entity: "Submissions" },
+  hasCiderWET:           { field: "hasCiderWET",           entity: "Submissions" },
+  productDescription:    { field: "productDescription",    entity: "Submissions" },
+  volume:                { field: "volume",                entity: "Submissions" },
+  volumeUoM:             { field: "volumeUoM",             entity: "Submissions" },
+  alcoholVolume:         { field: "alcoholVolume",         entity: "Submissions" },
+  stdDrinks:             { field: "stdDrinks",             entity: "Submissions" },
+  containerType:         { field: "containerType",         entity: "Submissions" },
+  orderUnit:             { field: "orderUnit",             entity: "Submissions" },
+  currency:              { field: "currency",              entity: "Submissions" },
+  rangingBanner:         { field: "rangingBanner",         entity: "Submissions" },
+  unitsStoreWeek:        { field: "unitsStoreWeek",        entity: "Submissions" },
+  submissionReason:      { field: "submissionReason",      entity: "Submissions" },
+  stockAvailability:     { field: "stockAvailability",     entity: "Submissions" },
+  fbe:                   { field: "fbe",                   entity: "Submissions" },
+  dsdViability:          { field: "dsdViability",          entity: "Submissions" },
+  hasConsideredStm:      { field: "hasConsideredStm",      entity: "Submissions" },
+  productDeleteStm:      { field: "productDeleteStm",      entity: "Submissions" },
+  supplierRefCode:       { field: "supplierRefCode",       entity: "Submissions" },
+  goodsLocation:         { field: "goodsLocation",         entity: "Submissions" },
+  maxShelfLife:          { field: "maxShelfLife",          entity: "Submissions" },
+  isHazardous:           { field: "isHazardous",           entity: "Submissions" },
+  isDangerous:           { field: "isDangerous",           entity: "Submissions" },
+  packMaterialType:      { field: "packMaterialType",      entity: "Submissions" },
+  tiPalletConfig:        { field: "tiPalletConfig",        entity: "Submissions" },
+  hiPalletConfig:        { field: "hiPalletConfig",        entity: "Submissions" },
 
-  // Products (optional—only if your model requires product-level attributes)
-  cdsCostModel: { field: "cdsCostModel", entity: "Products" },
+  // PackSizes  
+  cdsCostModel: { field: "cdsCostModel", entity: "PackSizes" },
+  hasGtin:      { field: "hasGtin",      entity: "PackSizes" },
+  Gtin:         { field: "Gtin",         entity: "PackSizes" },
+  size:         { field: "size",         entity: "PackSizes" },
+  height:       { field: "height",       entity: "PackSizes" },
+  width:        { field: "width",        entity: "PackSizes" },
+  length:       { field: "length",       entity: "PackSizes" },
+  weight:       { field: "weight",       entity: "PackSizes" },
 
-  // PackSizes
-  hasGtin: { field: "hasGtin", entity: "PackSizes" },
-  Gtin: { field: "Gtin", entity: "PackSizes" },
-  size: { field: "size", entity: "PackSizes" },
-  height: { field: "height", entity: "PackSizes" },
-  width: { field: "width", entity: "PackSizes" },
-  length: { field: "length", entity: "PackSizes" },
-  weight: { field: "weight", entity: "PackSizes" },
-
-  // CostDetails (normalized from Costs)
-  firstCostPrice: { field: "firstCostPrice", entity: "CostDetails" },
-  hasStateCosts: { field: "hasStateCosts", entity: "CostDetails" },
-  offInvoiceDealVal: { field: "offInvoiceDealVal", entity: "CostDetails" },
+  // CostDetails 
+  firstCostPrice:       { field: "firstCostPrice",       entity: "CostDetails" },
+  hasStateCosts:        { field: "hasStateCosts",        entity: "CostDetails" },
+  offInvoiceDealVal:    { field: "offInvoiceDealVal",    entity: "CostDetails" },
   offInvoiceDealValPer: { field: "offInvoiceDealValPer", entity: "CostDetails" },
-  miscDealVal: { field: "miscDealVal", entity: "CostDetails" },
-  miscDealValPer: { field: "miscDealValPer", entity: "CostDetails" },
-  freightValue: { field: "freightValue", entity: "CostDetails" },
-  freightValuePer: { field: "freightValuePer", entity: "CostDetails" },
-  miscChargeValue: { field: "miscChargeValue", entity: "CostDetails" },
-  miscChargeValuePer: { field: "miscChargeValuePer", entity: "CostDetails" },
-  deferredDeal: { field: "deferredDeal", entity: "CostDetails" },
-  deferredDealPer: { field: "deferredDealPer", entity: "CostDetails" },
+  miscDealVal:          { field: "miscDealVal",          entity: "CostDetails" },
+  miscDealValPer:       { field: "miscDealValPer",       entity: "CostDetails" },
+  freightValue:         { field: "freightValue",         entity: "CostDetails" },
+  freightValuePer:      { field: "freightValuePer",      entity: "CostDetails" },
+  miscChargeValue:      { field: "miscChargeValue",      entity: "CostDetails" },
+  miscChargeValuePer:   { field: "miscChargeValuePer",   entity: "CostDetails" },
+  deferredDeal:         { field: "deferredDeal",         entity: "CostDetails" },
+  deferredDealPer:      { field: "deferredDealPer",      entity: "CostDetails" },
 
   // Prices
   hasPromoFunding: { field: "hasPromoFunding", entity: "Prices" },
-  promoDetails: { field: "promoDetails", entity: "Prices" },
-  promoFreq: { field: "promoFreq", entity: "Prices" },
-  retailPrice: { field: "retailPrice", entity: "Prices" },
-  margin: { field: "margin", entity: "Prices" },
-  promoPrice: { field: "promoPrice", entity: "Prices" },
+  promoDetails:    { field: "promoDetails",    entity: "Prices" },
+  promoFreq:       { field: "promoFreq",       entity: "Prices" },
+  retailPrice:     { field: "retailPrice",     entity: "Prices" },
+  margin:          { field: "margin",          entity: "Prices" },
+  promoPrice:      { field: "promoPrice",      entity: "Prices" },
 
-  // CDSDetails (normalized from CDS)
-  cdsApplicable: { field: "cdsApplicable", entity: "CDSDetails" },
-  cdsState: { field: "cdsState", entity: "CDSDetails" },
-  serviceCost: { field: "serviceCost", entity: "CDSDetails" },
-  cdsRegoNumber: { field: "cdsRegoNumber", entity: "CDSDetails" }
+  // CDSDetails 
+  cdsActDsDSupplied: { field: "cdsActDsDSupplied", entity: "CDSDetails" },
+  cdsApplicable:     { field: "cdsApplicable",     entity: "CDSDetails" },
+  cdsState:          { field: "cdsState",          entity: "CDSDetails" },
+  serviceCost:       { field: "serviceCost",       entity: "CDSDetails" },
+  cdsRegoNumber:     { field: "cdsRegoNumber",     entity: "CDSDetails" },
+  // If present in your sheet, you can add:
+  // cdsActSalesOrg:    { field: "cdsActSalesOrg",    entity: "CDSDetails" },
 };
-// String normalizer used for headers & banners
+
+// ---------- Utilities ----------
 function normalizeStr(s) {
   return String(s || '')
     .trim()
     .replace(/\s+/g, ' ')
     .toLowerCase();
 }
-// Clean header labels (keep your rule consistent with how you map headers)
 function cleanHeader(raw) {
   if (raw == null) return '';
   return String(raw).trim().replace(/\u00A0/g, ' '); // remove non-breaking spaces
 }
-// Build name → ID map using common fields found in your banner master rows
 function buildNameToIDMap(masterRows) {
   const map = {};
   for (const r of masterRows || []) {
@@ -127,22 +143,19 @@ function buildNameToIDMap(masterRows) {
   }
   return map;
 }
-// Robust alias matching inside banner ID extraction
 function extractBannerIDs(rangingBannerStr, nameToID) {
   if (!rangingBannerStr) return [];
   const s = normalizeStr(rangingBannerStr)
     .replace(/\s*-\s*\d+/g, '') // remove " - 123" suffixes if present
     .replace(/;/g, ',');        // unify separators
- const parts = s.split(',').map(p => p.trim()).filter(Boolean);
+  const parts = s.split(',').map(p => p.trim()).filter(Boolean);
   const ids = new Set();
   for (const p of parts) {
     // Exact match
     if (nameToID[p]) { ids.add(nameToID[p]); continue; }
     // Partial contains match
     for (const name in nameToID) {
-      if (p.includes(name)) {
-        ids.add(nameToID[name]);
-      }
+      if (p.includes(name)) ids.add(nameToID[name]);
     }
     // Alias fallbacks
     if (p.includes('bws') && bannerAliasToID['bws']) {
@@ -155,7 +168,7 @@ function extractBannerIDs(rangingBannerStr, nameToID) {
   return Array.from(ids).filter(Boolean);
 }
 
-// ---- Validation helpers & schema ----
+// ---------- Validation helpers & schema ----------
 const LISTS = {
   Category: new Set(['WINE','BEER','PREMIX','SPIRITS','CIDER','OTHER']),
   Country: new Set(['Australia','New Zealand','France','Italy','USA']),
@@ -166,7 +179,7 @@ const LISTS = {
   ContainerPack: new Set(['Glass','Aluminium','PET']),
   CostModel: new Set(['Explicit','OnInvoice'])
 };
-// Case-insensitive membership check for sets
+
 const inSet = (set, val) => {
   const s = String(val || '');
   return set.has(s) || set.has(s.toUpperCase());
@@ -179,6 +192,7 @@ const toBool = v => {
   const s = String(v).trim().toLowerCase();
   return ['y','yes','true','t','1'].includes(s);
 };
+
 function requiresRetailPriceForBannerPack(entityData, priceRow) {
   const rb = normalize(entityData.Submissions?.rangingBanner || '');
   const soldEA  = !!entityData.PackSizes?.__soldAsEA;
@@ -188,104 +202,141 @@ function requiresRetailPriceForBannerPack(entityData, priceRow) {
   if (rb.includes('bws')) return (soldEA || soldMPK || soldCAR);
   return false;
 }
-// ✅ FIX: pass full entity context into requiredIf and validations
-function basicValidate(value, rule, fullObj, entityName, fieldName, entityContext) {
+
+// ---------- Validator with skipCollector ----------
+function basicValidate(value, rule, fullObj, entityName, fieldName, entityContext, skipCollector) {
   const errors = [];
   const present = !(value === null || value === '' || typeof value === 'undefined');
-  // Use the intended context: rule.requiredIf(entityContext, fullObj)
   const required = rule.required || (rule.requiredIf && rule.requiredIf(entityContext, fullObj));
-  if (required && !present) { errors.push(`${entityName}.${fieldName} is mandatory`); return errors; }
+
+  if (required && !present) {
+    errors.push(`${entityName}.${fieldName} is mandatory`);
+    if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+    return errors;
+  }
   if (!present) return errors;
+
   switch (rule.type) {
     case 'string': {
       const str = String(value);
-      if (rule.minLen && str.trim().length < rule.minLen) errors.push(`${entityName}.${fieldName} must be at least ${rule.minLen} characters`);
-      if (rule.maxLen && str.trim().length > rule.maxLen) errors.push(`${entityName}.${fieldName} must be at most ${rule.maxLen} characters`);
-      if (rule.regex && !rule.regex.test(str)) errors.push(rule.message || `${entityName}.${fieldName} has invalid format`);
-      if (rule.inList && rule.inList instanceof Set && !inSet(rule.inList, str)) errors.push(`${entityName}.${fieldName} must be one of the allowed list values`);
+      if (rule.minLen && str.trim().length < rule.minLen) {
+        errors.push(`${entityName}.${fieldName} must be at least ${rule.minLen} characters`);
+        if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+      }
+      if (rule.maxLen && str.trim().length > rule.maxLen) {
+        errors.push(`${entityName}.${fieldName} must be at most ${rule.maxLen} characters`);
+        if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+      }
+      if (rule.regex && !rule.regex.test(str)) {
+        errors.push(rule.message || `${entityName}.${fieldName} has invalid format`);
+        if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+      }
+      if (rule.inList && rule.inList instanceof Set && !inSet(rule.inList, str)) {
+        errors.push(`${entityName}.${fieldName} must be one of the allowed list values`);
+        if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+      }
       break;
     }
     case 'number': {
       const num = typeof value === 'number' ? value : Number(value);
-      if (Number.isNaN(num)) errors.push(`${entityName}.${fieldName} must be a number`);
-      if (rule.min != null && num < rule.min) errors.push(`${entityName}.${fieldName} must be ≥ ${rule.min}`);
-      if (rule.max != null && num > rule.max) errors.push(`${entityName}.${fieldName} must be ≤ ${rule.max}`);
+      if (Number.isNaN(num)) {
+        errors.push(`${entityName}.${fieldName} must be a number`);
+        if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+      }
+      if (rule.min != null && num < rule.min) {
+        errors.push(`${entityName}.${fieldName} must be ≥ ${rule.min}`);
+        if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+      }
+      if (rule.max != null && num > rule.max) {
+        errors.push(`${entityName}.${fieldName} must be ≤ ${rule.max}`);
+        if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+      }
       break;
     }
     case 'date': {
-      if (!isDate(value)) errors.push(`${entityName}.${fieldName} must be a valid date`);
-      if (rule.gtToday && isDate(value)) {
+      if (!isDate(value)) {
+        errors.push(`${entityName}.${fieldName} must be a valid date`);
+        if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+      } else if (rule.gtToday) {
         const t = new Date(value).getTime();
         const today = new Date(); today.setHours(0,0,0,0);
-        if (t <= today.getTime()) errors.push(`${entityName}.${fieldName} must be later than today`);
+        if (t <= today.getTime()) {
+          errors.push(`${entityName}.${fieldName} must be later than today`);
+          if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+        }
       }
       break;
     }
     case 'boolean': {
-      if (typeof value !== 'boolean') errors.push(`${entityName}.${fieldName} must be true/false`);
+      if (typeof value !== 'boolean') {
+        errors.push(`${entityName}.${fieldName} must be true/false`);
+        if (skipCollector) addSkip(skipCollector, fieldName, entityName, 'validation_failed', value);
+      }
       break;
     }
   }
   return errors;
 }
 
-function runEntityValidation(schema, entityName, obj, entityContext) {
+function runEntityValidation(schema, entityName, obj, entityContext, skipCollector) {
   const rules = schema[entityName] || {};
   const errors = [];
   for (const field of Object.keys(rules)) {
     const rule = rules[field];
-    errors.push(...basicValidate(obj[field], rule, obj, entityName, field, entityContext));
+    errors.push(...basicValidate(obj[field], rule, obj, entityName, field, entityContext, skipCollector));
   }
   return errors;
 }
 
 function compoundValidations(entityData) {
   const errs = [];
+
   // category=WINE → varietal & region mandatory
   if (entityData.Submissions?.category === 'WINE') {
     if (!entityData.Submissions.wineVarietal) errs.push('Submissions.wineVarietal is mandatory for WINE');
     if (!entityData.Submissions.wineRegion)   errs.push('Submissions.wineRegion is mandatory for WINE');
   }
-  // At least one pack type selected
+
+  // Pack sold → dims & weight required
   const soldEA  = !!entityData.PackSizes?.__soldAsEA;
   const soldMPK = !!entityData.PackSizes?.__soldAsMPK;
   const soldCAR = !!entityData.PackSizes?.__soldAsCAR;
-  // if (!soldEA && !soldMPK && !soldCAR) errs.push('PackSizes: Select at least one pack type (EA/MPK/CAR)');
-  // When pack sold → dims & weight required
   if (soldEA || soldMPK || soldCAR) {
     ['height','width','length','weight'].forEach(dim => {
       const v = entityData.PackSizes[dim];
       if (v == null || v === '') errs.push(`PackSizes.${dim} is mandatory when pack is sold as EA/MPK/CAR`);
     });
   }
+
   // GTIN rule when hasGtin=true
   if (entityData.PackSizes?.hasGtin === true) {
     const g = entityData.PackSizes?.Gtin;
     if (!g || String(g).length < 5 || String(g).length > 20)
       errs.push('PackSizes.Gtin must be 5–20 characters when hasGtin is TRUE');
   }
-  // promoPrice ≤ listPrice
+
+  // promoPrice ≤ listPrice (if listPrice present)
   for (const p of entityData.Prices || []) {
     const lp = Number(p.listPrice), pp = Number(p.promoPrice);
-    if (!Number.isNaN(lp) && !Number.isNaN(pp) && pp > lp) errs.push('Prices.promoPrice must be ≤ listPrice');
+    if (!Number.isNaN(lp) && !Number.isNaN(pp) && pp > lp) {
+      errs.push('Prices.promoPrice must be ≤ listPrice');
+    }
   }
-  // stockAvailability > today (extra guard)
-  // if (entityData.Submissions?.stockAvailability && isDate(entityData.Submissions.stockAvailability)) {
-  //   const t = new Date(entityData.Submissions.stockAvailability).getTime();
-  //   const today = new Date(); today.setHours(0,0,0,0);
-  //   if (t <= today.getTime()) errs.push('Submissions.stockAvailability must be later than today');
-  // }
+
   // CDS rules when applicable
   if (entityData.PackSizes?.cdsApplicable === true) {
     if (!entityData.PackSizes?.cdsCostModel) errs.push('PackSizes.cdsCostModel is mandatory when CDS is applicable');
+
     const states = entityData.CDSDetails?.cdsState || entityData.Submissions?.cdsState;
     if (!states || !Array.isArray(states) || states.length === 0)
       errs.push('CDSDetails.cdsState must contain at least one state when CDS is applicable');
+
     if (entityData.CDSDetails?.serviceCost != null) {
       const sc = Number(entityData.CDSDetails.serviceCost);
       if (Number.isNaN(sc) || sc <= 0) errs.push('CDSDetails.serviceCost must be > 0 when provided');
     }
   }
+
   return errs;
 }
 
@@ -307,39 +358,25 @@ const validationSchema = {
     segment:            { required: true, type: 'string' }, // TODO: hook real list per SubCategory
     productBrand:       { required: true, type: 'string', maxLen: 40 },
     countryOrigin:      { required: true, type: 'string', inList: LISTS.Country },
-    // stateOrigin:        { requiredIf: d => d.countryOrigin === 'Australia', type: 'string', inList: LISTS.StateAU },
     wineVarietal:       { requiredIf: d => d.category === 'WINE', type: 'string' },
     wineRegion:         { requiredIf: d => d.category === 'WINE', type: 'string' },
-    // productDescription: { required: true, type: 'string', maxLen: 1000 },
     volume:             { required: true, type: 'number', min: 0.001 },
-    // volumeUoM:          { required: true, type: 'string', inList: LISTS.VolumeUoM },
     alcoholVolume:      { required: true, type: 'number', min: 0, max: 100 },
     containerType:      { required: true, type: 'string', inList: LISTS.Vessel },
     orderUnit:          { required: true, type: 'number', min: 1 },
     netLUC:             { required: true, type: 'number', min: 0.0001 },
-    // currency:           { required: true, type: 'string', inList: LISTS.Currency },
     rangingBanner:      { required: true, type: 'string' },
     submissionReason:   { required: true, type: 'string' },
-    // stockAvailability:  { required: true, type: 'date', gtToday: true },
-    // fbe:                { required: true, type: 'boolean' },
   },
-  Products: {
-    // productName: { required: true, type: 'string', minLen: 2 },
-    // sku:         { required: true, type: 'string' },
-  },
+  Products: {},
   PackSizes: {
-    // hasGtin: { required: false, type: 'boolean' },
-    // Gtin:    { requiredIf: d => d.hasGtin === true, type: 'string', minLen: 5, maxLen: 20 },
     height:  { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
     width:   { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
     length:  { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
     weight:  { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
     size:    { requiredIf: d => d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 1 },
-    // tiPalletConfig: { required: true, type: 'number', min: 1 },
-    // hiPalletConfig: { required: true, type: 'number', min: 1 },
   },
   Prices: {
-    // listPrice:       { required: true, type: 'number', min: 0.0001 },
     promoPrice:      { required: false, type: 'number', min: 0 },
     retailPrice:     { requiredIf: (entityData, priceRow) => requiresRetailPriceForBannerPack(entityData, priceRow), type: 'number', min: 0.0001 },
     rangingBannerID: { required: true, type: 'string' },
@@ -348,88 +385,75 @@ const validationSchema = {
     stateID: { required: true, type: 'string' },
   }
 };
-// ---- Service Implementation ----
+
+// ---------- Service ----------
 export default cds.service.impl(async function () {
   const app = cds.app;
+
   app.post('/uploadBulk', upload.single('file'), async (req, res) => {
     try {
       if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
 
-      // Parse Excel
-      // const buffer = req.file.buffer;
-      // const workbook = XLSX.read(buffer, { type: 'buffer' });
-      // const inputSheet = workbook.Sheets['Updated Input Tab'];
-      // if (!inputSheet) return res.status(400).json({ error: 'Updated Input Tab sheet not found' });
+      // Parse Excel (exceljs)
+      const buffer = req.file.buffer;
+      const wb = new ExcelJS.Workbook();
+      await wb.xlsx.load(buffer);
 
-      // const sheetData = XLSX.utils.sheet_to_json(inputSheet, { header: 1, defval: null });
-      
-// Parse Excel (exceljs)
+      // Log available sheet names
+      console.log('Available sheets:', wb.worksheets.map(w => w.name));
 
+      const worksheet =
+        wb.getWorksheet('Updated Input Tab') ||
+        wb.worksheets[0];
 
-// Inside your async handler:
-const buffer = req.file.buffer;
+      if (!worksheet) {
+        return res.status(400).json({ error: 'Updated Input Tab sheet not found' });
+      }
 
-const wb = new ExcelJS.Workbook();
-await wb.xlsx.load(buffer);
+      function normalizeCellValue(v) {
+        if (v == null || v === '') return null;
+        if (v instanceof Date) return v; // keep Date instances
+        if (typeof v === 'object') {
+          const anyV = v;
+          if (anyV && anyV.text != null) return anyV.text;           // RichText/plain text
+          if (anyV && anyV.result != null) return anyV.result;        // Formula result
+          if (anyV && anyV.hyperlink && anyV.text != null) return anyV.text;
+          return String(v);                                           // fallback stringify
+        }
+        return v; // number, string, boolean
+      }
 
-// Log available sheet names
-console.log('Available sheets:', wb.worksheets.map(w => w.name));
+      // More robust 2D array builder
+      function worksheetToArray(ws) {
+        const rows = [];
+        let globalMaxCol = ws.columnCount;
 
-const worksheet =
-  wb.getWorksheet('Updated Input Tab') ||
-  wb.worksheets[0];
+        // In case columnCount under‑reports (merged/empty tails), probe rows:
+        ws.eachRow({ includeEmpty: true }, (row) => {
+          const probe = Math.max(
+            ws.columnCount || 0,
+            (row.values?.length || 1) - 1,       // row.values is 1‑indexed; index 0 is empty
+            row.cellCount || 0
+          );
+          if (probe > globalMaxCol) globalMaxCol = probe;
+        });
 
-if (!worksheet) {
-  return res.status(400).json({ error: 'Updated Input Tab sheet not found' });
-}
+        ws.eachRow({ includeEmpty: true }, (row) => {
+          const arr = new Array(globalMaxCol).fill(null);
+          for (let c = 1; c <= globalMaxCol; c++) {
+            const cell = row.getCell(c);
+            arr[c - 1] = normalizeCellValue(cell.value);
+          }
+          rows.push(arr);
+        });
 
-function normalizeCellValue(v) {
-  if (v == null || v === '') return null;
-  if (v instanceof Date) return v; // keep Date instances
-  if (typeof v === 'object') {
-    const anyV = v;
-    if (anyV && anyV.text != null) return anyV.text;           // RichText/plain text
-    if (anyV && anyV.result != null) return anyV.result;        // Formula result
-    if (anyV && anyV.hyperlink && anyV.text != null) return anyV.text;
-    return String(v);                                           // fallback stringify
-  }
-  return v; // number, string, boolean
-}
+        return rows;
+      }
 
-// More robust 2D array builder
-function worksheetToArray(ws) {
-  const rows = [];
-  let globalMaxCol = ws.columnCount;
-
-  // In case columnCount under‑reports (merged/empty tails), probe rows:
-  ws.eachRow({ includeEmpty: true }, (row) => {
-    const probe = Math.max(
-      ws.columnCount || 0,
-      (row.values?.length || 1) - 1,       // row.values is 1‑indexed; index 0 is empty
-      row.cellCount || 0
-    );
-    if (probe > globalMaxCol) globalMaxCol = probe;
-  });
-
-  ws.eachRow({ includeEmpty: true }, (row, rowNumber) => {
-    const arr = new Array(globalMaxCol).fill(null);
-    for (let c = 1; c <= globalMaxCol; c++) {
-      const cell = row.getCell(c);
-      arr[c - 1] = normalizeCellValue(cell.value);
-    }
-    rows.push(arr);
-  });
-
-  return rows;
-}
-
-const sheetData = worksheetToArray(worksheet);
-
-// Quick sanity logs (optional)
-console.log('Row count:', sheetData.length);
-console.log('First header row (index 6, i.e. Excel row 7):', sheetData[6]?.slice(9, 20));
-console.log('Header question row (index 8):', sheetData[8]?.slice(9, 20));
-
+      const sheetData = worksheetToArray(worksheet);
+      console.log('Row count:', sheetData.length);
+      console.log('First header row (index 6, i.e. Excel row 7):', sheetData[6]?.slice(9, 20));
+      console.log('Header question row (index 8):', sheetData[8]?.slice(9, 20));
 
       // Template specifics
       const headerRowIndex = 6;        // Excel row 7 (Field Names)
@@ -448,50 +472,17 @@ console.log('Header question row (index 8):', sheetData[8]?.slice(9, 20));
         headers.push(header);
         headerColIdx.push(col);
       }
-      /** Build header questions — map (unique keys), list (preserve duplicates), and tagged list */
-      const headerQuestionsMap = {};          // FieldName -> Question (unique)
-      const headerQuestionsList = [];         // [{ fieldName, question, columnIndex }]
-      const headerQuestionsListTagged = [];   // [{ fieldNameTagged, baseFieldName, question, columnIndex }]
+
+      /** Build header questions (optional enrichment) */
+      const headerQuestionsMap = {};
       const questionRow = sheetData[headerQuestionRowIndex] || [];
-      // Track duplicate counts to produce tags like field#1, field#2 ...
-      const fieldCounts = {};
       headers.forEach((fieldName, idx) => {
         const actualCol = headerColIdx[idx];
         const qRaw = questionRow[actualCol];
         const qText = qRaw == null ? '' : String(qRaw).trim();
-        // Unique map (last one wins for duplicates)
         headerQuestionsMap[fieldName] = qText;
-        // List (preserves duplicates and order)
-        headerQuestionsList.push({
-          fieldName,
-          question: qText,
-          columnIndex: actualCol
-        });
-        // Tagged list (duplicate-aware)
-        fieldCounts[fieldName] = (fieldCounts[fieldName] || 0) + 1;
-        const occ = fieldCounts[fieldName];
-        const tagged = fieldCounts[fieldName] > 1 ? `${fieldName}#${occ}` : `${fieldName}#1`;
-        headerQuestionsListTagged.push({
-          fieldNameTagged: tagged,
-          baseFieldName: fieldName,
-          question: qText,
-          columnIndex: actualCol
-        });
       });
-      // Build a grouped map only for duplicates
-      const duplicateHeaderQuestionsMap = {};
-      for (const item of headerQuestionsListTagged) {
-        const base = item.baseFieldName;
-        const count = fieldCounts[base] || 0;
-        if (count > 1) {
-          if (!duplicateHeaderQuestionsMap[base]) duplicateHeaderQuestionsMap[base] = [];
-          duplicateHeaderQuestionsMap[base].push({
-            fieldNameTagged: item.fieldNameTagged,
-            question: item.question,
-            columnIndex: item.columnIndex
-          });
-        }
-      }
+
       /** Helper: is entire row segment blank across real header columns */
       function isRowSegmentBlank(rowArr) {
         for (const col of headerColIdx) {
@@ -500,6 +491,7 @@ console.log('Header question row (index 8):', sheetData[8]?.slice(9, 20));
         }
         return true;
       }
+
       /** Collect data rows → start at row 12 and stop at first fully blank row */
       const dataRows = [];
       for (let i = startDataRowIndex; i < sheetData.length; i++) {
@@ -511,6 +503,7 @@ console.log('Header question row (index 8):', sheetData[8]?.slice(9, 20));
         }
         dataRows.push(rowData);
       }
+
       /** Load banner master (optional) */
       let nameToID = {};
       try {
@@ -519,6 +512,7 @@ console.log('Header question row (index 8):', sheetData[8]?.slice(9, 20));
       } catch (e) {
         nameToID = {};
       }
+
       /** Transform to structured entries */
       const structuredData = [];
       for (const row of dataRows) {
@@ -532,45 +526,67 @@ console.log('Header question row (index 8):', sheetData[8]?.slice(9, 20));
           Prices: [],
           CDSDetails: {}
         };
+
         const priceObj = {};
+        const skippedFields = [];   // per-row skip collector
+
         headers.forEach((fieldName, idx) => {
+          const actualCol = headerColIdx[idx];
           const value = row[idx];
-          if (value === null || value === '') return;
-          // Defensive guard for headerMapping
+
           const mapping = headerMapping ? headerMapping[fieldName] : null;
-          if (mapping) {
-            const { entity, field } = mapping;
-            if (entity === 'Prices') {
-              priceObj[field] = value;
+
+          if (!mapping) {
+            // Fallback: keep unmapped non-blank values in Submissions (not counted as "skipped")
+            if (!(value === null || value === '')) {
+              entityData.Submissions[fieldName] = value;
             } else {
-              entityData[entity][field] = value;
+              // Unmapped & blank → expose for visibility
+              addSkip(skippedFields, fieldName, 'Unknown', 'mapped_but_blank', value, actualCol);
             }
+            return;
+          }
+
+          // Mapped but blank → record skip
+          if (value === null || value === '') {
+            addSkip(skippedFields, fieldName, mapping.entity, 'mapped_but_blank', value, actualCol);
+            return;
+          }
+
+          // Normal mapping
+          const { entity, field } = mapping;
+          if (entity === 'Prices') {
+            priceObj[field] = value;
           } else {
-            // fallback: keep in Submissions with original header name
-            entityData.Submissions[fieldName] = value;
+            entityData[entity][field] = value;
           }
         });
+
         if (Object.keys(priceObj).length > 0) entityData.Prices.push(priceObj);
+
         // IDs & relationships
         const supplierID   = uuidv4();
         const submissionID = uuidv4();
         const productID    = uuidv4();
         const contactID    = uuidv4();
         const packSizeID   = uuidv4();
-        entityData.CDSDetails.stateID = 'DEFAULT' + Math.random().toString(36).substring(2, 8);
-        entityData.CostDetails.stateID = 'DEFAULT' + Math.random().toString(36).substring(2, 8);
-        entityData.Suppliers.supplierID = supplierID;
-        entityData.Submissions.submissionID = submissionID;
-        entityData.Submissions.supplierID = supplierID;
-        entityData.Submissions.productID = productID;
-        entityData.Products.productID = productID;
-        entityData.Contacts.contactID = contactID;
-        entityData.Contacts.supplierID = supplierID;
-        entityData.Contacts.submissionID = submissionID;
-        entityData.PackSizes.packSizeID = packSizeID;
-        entityData.PackSizes.submissionID = submissionID;
-        entityData.CostDetails.submissionID = submissionID;
-        entityData.CDSDetails.submissionID = submissionID;
+
+        entityData.CDSDetails.stateID   = 'DEFAULT' + Math.random().toString(36).substring(2, 8);
+        entityData.CostDetails.stateID  = 'DEFAULT' + Math.random().toString(36).substring(2, 8);
+
+        entityData.Suppliers.supplierID         = supplierID;
+        entityData.Submissions.submissionID     = submissionID;
+        entityData.Submissions.supplierID       = supplierID;
+        entityData.Submissions.productID        = productID;
+        entityData.Products.productID           = productID;
+        entityData.Contacts.contactID           = contactID;
+        entityData.Contacts.supplierID          = supplierID;
+        entityData.Contacts.submissionID        = submissionID;
+        entityData.PackSizes.packSizeID         = packSizeID;
+        entityData.PackSizes.submissionID       = submissionID;
+        entityData.CostDetails.submissionID     = submissionID;
+        entityData.CDSDetails.submissionID      = submissionID;
+
         // Ensure rangingBannerID on Prices
         const bannerIDs = extractBannerIDs(entityData.Submissions.rangingBanner, nameToID);
         if (entityData.Prices && entityData.Prices.length > 0) {
@@ -598,54 +614,75 @@ console.log('Header question row (index 8):', sheetData[8]?.slice(9, 20));
             }
           }
         }
-        // ✅ FIX: robust sold-as flags (Excel may provide strings)
+
+        // robust sold-as flags (Excel may provide strings)
         entityData.PackSizes.__soldAsEA  = toBool(entityData.Submissions?.soldEA);
         entityData.PackSizes.__soldAsMPK = toBool(entityData.Submissions?.soldMPK);
         entityData.PackSizes.__soldAsCAR = toBool(entityData.Submissions?.soldCAR);
-        // ✅ FIX: run schema validations per entity with full context
+
+        // Run schema validations per entity with full context (pass skip collector)
         let vErrors = []
-          .concat(runEntityValidation(validationSchema, 'Suppliers',   entityData.Suppliers,   entityData))
-          .concat(runEntityValidation(validationSchema, 'Contacts',    entityData.Contacts,    entityData))
-          .concat(runEntityValidation(validationSchema, 'Products',    entityData.Products,    entityData))
-          .concat(runEntityValidation(validationSchema, 'Submissions', entityData.Submissions, entityData))
-          .concat(runEntityValidation(validationSchema, 'PackSizes',   entityData.PackSizes,   entityData))
-          .concat(runEntityValidation(validationSchema, 'CDSDetails',  entityData.CDSDetails,  entityData))
-          .concat((entityData.Prices || []).flatMap(p => runEntityValidation(validationSchema, 'Prices', p, entityData)));
-        // ✅ FIX: cross-field rules
+          .concat(runEntityValidation(validationSchema, 'Suppliers',   entityData.Suppliers,   entityData, skippedFields))
+          .concat(runEntityValidation(validationSchema, 'Contacts',    entityData.Contacts,    entityData, skippedFields))
+          .concat(runEntityValidation(validationSchema, 'Products',    entityData.Products,    entityData, skippedFields))
+          .concat(runEntityValidation(validationSchema, 'Submissions', entityData.Submissions, entityData, skippedFields))
+          .concat(runEntityValidation(validationSchema, 'PackSizes',   entityData.PackSizes,   entityData, skippedFields))
+          .concat(runEntityValidation(validationSchema, 'CDSDetails',  entityData.CDSDetails,  entityData, skippedFields))
+          .concat((entityData.Prices || []).flatMap(p => runEntityValidation(validationSchema, 'Prices', p, entityData, skippedFields)));
+
+        // Cross-field rules
         vErrors = vErrors.concat(compoundValidations(entityData));
-        // ✅ FIX: ensure at least one price row exists
+
+        // ensure at least one price row exists
         if (!entityData.Prices || entityData.Prices.length === 0) {
           vErrors.push('Prices record is mandatory');
         }
-        // ✅ FIX: attach errors to this row
+
+        // attach errors to this row
         if (vErrors.length) {
           entityData.__error = (entityData.__error ? entityData.__error + '; ' : '') + vErrors.join('; ');
         }
+
+        // attach skip collector
+        entityData.__skippedFields = skippedFields;
+
         structuredData.push(entityData);
       }
+
       // ---- Inserts via per-row transactions with better logging & error reporting ----
       const rowErrors = [];
       const rowResults = [];
+
       for (let idx = 0; idx < structuredData.length; idx++) {
         const entry = structuredData[idx];
-        let excelRowNum = startDataRowIndex + idx + 1; // human-friendly row number
+        const excelRowNum = startDataRowIndex + idx + 1; // human-friendly row number
+
         // Always create a clean transaction per row
         const txRow = cds.transaction(req);
+
         try {
           // Skip rows that already carry validation errors
           if (entry.__error) {
-function addRowError(rowErrors, row, message) {
-  const exists = rowErrors.find(err => err.row === row);
-  if (!exists) {
-    rowErrors.push({ row, message });
-  }
-}
-// Usage:
-addRowError(rowErrors, excelRowNum, entry.__error); // For validation
-addRowError(rowErrors, excelRowNum, e?.message || String(e)); // For DB error
-            await txRow.rollback(new Error(entry.__error)); // ensure no partial writes for the row
+            // mark mapped fields as skipped due to row-level error
+            const mappedFields = []
+              .concat(Object.entries(entry.Suppliers).map(([f,v]) => ({ entity: 'Suppliers',   field: f, value: v })))
+              .concat(Object.entries(entry.Contacts).map(([f,v]) => ({ entity: 'Contacts',    field: f, value: v })))
+              .concat(Object.entries(entry.Products).map(([f,v]) => ({ entity: 'Products',    field: f, value: v })))
+              .concat(Object.entries(entry.Submissions).map(([f,v]) => ({ entity: 'Submissions',field: f, value: v })))
+              .concat(Object.entries(entry.PackSizes).map(([f,v]) => ({ entity: 'PackSizes',  field: f, value: v })))
+              .concat(Object.entries(entry.CostDetails).map(([f,v]) => ({ entity: 'CostDetails',field: f, value: v })))
+              .concat((entry.Prices || []).flatMap(p => Object.entries(p).map(([f,v]) => ({ entity: 'Prices', field: f, value: v }))))
+              .concat(Object.entries(entry.CDSDetails).map(([f,v]) => ({ entity: 'CDSDetails',field: f, value: v })));
+
+            for (const m of mappedFields) {
+              addSkip(entry.__skippedFields, m.field, m.entity, 'row_error_prevented_insert', m.value);
+            }
+
+            addRowError(rowErrors, excelRowNum, entry.__error, 'validation');
+            try { await txRow.rollback(new Error(entry.__error)); } catch {}
             continue;
           }
+
           // Insert in deterministic order
           if (Object.keys(entry.Suppliers).length)
             await txRow.run(INSERT.into('esp.productsubmission.Suppliers').entries(entry.Suppliers));
@@ -663,27 +700,41 @@ addRowError(rowErrors, excelRowNum, e?.message || String(e)); // For DB error
             await txRow.run(INSERT.into('esp.productsubmission.Prices').entries(entry.Prices));
           if (Object.keys(entry.CDSDetails).length)
             await txRow.run(INSERT.into('esp.productsubmission.CDSDetails').entries(entry.CDSDetails));
+
           await txRow.commit();
           rowResults.push({ row: excelRowNum, status: 'success' });
           console.log(`[Row ${excelRowNum}] ✅ Inserted successfully`);
         } catch (e) {
           console.error(`[Row ${excelRowNum}] ❌ Insert failed:`, e?.message || e);
-function addRowError(rowErrors, row, message) {
-  const exists = rowErrors.find(err => err.row === row);
-  if (!exists) {
-    rowErrors.push({ row, message });
-  }
-}
-// Usage:
-addRowError(rowErrors, excelRowNum, entry.__error); // For validation
-addRowError(rowErrors, excelRowNum, e?.message || String(e)); // For DB error
+
+          // mark mapped fields as skipped due to DB error
+          const mappedFields = []
+            .concat(Object.entries(entry.Suppliers).map(([f,v]) => ({ entity: 'Suppliers',   field: f, value: v })))
+            .concat(Object.entries(entry.Contacts).map(([f,v]) => ({ entity: 'Contacts',    field: f, value: v })))
+            .concat(Object.entries(entry.Products).map(([f,v]) => ({ entity: 'Products',    field: f, value: v })))
+            .concat(Object.entries(entry.Submissions).map(([f,v]) => ({ entity: 'Submissions',field: f, value: v })))
+            .concat(Object.entries(entry.PackSizes).map(([f,v]) => ({ entity: 'PackSizes',  field: f, value: v })))
+            .concat(Object.entries(entry.CostDetails).map(([f,v]) => ({ entity: 'CostDetails',field: f, value: v })))
+            .concat((entry.Prices || []).flatMap(p => Object.entries(p).map(([f,v]) => ({ entity: 'Prices', field: f, value: v }))))
+            .concat(Object.entries(entry.CDSDetails).map(([f,v]) => ({ entity: 'CDSDetails',field: f, value: v })));
+
+          for (const m of mappedFields) {
+            addSkip(entry.__skippedFields, m.field, m.entity, 'db_error', m.value);
+          }
+
+          addRowError(rowErrors, excelRowNum, entry.__error, 'validation');
+          addRowError(rowErrors, excelRowNum, e?.message || String(e), 'db');
+
           try { await txRow.rollback(e); } catch {}
         }
       }
+
       // ---- Response: status reflects success / partial / failure ----
       const totalRows = structuredData.length;
       const successRows = rowResults.length;
+
       const responseBody = {
+        row:successRows,
         message:
           successRows === totalRows
             ? 'Upload processed successfully'
@@ -695,9 +746,14 @@ addRowError(rowErrors, excelRowNum, e?.message || String(e)); // For DB error
           rowsInserted: successRows,
           rowsErrored: rowErrors.length,
         },
-        errors: rowErrors,           // [{ row, type: 'validation'|'db', message }]
-        previewData: structuredData, // keep for debugging if needed
+        errors: rowErrors, // [{ row, type, message }]
+        skippedByRow: structuredData.map((entry, idx) => ({
+          row: startDataRowIndex + idx + 1,         // Excel row number
+          skippedFields: entry.__skippedFields || []
+        })),
+        // previewData: structuredData, // keep for debugging if needed
       };
+
       if (successRows === totalRows) {
         return res.status(200).json(responseBody);
       } else if (successRows === 0) {
