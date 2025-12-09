@@ -41,45 +41,64 @@ const headerMapping = {
   phoneNumber: { field: "phoneNumber", entity: "Contacts" },
   email:       { field: "email",       entity: "Contacts" },
   // Submissions (core)
-  netLUC:                { field: "netLUC",                entity: "Submissions" },
-  submissionDescription: { field: "submissionDescription", entity: "Submissions" },
-  category:              { field: "category",              entity: "Submissions" },
-  subCategory:           { field: "subCategory",           entity: "Submissions" },
-  segment:               { field: "segment",               entity: "Submissions" },
-  productBrand:          { field: "productBrand",          entity: "Submissions" },
-  countryOrigin:         { field: "countryOrigin",         entity: "Submissions" },
-  stateOrigin:           { field: "stateOrigin",           entity: "Submissions" },
-  wineVarietal:          { field: "wineVarietal",          entity: "Submissions" },
-  wineRegion:            { field: "wineRegion",            entity: "Submissions" },
-  wineSubRegion:         { field: "wineSubRegion",         entity: "Submissions" },
-  wineVintage:           { field: "wineVintage",           entity: "Submissions" },
-  productAge:            { field: "productAge",            entity: "Submissions" },
-  licenseBrewed:         { field: "licenseBrewed",         entity: "Submissions" },
-  hasCiderWET:           { field: "hasCiderWET",           entity: "Submissions" },
-  productDescription:    { field: "productDescription",    entity: "Submissions" },
-  volume:                { field: "volume",                entity: "Submissions" },
-  volumeUoM:             { field: "volumeUoM",             entity: "Submissions" },
-  alcoholVolume:         { field: "alcoholVolume",         entity: "Submissions" },
-  stdDrinks:             { field: "stdDrinks",             entity: "Submissions" },
-  containerType:         { field: "containerType",         entity: "Submissions" },
-  orderUnit:             { field: "orderUnit",             entity: "Submissions" },
-  currency:              { field: "currency",              entity: "Submissions" },
-  rangingBanner:         { field: "rangingBanner",         entity: "Submissions" },
-  unitsStoreWeek:        { field: "unitsStoreWeek",        entity: "Submissions" },
-  submissionReason:      { field: "submissionReason",      entity: "Submissions" },
-  stockAvailability:     { field: "stockAvailability",     entity: "Submissions" },
-  fbe:                   { field: "fbe",                   entity: "Submissions" },
-  dsdViability:          { field: "dsdViability",          entity: "Submissions" },
-  hasConsideredStm:      { field: "hasConsideredStm",      entity: "Submissions" },
-  productDeleteStm:      { field: "productDeleteStm",      entity: "Submissions" },
-  supplierRefCode:       { field: "supplierRefCode",       entity: "Submissions" },
-  goodsLocation:         { field: "goodsLocation",         entity: "Submissions" },
-  maxShelfLife:          { field: "maxShelfLife",          entity: "Submissions" },
-  isHazardous:           { field: "isHazardous",           entity: "Submissions" },
-  isDangerous:           { field: "isDangerous",           entity: "Submissions" },
-  packMaterialType:      { field: "packMaterialType",      entity: "Submissions" },
-  tiPalletConfig:        { field: "tiPalletConfig",        entity: "Submissions" },
-  hiPalletConfig:        { field: "hiPalletConfig",        entity: "Submissions" },
+
+// === Submissions (only fields that actually exist in esp.Submissions) ===
+submissionDescriptions: { field: "submissionDescriptions", entity: "Submissions" }, // was submissionDescription
+rangingBanner:          { field: "rangingBanner",          entity: "Submissions" },
+submissionReason:       { field: "submissionReason",       entity: "Submissions" },
+stockAvailability:      { field: "stockAvailability",      entity: "Submissions" },
+fbe:                    { field: "fbe",                    entity: "Submissions" },
+hasConsideredStm:       { field: "hasConsideredStm",       entity: "Submissions" },
+productDeleteStm:       { field: "productDeleteStm",       entity: "Submissions" },
+
+// Products
+productBrand:      { field: "productBrand",     entity: "Products" },
+category:          { field: "category",         entity: "Products" },
+subCategory:       { field: "subCategory",      entity: "Products" },
+segment:           { field: "segment",          entity: "Products" },
+
+countryOrigin:     { field: "countryOrigin",    entity: "Products" },
+stateOrigin:       { field: "stateOrigin",      entity: "Products" },
+
+wineVarietal:      { field: "wineVarietal",     entity: "Products" },
+wineRegion:        { field: "wineRegion",       entity: "Products" },
+wineSubRegion:     { field: "wineSubRegion",    entity: "Products" },
+wineVintage:       { field: "wineVintage",      entity: "Products" },
+
+productAge:        { field: "productAge",       entity: "Products" },
+licenseBrewed:     { field: "licenseBrewed",    entity: "Products" },
+hasCiderWet:       { field: "hasCiderWet",      entity: "Products" }, // was hasCiderWET
+
+productDescription:{ field: "productDescription",entity: "Products" },
+
+volume:            { field: "volume",           entity: "Products" },
+volumeUoM:         { field: "volumeUoM",        entity: "Products" },
+alcoholvolume:     { field: "alcoholvolume",    entity: "Products" }, // was alcoholVolume
+stdDrinks:         { field: "stdDrinks",        entity: "Products" },
+containerType:     { field: "containerType",    entity: "Products" },
+
+orderUnit:         { field: "orderUnit",        entity: "Products" },
+netLUC:            { field: "netLUC",           entity: "Products" }, // moved from Submissions
+currency:          { field: "currency",         entity: "Products" },
+
+dsdViability:      { field: "dsdViability",     entity: "Products" },
+supplierRefCode:   { field: "supplierRefCode",  entity: "Products" },
+goodsLocation:     { field: "goodsLocation",    entity: "Products" },
+maxShelfLife:      { field: "maxShelfLife",     entity: "Products" },
+isHazardous:       { field: "isHazardous",      entity: "Products" },
+isDangerous:       { field: "isDangerous",      entity: "Products" },
+packMaterialType:  { field: "packMaterialType", entity: "Products" },
+tiPalletConfig:    { field: "tiPalletConfig",   entity: "Products" },
+hiPalletConfig:    { field: "hiPalletConfig",   entity: "Products" },
+
+// (Optional—present in your schema)
+cdsApplicable:     { field: "cdsApplicable",    entity: "Products" },
+cdsCostModel:      { field: "cdsCostModel",     entity: "Products" },
+
+// (Optional—promo meta in Products per your schema)
+promoDetails:      { field: "promoDetails",     entity: "Products" },
+promoFreq:         { field: "promoFreq",        entity: "Products" },
+
 
   // PackSizes  
   cdsCostModel: { field: "cdsCostModel", entity: "PackSizes" },
@@ -352,23 +371,48 @@ const validationSchema = {
     countryCode: { required: true, type: 'string' }
   },
   Submissions: {
-    submissionDescription: { required: true, type: 'string', maxLen: 75 },
+    // submissionDescriptions: { required: true, type: 'string', maxLen: 200 }, // from submissionDescription
+    rangingBanner:         { required: true, type: 'string' },
+    submissionReason:      { required: true, type: 'string' },
+    // CDS mandatory (not in your original JSON):
+    stockAvailability:     { required: true, type: 'date' },
+    productDeleteStm:      { required: true, type: 'string' },
+    // Optional fields you may include later if needed:
+    // sampleStatus:        { required: false, type: 'string' },
+    // deliveryInstruction: { required: false, type: 'string' },
+    // hasConsideredStm:    { required: false, type: 'boolean' },
+    // fbe:                 { required: false, type: 'boolean' },
+  },
+
+  Products: {
+    productDescription: { required: false, type: 'string', maxLen: 1000 }, // client-side cap 1000 ok
     category:           { required: true, type: 'string', inList: LISTS.Category },
-    subCategory:        { required: true, type: 'string' }, // TODO: hook real list per Category
-    segment:            { required: true, type: 'string' }, // TODO: hook real list per SubCategory
+    subCategory:        { required: true, type: 'string' }, // TODO: drive list from Category
+    segment:            { required: true, type: 'string' }, // TODO: drive list from SubCategory
     productBrand:       { required: true, type: 'string', maxLen: 40 },
     countryOrigin:      { required: true, type: 'string', inList: LISTS.Country },
-    wineVarietal:       { requiredIf: d => d.category === 'WINE', type: 'string' },
-    wineRegion:         { requiredIf: d => d.category === 'WINE', type: 'string' },
-    volume:             { required: true, type: 'number', min: 0.001 },
-    alcoholVolume:      { required: true, type: 'number', min: 0, max: 100 },
+    wineVarietal:       { required: true, type: 'string' }, // CDS says mandatory
+    wineRegion:         { required: false, type: 'string' },
+    wineVintage:        { required: true, type: 'string' }, // CDS mandatory
+    volume:             { required: true, type: 'number', min: 0.001 }, // will persist to Decimal
+    volumeUoM:          { required: true, type: 'string', inList: LISTS.VolumeUoM }, // NEW CDS mandatory
+    // alcoholVolume:      { required: true, type: 'number', min: 0, max: 100 }, // map to alcoholvolume (Double)
     containerType:      { required: true, type: 'string', inList: LISTS.Vessel },
-    orderUnit:          { required: true, type: 'number', min: 1 },
-    netLUC:             { required: true, type: 'number', min: 0.0001 },
-    rangingBanner:      { required: true, type: 'string' },
-    submissionReason:   { required: true, type: 'string' },
+    orderUnit:          { required: true, type: 'integer', min: 1 }, // CDS expects Integer
+    netLUC:             { required: true, type: 'number', min: 0.0001, decimals: 2 }, // enforce 2 dp
+    // currency:           { required: true, type: 'string', inList: LISTS.Currency },
+    dsdViability:       { required: true, type: 'string', inList: LISTS.DSDViability },
+    hiPalletConfig:     { required: true, type: 'integer', min: 0 },
+    tiPalletConfig:     { required: true, type: 'integer', min: 0 },
+    maxShelfLife:       { required: true, type: 'integer', min: 0 },
+    packMaterialType:   { required: true, type: 'string', inList: LISTS.PackMaterialType },
+    stateOrigin:        { required: true, type: 'string', inList: LISTS.State },
+    // Optional/derived fields you may add later:
+    // cdsApplicable:     { required: false, type: 'boolean' },
+    // cdsCostModel:      { required: false, type: 'string' },
+    // productHasGtin:    { required: false, type: 'boolean' },
+    // stdDrinks:         { required: false, type: 'integer' },
   },
-  Products: {},
   PackSizes: {
     height:  { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
     width:   { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
@@ -751,7 +795,7 @@ export default cds.service.impl(async function () {
           row: startDataRowIndex + idx + 1,         // Excel row number
           skippedFields: entry.__skippedFields || []
         })),
-        // previewData: structuredData, // keep for debugging if needed
+        previewData: structuredData, // keep for debugging if needed
       };
 
       if (successRows === totalRows) {
