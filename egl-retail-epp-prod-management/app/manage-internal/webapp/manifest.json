@@ -156,7 +156,7 @@
                       "template": "esp.productsubmission.manageinternal.ext.fragment.ActionRequired",
                       "required": false,
                       "position": {
-                        "anchor": "sampleStatus",
+                        "anchor": "status",
                         "placement": "After"
                       }
                     }
@@ -186,3 +186,5 @@
     "archeType": "transactional"
   }
 }
+
+

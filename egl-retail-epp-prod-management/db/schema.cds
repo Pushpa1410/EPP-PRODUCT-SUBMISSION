@@ -1,5 +1,14 @@
 namespace esp.productsubmission;
 
+type Status : String(20) enum {
+  New        = 'New';
+  Submitted  = 'Submitted';
+  InReview   = 'InReview';
+  Approved   = 'Approved';
+  Rejected   = 'Rejected';
+  
+}
+
 entity Suppliers {
     key supplierID     : String;
         abn            : String(11);
@@ -68,6 +77,7 @@ entity Submissions {
         subrange               : String;
         unitsStoreWeekBWS      : Integer;
         unitsStoreWeekDM       : Integer;
+        status               : Status;  
         // 1:n added
         costDetails            : Composition of many CostDetails
                                      on costDetails.submission = $self;
@@ -119,7 +129,7 @@ entity Products {
         stdDrinks          : Integer;
         subCategory        : String @mandatory;
         supplierRefCode    : String;
-        tiPalletConfig     : Integer@mandatory;
+        tiPalletConfig     : Integer @mandatory;
         volume             : Decimal  @mandatory;
         volumeUoM          : String  @mandatory;
         wineRegion         : String;

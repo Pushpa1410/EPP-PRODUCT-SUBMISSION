@@ -134,7 +134,7 @@ annotate service.Submissions with @(
         },
         {
             $Type : 'UI.DataField',
-            Value : sampleStatus,
+            Value : status,
         },
         {
             $Type : 'UI.DataField',
@@ -146,12 +146,37 @@ annotate service.Submissions with @(
             Label : 'Submission Date',
             Value : dateCreated,
         },
+        
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'Submissions.EntityContainer/assignedTo',
+            Label : 'Assign to User',
+            Inline : true,
+            IconUrl: 'sap-icon://add-employee'
+        },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'Submissions.EntityContainer/approveSubmission',
+            Label : 'Approve',
+            Inline : true,
+            IconUrl: 'sap-icon://accept'
+        },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'Submssions.EntityContainer/rejectSubmission',
+            Label : 'Reject',
+            Inline : true,
+            IconUrl: 'sap-icon://decline'
+        },
+        
+ 
+
     ],
     UI.SelectionFields : [
         submissionID,
         product.category,
         product.subCategory,
-        sampleStatus,
+        status,
         dateCreated,
         assignedWorkstream,
         assignedTo,
@@ -171,6 +196,7 @@ annotate service.Submissions with @(
         },
         Text : 'Table View',
     },
+
     UI.FieldGroup #Overview : {
         $Type : 'UI.FieldGroupType',
         Data : [
@@ -203,8 +229,18 @@ annotate service.Submissions with @(
                 Label : 'CM Internal Notes',
             },
         ],
+
     },
 );
+
+
+
+
+
+
+
+
+
 
 annotate service.Submissions with {
     submissionID @(
@@ -251,7 +287,7 @@ annotate service.Product with {
 };
 
 annotate service.Submissions with {
-    sampleStatus @(
+    status @(
         Common.Label : 'Status',
         Common.ValueList : {
             $Type : 'Common.ValueListType',
@@ -259,8 +295,8 @@ annotate service.Submissions with {
             Parameters : [
                 {
                     $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : sampleStatus,
-                    ValueListProperty : 'sampleStatus',
+                    LocalDataProperty : status,
+                    ValueListProperty : 'status',
                 },
             ],
             Label : 'Status',
@@ -336,4 +372,5 @@ annotate service.Product with @(
 annotate service.SubmissionNotes with {
     note @UI.MultiLineText : true
 };
+
 
