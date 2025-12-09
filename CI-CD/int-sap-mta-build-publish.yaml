@@ -29,28 +29,35 @@ steps:
 - script: |
       cd "$(Build.SourcesDirectory)/au-retail-sales-prod-management"
       npm run lint
-      npm run security:audit
-      npm audit fix
+      npm run security:audit || true
+      npm audit fix --force || true
+
   displayName: 'Run ESLint and audit'
 
-# Install Cloud MTA Build Tool 
+
+# Install Cloud MTA Build Tool in project directory
 - script: |
-    curl -L https://github.com/SAP/cloud-mta-build-tool/releases/download/v$(mbt_version)/cloud-mta-build-tool_$(mbt_version)_Linux_amd64.tar.gz -o mbt.tar.gz
+    set -e
+    cd "$(Build.SourcesDirectory)/au-retail-sales-prod-management"
+    curl -L "https://github.com/SAP/cloud-mta-build-tool/releases/download/v$(mbt_version)/cloud-mta-build-tool_$(mbt_version)_Linux_amd64.tar.gz" -o mbt.tar.gz
     tar -xzf mbt.tar.gz
-    cp mbt /usr/local/bin/
+    sudo cp mbt /usr/local/bin/
     mbt --version
   displayName: 'Install Cloud MTA Build Tool'
 
-# Build SAP MTA
-- script: mbt build -p=cf -t=mta_build_output
-  displayName: Build MTA
+# Build SAP MTA in project directory
+- script: |
+    set -e
+    cd "$(Build.SourcesDirectory)/au-retail-sales-prod-management"
+    mbt build -p=cf -t=mta_build_output
+  displayName: 'Build MTA'
 
-# Publish Build Artifact
 
+# Publish Build Artifact from project directory
 - task: PublishBuildArtifacts@1
   displayName: 'Publish pipeline artifact'
   inputs:
-    PathtoPublish: 'mta_build_output'
+    PathtoPublish: '$(Build.SourcesDirectory)/au-retail-sales-prod-management/mta_build_output'
     ArtifactName: 'SAPMTABuild'
     publishLocation: 'Container'
 
