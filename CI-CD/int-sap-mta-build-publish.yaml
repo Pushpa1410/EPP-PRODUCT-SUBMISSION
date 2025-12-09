@@ -8,8 +8,10 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  appName: 'egl-retail-epp-prod-management'
-- group: SAP-BTP-Variable-Group
+  - name: appName
+    value: 'egl-retail-epp-prod-management'
+  - group: SAP-BTP-Variable-Group
+
 
 steps:
 
