@@ -60,7 +60,7 @@ onUploadPress: async function () {
        const result = await response.json();
        if (response.ok) {
            
-MessageBox.success("Uploaded successfully. Rows: " + result.rowCount, {
+MessageBox.success("Uploaded successfully. Rows Inserted: " + result.row, {
         onClose: function () {
             // Refresh the page after user clicks OK
             location.reload();
@@ -68,6 +68,7 @@ MessageBox.success("Uploaded successfully. Rows: " + result.rowCount, {
     });
 
        } else {
+        
            MessageBox.error("Upload failed: " + JSON.stringify(result.error || result));
        }
    } catch (err) {

@@ -41,29 +41,46 @@ sap.ui.define([
       debugger;
 
    
-// webapp/ext/controller/ObjectPageExtension.controller.js
 
-  const api = this.base.getExtensionAPI();
+ debugger;
 
-  // Replace with your actual last tab/subsection ID (stable, not inner DOM id)
-  const LAST_TAB_ID = "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::i18nReviewProductSubmission";
+  var oOP = this._view.getAggregation('content')[0];
+  var oAnchorBar = oOP.getAggregation("_anchorBar");
+  if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
 
-  // Preferred FE API: navigate using subsection/facet id
-  if (typeof api.navigateToSubSection === "function") {
-    try {
-      api.navigateToSubSection(LAST_TAB_ID);
-      return;
-    } catch (e) {
-      // Fallback below
+  // Collect all navigation targets (sections or subsections)
+  var aSections = (oOP.getSections && oOP.getSections()) || [];
+  var aTargets = [];
+  aSections.forEach(function (oSection) {
+    var aSubs = oSection.getSubSections && oSection.getSubSections();
+    if (aSubs && aSubs.length) {
+      aSubs.forEach(function (oSub) { aTargets.push(oSub); });
+    } else {
+      aTargets.push(oSection);
     }
+  });
+
+  if (!aTargets.length) {
+    sap.m.MessageToast.show("No sections available.");
+    return;
   }
 
-  // Fallback: manual scroll via ObjectPageLayout
-  const oOP = this._view.getAggregation('content') && this._view.getAggregation('content')[0];
-  if (oOP && typeof oOP.scrollToSection === "function") {
-    oOP.scrollToSection(LAST_TAB_ID, 0);
+  // Pick the last target
+  var oLastTarget = aTargets[aTargets.length - 1];
+  var sLastId = oLastTarget.getId && oLastTarget.getId();
+
+  // Update the AnchorBar selection to last
+  if (oAnchorBar && typeof oAnchorBar.setSelectedKey === "function" && sLastId) {
+    oAnchorBar.setSelectedKey(sLastId);
   }
+
+  // Scroll the ObjectPage to the last section
+  if (typeof oOP.scrollToSection === "function" && sLastId) {
+    oOP.scrollToSection(sLastId, 0);
+  }
+
 },
+
 
    
     onPressNext: function () {

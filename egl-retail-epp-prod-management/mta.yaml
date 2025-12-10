@@ -1,5 +1,5 @@
 _schema-version: 3.3.0
-ID: au-retail-sales-prod-management
+ID: egl-retail-epp-prod-management
 version: 1.0.0
 description: "A simple CAP project."
 parameters:
@@ -11,7 +11,7 @@ build-parameters:
         - npm ci
         - npx cds build --production
 modules:
-  - name: au-retail-sales-prod-management-srv
+  - name: egl-retail-epp-prod-management-srv
     type: nodejs
     path: gen/srv
     parameters:
@@ -24,28 +24,28 @@ modules:
         properties:
           srv-url: ${default-url}
     requires:
-      - name: au-retail-sales-prod-management-auth
-      - name: au-retail-sales-prod-management-db
+      - name: egl-retail-epp-prod-management-auth
+      - name: egl-retail-epp-prod-management-db
 
-  - name: au-retail-sales-prod-management-db-deployer
+  - name: egl-retail-epp-prod-management-db-deployer
     type: hdb
     path: gen/db
     parameters:
       buildpack: nodejs_buildpack
     requires:
-      - name: au-retail-sales-prod-management-db
+      - name: egl-retail-epp-prod-management-db
 
 resources:
-  - name: au-retail-sales-prod-management-auth
+  - name: egl-retail-epp-prod-management-auth
     type: org.cloudfoundry.managed-service
     parameters:
       service: xsuaa
       service-plan: application
       path: ./xs-security.json
       config:
-        xsappname: au-retail-sales-prod-management-${org}-${space}
+        xsappname: egl-retail-epp-prod-management-${org}-${space}
         tenant-mode: dedicated
-  - name: au-retail-sales-prod-management-db
+  - name: egl-retail-epp-prod-management-db
     type: com.sap.xs.hdi-container
     parameters:
       service: hana

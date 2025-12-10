@@ -156,7 +156,7 @@
                       "template": "esp.productsubmission.manageinternal.ext.fragment.ActionRequired",
                       "required": false,
                       "position": {
-                        "anchor": "sampleStatus",
+                        "anchor": "status",
                         "placement": "After"
                       }
                     }
@@ -174,7 +174,8 @@
           "options": {
             "settings": {
               "editableHeaderContent": false,
-              "contextPath": "/Submissions"
+              "contextPath": "/Submissions",
+              "sectionLayout": "Tabs"
             }
           }
         }
@@ -186,3 +187,5 @@
     "archeType": "transactional"
   }
 }
+
+
