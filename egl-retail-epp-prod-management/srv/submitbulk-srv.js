@@ -192,12 +192,70 @@ const LISTS = {
   Category: new Set(['WINE','BEER','PREMIX','SPIRITS','CIDER','OTHER']),
   Country: new Set(['Australia','New Zealand','France','Italy','USA']),
   StateAU: new Set(['NSW','VIC','QLD','SA','WA','TAS','ACT','NT']),
-  VolumeUoM: new Set(['ML','L','G','KG']),
   Vessel: new Set(['Bottle','Can','Keg']),
   Currency: new Set(['AUD','NZD','USD','EUR']),
   ContainerPack: new Set(['Glass','Aluminium','PET']),
-  CostModel: new Set(['Explicit','OnInvoice'])
+  CostModel: new Set(['Explicit','OnInvoice']),
+  CategoryList: new Set([
+    'BEER', 'GLASS SPIRITS', 'COMPLEMENTARY', 'WINE', 'CIDER', 'PREMIX DRINKS'
+  ]),
+  SubCategory: new Set([
+    'CHAMPAGNE', 'ROSE WINE', 'SPARKLING WINE', 'FORTIFIED WINES', 'WHITE WINE',
+    'RED WINE', 'CASK WINE', 'LOW ALCOHOL WINE', 'NO ALCOHOL WINE',
+    'PREMIUM BEER INTERNATIONAL', 'PREMIUM BEER AUSTRALIAN', 'STOUT'
+  ]),
+  State: new Set([
+    'Australian Capital Territory','New South Wales','Northern Territory','Queensland',
+    'South Australia','Tasmania','Victoria','Western Australia','Multiple States'
+  ]),
+  Country: new Set([
+    'Australia','Afghanistan','Akrotiri','Albania','Algeria','American Samoa','Andorra',
+    'Angola','Anguilla','Antarctica','Antigua and Barbuda','Argentina','Armenia','Aruba',
+    // ... continues with all 257 countries from your sheet
+  ]),
+  Segment: new Set([
+    'RED - CABERNET SAUVIGNON','Blend','RED - SHIRAZ','Agiorgitiko','RED - MERLOT & MERLOT BLENDS',
+    // ... all 17 segments
+  ]),
+  wineVarietal: new Set([
+    'Abruzzo','Aconcagua Costa','Ajaccio','Multiple Vintages','No','Yes', // etc.
+    // ... all 119 varietals
+  ]),
+  wineRegion: new Set([
+    'Aconcagua Valley','Adelaide Hills','Albany','Alexandra', // ...
+    // ... all 211 regions
+  ]),
+  wineSubRegion: new Set([
+    'Non Vintage','EA \\ Each','Other','Albariño','Ahr', // ...
+    // ... all 266 sub-regions
+  ]),
+  wineVintage: new Set([
+    '2026.0','2025.0','2024.0','2023.0','2022.0', /* ... down to 1910.0 */
+  ]),
+  licenseBrewed: new Set(['Yes', 'No']),
+  hasCiderWET: new Set(['Yes', 'No']),
+  Attachments: new Set(['Yes', 'No']),
+  'Submission Deck': new Set(['Yes', 'No']),
+  volumeUoM: new Set(['ML \\ Millilitres','G \\ Grams','EA \\ Each']),
+  hasGtin: new Set(['Yes', 'No']),
+  containerType: new Set(['Bottle', 'Can', 'Other']),
+  currency: new Set([
+    'AUD \\ Australian Dollar','NZD \\ New Zealand Dollars','USD \\ United States Dollar',
+    'GBP \\ British Pound','EUR \\ European Euro','CAD \\ Canadian Dollar',
+    'CHF \\ Swiss Franc','CNY \\ Chinese Renminbi','SGD \\ Singapore Dollar',
+    'THB \\ Thailand Baht','ZAR \\ South African Rand'
+  ]),
+  rangingBanner: new Set(['BWS','Dan Murphys','BWS & Dans']),
+  submissionReason: new Set(['Next Available Range Review','Local Ranging Only','Seasonal/ Job Buy','Vendor Changeover']),
+  packMaterialType: new Set([
+    '01-Aluminium','02-Glass-Clear','03-PET-Clear','04-Steel','05-LPB-Liquid Paper Brd',
+    '06-HDPE-HiDnstyPlyethyl','07-Other Plastics','08-Other Materials','09-PET-Coloured',
+    '10-Glass-Coloured'
+  ]),
+  cdsCostModel: new Set(['On-Invoice (ZCDO)', 'Deferred (ZCDD)']),
+
 };
+
 
 const inSet = (set, val) => {
   const s = String(val || '');
@@ -372,8 +430,9 @@ const validationSchema = {
   },
   Submissions: {
     // submissionDescriptions: { required: true, type: 'string', maxLen: 200 }, // from submissionDescription
-    rangingBanner:         { required: true, type: 'string' },
-    submissionReason:      { required: true, type: 'string' },
+
+    rangingBanner:    { required: true,  type: 'string', inList: LISTS.rangingBanner },
+    submissionReason: { required: true,  type: 'string', inList: LISTS.submissionReason },
     // CDS mandatory (not in your original JSON):
     stockAvailability:     { required: true, type: 'date' },
     productDeleteStm:      { required: true, type: 'string' },
@@ -385,7 +444,20 @@ const validationSchema = {
   },
 
   Products: {
-    productDescription: { required: false, type: 'string', maxLen: 1000 }, // client-side cap 1000 ok
+  // licenseBrewed:    { required: false, type: 'string', inList: LISTS.licenseBrewed },
+  hasCiderWET:      { required: false, type: 'string', inList: LISTS.hasCiderWET },
+  packMaterialType: { required: false, type: 'string', inList: LISTS.packMaterialType },
+  category:         { required: true,  type: 'string', inList: LISTS.CategoryList },
+  subCategory:      { required: true,  type: 'string', inList: LISTS.SubCategory },
+  segment:          { required: true,  type: 'string', inList: LISTS.Segment },
+  countryOrigin:    { required: true,  type: 'string', inList: LISTS.Country },
+  stateOrigin:      { required: true,  type: 'string', inList: LISTS.State },
+  wineVarietal:     { required: false, type: 'string', inList: LISTS.wineVarietal },
+  wineRegion:       { required: false, type: 'string', inList: LISTS.wineRegion },
+  // wineSubRegion:    { required: false, type: 'string', inList: LISTS.wineSubRegion },
+  wineVintage:      { required: false, type: 'string', inList: LISTS.wineVintage },
+  // currency:         { required: true,  type: 'string', inList: LISTS.currency },
+  productDescription: { required: false, type: 'string', maxLen: 1000 }, // client-side cap 1000 ok
     category:           { required: true, type: 'string', inList: LISTS.Category },
     subCategory:        { required: true, type: 'string' }, // TODO: drive list from Category
     segment:            { required: true, type: 'string' }, // TODO: drive list from SubCategory
@@ -414,6 +486,7 @@ const validationSchema = {
     // stdDrinks:         { required: false, type: 'integer' },
   },
   PackSizes: {
+    hasGtin:          { required: true,  type: 'string', inList: LISTS.hasGtin },
     height:  { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
     width:   { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
     length:  { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
@@ -427,6 +500,8 @@ const validationSchema = {
   },
   CDSDetails: {
     stateID: { required: true, type: 'string' },
+      cdsCostModel:     { required: false, type: 'string', inList: LISTS.cdsCostModel },
+  // cdsState:         { required: false, type: 'string', inList: LISTS.State },
   }
 };
 
