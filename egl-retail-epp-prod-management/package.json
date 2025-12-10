@@ -1,5 +1,5 @@
 {
-  "name": "au-retail-sales-prod-management",
+  "name": "egl-retail-epp-prod-management",
   "version": "1.0.0",
   "description": "A simple CAP project.",
   "dependencies": {
