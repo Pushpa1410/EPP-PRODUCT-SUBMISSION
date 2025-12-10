@@ -32,8 +32,18 @@
   "cds": {
     "requires": {
       "cors": true,
-      
+      "[development]": {
+        "db": {
+          "kind": "sqlite",
+          "credentials": {
+            "database": "db.sqlite"
+          }
+        }
+      },
       "[production]": {
+        "db": {
+          "kind": "hana"
+        },
         "auth": "xsuaa"
       }
     }
