@@ -1,12 +1,12 @@
-ID,stateCode,stateDescription
-11111111-1111-1111-1111-111111111111,NSW,New South Wales
-22222222222222-2222-2222-2222-222222222222,VIC,Victoria
-33333333-3333-3333-3333-333333333333,QLD,Queensland
-44444444-4444-4444-4444-444444444444,WA,Western Australia
-55555555-5555-5555-5555-555555555555,SA,South Australia
-66666666-6666-6666-6666-666666666666,TAS,Tasmania
-77777777-7777-7777-7777-777777777777,NT,Northern Territory
-88888888-8888-8888-8888-888888888888,ACT,Australian Capital Territory
-99999999-9999-9999-9999-999999999999,KL,Kerala
-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa,TN,Tamil Nadu
-bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb,MH,Maharashtra
+stateCode,stateDescription
+NSW,New South Wales
+VIC,Victoria
+QLD,Queensland
+WA,Western Australia
+SA,South Australia
+TAS,Tasmania
+NT,Northern Territory
+ACT,Australian Capital Territory
+KL,Kerala
+TN,Tamil Nadu
+MH,Maharashtra

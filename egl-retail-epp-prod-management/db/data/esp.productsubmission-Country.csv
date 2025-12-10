@@ -1,41 +1,40 @@
-
-ID,countryCode,countryDescription
-11111111-1111-1111-1111-111111111111,AUS,Australia
-22222222-2222-2222-2222-222222222222,AFG,Afghanistan
-33333333-3333-3333-3333-333333333333,AKR,Akrotiri
-44444444-4444-4444-4444-444444444444,ALB,Albania
-55555555-5555-5555-5555-555555555555,DZA,Algeria
-66666666-6666-6666-6666-666666666666,ASM,American Samoa
-77777777-7777-7777-7777-777777777777,AND,Andorra
-88888888-8888-8888-8888-888888888888,AGO,Angola
-99999999-9999-9999-9999-999999999999,AIA,Anguilla
-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa,ATA,Antarctica
-bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb,ATG,Antigua and Barbuda
-cccccccc-cccc-cccc-cccc-cccccccccccc,ARG,Argentina
-dddddddd-dddd-dddd-dddd-dddddddddddd,ARM,Armenia
-eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee,ABW,Aruba
-ffffffff-ffff-ffff-ffff-ffffffffffff,AUSI,Ashmore and Cartier Islands
-11111111-2222-3333-4444-555555555555,AUT,Austria
-22222222-3333-4444-5555-666666666666,BHS,Bahamas
-33333333-4444-5555-6666-777777777777,BHR,Bahrain
-44444444-5555-6666-7777-888888888888,BGD,Bangladesh
-55555555-6666-7777-8888-999999999999,BRB,Barbados
-66666666-7777-8888-9999-aaaaaaaaaaaa,BDI,Bassas da India
-77777777-8888-9999-aaaa-bbbbbbbbbbbb,BLR,Belarus
-88888888-9999-aaaa-bbbb-cccccccccccc,BEL,Belgium
-99999999-aaaa-bbbb-cccc-dddddddddddd,BLZ,Belize
-aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee,BEN,Benin
-bbbbbbbb-cccc-dddd-eeee-ffffffffffff,BMU,Bermuda
-cccccccc-dddd-eeee-ffff-111111111111,BTN,Bhutan
-dddddddd-eeee-ffff-1111-222222222222,BOL,Bolivia
-eeeeeeee-ffff-1111-2222-333333333333,BIH,Bosnia and Herzegovina
-ffffffff-1111-2222-3333-444444444444,BWA,Botswana
-11111111-1111-2222-3333-555555555555,BVT,Bouvet Island
-22222222-2222-3333-4444-666666666666,BRA,Brazil
-33333333-3333-4444-5555-777777777777,IOT,British Indian Ocean Territory
-44444444-4444-5555-6666-888888888888,VGB,British Virgin Islands
-55555555-5555-6666-7777-999999999999,BRN,Brunei
-66666666-6666-7777-8888-aaaaaaaaaaaa,BGR,Bulgaria
-77777777-7777-8888-9999-bbbbbbbbbbbb,BFA,Burkina Faso
-88888888-8888-9999-aaaa-cccccccccccc,MMR,Burma
-99999999-9999-aaaa-bbbb-dddddddddddd,BD99999999-9999-aaaa-bbbb-dddddddddddd,BDI,Burundi
+countryCode,countryDescription
+AUS,Australia
+AFG,Afghanistan
+AKR,Akrotiri
+ALB,Albania
+DZA,Algeria
+ASM,American Samoa
+AND,Andorra
+AGO,Angola
+AIA,Anguilla
+ATA,Antarctica
+ATG,Antigua and Barbuda
+ARG,Argentina
+ARM,Armenia
+ABW,Aruba
+AUSI,Ashmore and Cartier Islands
+AUT,Austria
+BHS,Bahamas
+BHR,Bahrain
+BGD,Bangladesh
+BRB,Barbados
+BDI,Bassas da India
+BLR,Belarus
+BEL,Belgium
+BLZ,Belize
+BEN,Benin
+BMU,Bermuda
+BTN,Bhutan
+BOL,Bolivia
+BIH,Bosnia and Herzegovina
+BWA,Botswana
+BVT,Bouvet Island
+BRA,Brazil
+IOT,British Indian Ocean Territory
+VGB,British Virgin Islands
+BRN,Brunei
+BGR,Bulgaria
+BFA,Burkina Faso
+MMR,Burma
+BDI,Burundi

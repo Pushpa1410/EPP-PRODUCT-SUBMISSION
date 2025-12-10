@@ -221,73 +221,64 @@ entity SubmissionNotes {
 }
 
 entity Categories {
-    key ID                  : UUID;
-        categoryCode        : String(5);
+     key categoryCode        : String(5);
         categoryDescription : String(100);
         subCategories       : Composition of many SubCategories
                                   on subCategories.category = $self;
 }
 
 entity SubCategories {
-    key ID                     : UUID;
-        subCategoryCode        : String(5);
+     key categoryCode           : String(10);
+       key subCategoryCode        : String(5);
         subCategoryDescription : String(100);
         category               : Association to Categories;
 }
 
 entity Country {
     key ID                 : UUID;
-        countryCode        : String(5);
+    countryCode        : String(5);
         countryDescription : String(100);
+        
+
 }
 
 entity State {
-    key ID               : UUID;
-        stateCode        : String(5);
+       key stateCode        : String(5);
         stateDescription : String(100);
         country          : Association to Country;
 }
 entity Segment {
-    key ID               : UUID;
-        segmentCode        : String(10);
+      key  segmentCode        : String(10);
         segmentDescription : String(100);
 }
 entity Vintage {
-    key ID               : UUID;
-        vintageCode        : String(5);
+       key vintageCode        : String(5);
         vintageDescription : String(100);
 }
 entity WineVarietal {
-    key ID               : UUID;
-        wineVarietalCode        : String(5);
+      key  wineVarietalCode        : String(5);
         wineVarietalDescription : String(100);
 } 
 entity VolumeUOM {
-    key ID               : UUID;
-        volumeUOMCode        : String(5);
+      key  volumeUOMCode        : String(5);
         volumeUOMDescription : String(100);
 }  
 entity ContainerPack {
-    key ID               : UUID;
-        containerPackCode        : String(5);
+       key containerPackCode        : String(5);
         containerPackDescription : String(100);
 } 
 entity ProductComponent{
-    key ID               : UUID;
-        productComponentCode        : String(5);
+      key  productComponentCode        : String(5);
         productComponentDesc : String(100);
 } 
 entity Currency{
-    key ID               : UUID;
-        currencyCode        : String(5);
+      key  currencyCode        : String(5);
         currencyDesc : String(100);
-} 
+}
 entity Business{
-    key ID               : UUID;
-        businessCode        : String(5);
+      key  businessCode        : String(5);
         businessDesc : String(100);
 } 
 entity  SubmissionReason{
-    key ID               : UUID;
-        submissionReason       : String(100)
+       key submissionReason       : String(100)
 } 
