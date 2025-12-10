@@ -6,13 +6,13 @@ modules:
   - name: egl-retail-epp-prod-management-srv
     parameters:
       instances: 1
-      memory: 512M
-      disk-quota: 512M
+      memory: 256M
+      disk-quota: 256M
 
   - name: egl-retail-epp-prod-management-db-deployer
     parameters:
-      memory: 512M
-      disk-quota: 512M
+      memory: 256M
+      disk-quota: 256M
 
 resources:
   - name: egl-retail-epp-prod-management-auth
