@@ -1,40 +1,40 @@
-countryCode,countryDescription
-AUS,Australia
-AFG,Afghanistan
-AKR,Akrotiri
-ALB,Albania
-DZA,Algeria
-ASM,American Samoa
-AND,Andorra
-AGO,Angola
-AIA,Anguilla
-ATA,Antarctica
-ATG,Antigua and Barbuda
-ARG,Argentina
-ARM,Armenia
-ABW,Aruba
-AUSI,Ashmore and Cartier Islands
-AUT,Austria
-BHS,Bahamas
-BHR,Bahrain
-BGD,Bangladesh
-BRB,Barbados
-BDI,Bassas da India
-BLR,Belarus
-BEL,Belgium
-BLZ,Belize
-BEN,Benin
-BMU,Bermuda
-BTN,Bhutan
-BOL,Bolivia
-BIH,Bosnia and Herzegovina
-BWA,Botswana
-BVT,Bouvet Island
-BRA,Brazil
-IOT,British Indian Ocean Territory
-VGB,British Virgin Islands
-BRN,Brunei
-BGR,Bulgaria
-BFA,Burkina Faso
-MMR,Burma
-BDI,Burundi
+ID,countryCode,countryDescription
+1,AUS,Australia
+2,AFG,Afghanistan
+3,AKR,Akrotiri
+4,ALB,Albania
+5,DZA,Algeria
+6,ASM,American Samoa
+7,AND,Andorra
+8,AGO,Angola
+9,AIA,Anguilla
+10,ATA,Antarctica
+11,ATG,Antigua and Barbuda
+12,ARG,Argentina
+13,ARM,Armenia
+14,ABW,Aruba
+15,AUSI,Ashmore and Cartier Islands
+16,AUT,Austria
+17,BHS,Bahamas
+18,BHR,Bahrain
+19,BGD,Bangladesh
+20,BRB,Barbados
+21,BDI,Bassas da India
+22,BLR,Belarus
+23,BEL,Belgium
+24,BLZ,Belize
+25,BEN,Benin
+26,BMU,Bermuda
+27,BTN,Bhutan
+28,BOL,Bolivia
+29,BIH,Bosnia and Herzegovina
+30,BWA,Botswana
+31,BVT,Bouvet Island
+32,BRA,Brazil
+33,IOT,British Indian Ocean Territory
+34,VGB,British Virgin Islands
+35,BRN,Brunei
+36,BGR,Bulgaria
+37,BFA,Burkina Faso
+38,MMR,Burma
+39,BDI,Burundi

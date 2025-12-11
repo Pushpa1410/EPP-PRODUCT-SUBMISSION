@@ -235,7 +235,7 @@ entity SubCategories {
 }
 
 entity Country {
-    key ID                 : UUID;
+    key ID : String(5);
     countryCode        : String(5);
         countryDescription : String(100);
         
