@@ -521,9 +521,7 @@ export default cds.service.impl(async function () {
       // Log available sheet names
       console.log('Available sheets:', wb.worksheets.map(w => w.name));
 
-      const worksheet =
-        wb.getWorksheet('Updated Input Tab') ||
-        wb.worksheets[0];
+      const worksheet = wb.getWorksheet('Updated Input Tab')
 
       if (!worksheet) {
         return res.status(400).json({ error: 'Updated Input Tab sheet not found' });
