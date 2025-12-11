@@ -1,7 +1,6 @@
 namespace esp.productsubmission;
 
-type Status : String(20) enum {
-  New        = 'New';
+type status : String(20) enum {
   Submitted  = 'Submitted';
   InReview   = 'InReview';
   Approved   = 'Approved';
@@ -77,7 +76,7 @@ entity Submissions {
         subrange               : String;
         unitsStoreWeekBWS      : Integer;
         unitsStoreWeekDM       : Integer;
-        status               : Status;  
+        status                 : String;  
         // 1:n added
         costDetails            : Composition of many CostDetails
                                      on costDetails.submission = $self;

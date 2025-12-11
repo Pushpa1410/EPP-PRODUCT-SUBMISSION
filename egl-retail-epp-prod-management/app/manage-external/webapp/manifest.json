@@ -127,7 +127,8 @@
           "options": {
             "settings": {
               "editableHeaderContent": false,
-              "contextPath": "/ProductSubmissions"
+              "contextPath": "/ProductSubmissions",
+              "sectionLayout": "Tabs"
             }
           }
         }

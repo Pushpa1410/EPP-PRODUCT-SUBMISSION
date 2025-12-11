@@ -942,6 +942,7 @@ annotate service.Submissions @(
             Value : dateCreated,
         },
         
+        
 // Action Buttons
 
 /*.........
@@ -972,7 +973,8 @@ annotate service.Submissions @(
 ...............*/
 
     ],
-    UI.SelectionFields : [
+
+      UI.SelectionFields : [
         submissionID,
         product.category,
         product.subCategory,
@@ -1111,6 +1113,8 @@ annotate service.Submissions with {
         )
 };
 
+
+
 annotate service.Submissions with {
     assignedWorkstream @(
         Common.Label : 'Workstream',
@@ -1194,6 +1198,103 @@ annotate service.Submissions with @(
       Action : 'ManageInternal.finaliseSubmission',
       Label  : 'Finalise'
     },
+
+
+    // ---------- HEADER FACETS (5 tiles in one row) ----------
+  // Left tile = small block (Submitted / Location / Submission ID)
+  // Next 4 tiles = DataPoints (Status, Actions Required, Retail Price, Last Updated)
+  
       
   ]
+);
+
+
+annotate service.Submissions with @(
+    
+/*.......
+UI.HeaderFacets : [
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HeaderSubmitInfo',
+      Target : '@UI.FieldGroup#HdrSubmitInfo'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HeaderStatus',
+      Target : '@UI.DataPoint#HdrStatus'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HeaderActionRequired',
+      Target : '@UI.DataPoint#HeaderActionRequired'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HeaderRetailPrice',
+      Target : '@UI.DataPoint#HeaderRetailPrice'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HeaderLastUpdated',
+      Target : '@UI.DataPoint#HeaderLastUpdated'
+    },
+    
+],
+
+.......*/
+
+
+ // ---------- HEADER FIELD GROUP (left tile) ----------
+  UI.FieldGroup #HeaderSubmitInfo : {
+    $Type : 'UI.FieldGroupType',
+    Data  : [
+      {
+        $Type : 'UI.DataField',
+        // placeholder: 
+        Value : UserID,
+        Label : 'Submitted By'
+      },
+      {
+        $Type : 'UI.DataField',
+        // placeholder: 
+        Value : location,
+        Label : 'Location'
+      },
+      {
+        $Type : 'UI.DataField',
+        Value : SubmissionID,
+        Label : 'Submission ID'
+      }
+    ]
+  },
+  
+  
+// ---------- DATA POINTS for Header tiles ----------
+
+/*......
+
+  UI.DataPoint #HeaderStatus : {
+    Title : 'Status',
+    Value : status
+  },
+
+  UI.DataPoint #HeaderActionRequired : {
+    Title : 'Actions Required',
+    Value : ActionRequired
+  },
+
+  UI.DataPoint #HeaderRetailPrice : {
+    Title : 'Retail Price',
+    // placeholder 
+    Value : Workstream
+  },
+
+  UI.DataPoint #HeaderLastUpdated : {
+    Title : 'Last Updated',
+    Value : dateCreated
+  },
+ ...........*/
+
+
+
 );

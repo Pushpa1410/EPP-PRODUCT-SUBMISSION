@@ -171,58 +171,6 @@ annotate service.ProductSubmissions with @(
     ]
   },
 
-  // ---------- OBJECT PAGE BODY – FIELD GROUPS (tabs content) ----------
-
-  // Tab 1: Supplier Details
-  UI.FieldGroup #SupplierDetails : {
-    $Type : 'UI.FieldGroupType',
-    Data : [
-      { $Type : 'UI.DataField', Value : ProductName,  Label : 'Product Name' },
-      { $Type : 'UI.DataField', Value : SubmissionID, Label : 'Submission ID' },
-      { $Type : 'UI.DataField', Value : Workstream,   Label : 'Workstream' }
-    ]
-  },
-
-  // Tab 2: Product Details
-  UI.FieldGroup #ProductDetails : {
-    $Type : 'UI.FieldGroupType',
-    Data : [
-      { $Type : 'UI.DataField', Value : Category,    Label : 'Category' },
-      { $Type : 'UI.DataField', Value : SubCategory, Label : 'Sub Category' }
-    ]
-  },
-
-  // Tab 3: Submission Status
-  UI.FieldGroup #SubmissionStatus : {
-    $Type : 'UI.FieldGroupType',
-    Data : [
-      { $Type : 'UI.DataField', Value : Status,         Label : 'Status' },
-      { $Type : 'UI.DataField', Value : ActionRequired, Label : 'Action Required' },
-      { $Type : 'UI.DataField', Value : SubmitDate,     Label : 'Submission Date' }
-    ]
-  },
-
-  // ---------- FACETS (tabs themselves) ----------
-  UI.Facets : [
-    {
-      $Type  : 'UI.ReferenceFacet',
-      ID     : 'SupplierDetails',
-      Label  : 'Supplier Details',
-      Target : '@UI.FieldGroup#SupplierDetails'
-    },
-    {
-      $Type  : 'UI.ReferenceFacet',
-      ID     : 'ProductDetails',
-      Label  : 'Product Details',
-      Target : '@UI.FieldGroup#ProductDetails'
-    },
-    {
-      $Type  : 'UI.ReferenceFacet',
-      ID     : 'SubmissionStatus',
-      Label  : 'Submission Status',
-      Target : '@UI.FieldGroup#SubmissionStatus'
-    }
-  ]
 );
 
 // ======================================================================
@@ -338,4 +286,348 @@ annotate service.ProductSubmissions with @(
       Label  : 'Submit'
     }
   ]
+);
+
+
+
+
+
+
+annotate service.ProductSubmissions with @(
+  UI.FieldGroup #AdditionalProductDetails      : {
+        $Type: 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type: 'UI.DataField',
+                Value: product.supplierRefCode,
+                Label: 'What is your reference code for your product with in your business?',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: product.maxShelfLife,
+                Label: 'What is the maximum shelf life of your product in days?',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: product.tiPalletConfig,
+                Label: 'What is the number of cartons/cases on a layer of a pallet(TI)?',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: product.isHazardous,
+                Label: 'Is your submission considered as a hazardous or Dangerous goods?',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: cdsDetails.stateID,
+                Label: 'What is the post code(s)where to your product''s furnished goods are located?',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: product.packMaterialType,
+                Label: 'What material does your product''s lowest sellable unit come in?',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: product.hiPalletConfig,
+                Label: 'What is the number of layers of Cartons/Cases of a pallet(HI)',
+            },
+        ],
+    },
+);
+
+/* -----------------------
+   Field Groups for Sections
+   ----------------------- */
+
+   annotate service.ProductSubmissions with @(
+
+    UI.FieldGroup #SupplierDetails   : {
+        $Type: 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type: 'UI.DataField',
+                Label: 'Endeavour Group Supplier Number',
+                Value: supplier.supplierNumber
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is the name of your business',
+                Value: supplier.description
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Contact First Name',
+                Value: contact.firstName
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Contact Last Name',
+                Value: contact.lastName
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Contact Email',
+                Value: contact.email
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Country Code',
+                Value: contact.countryCode
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'If applicable, please input your Vendor Sub Range(VSR) number',
+                Value: supplier.subRange
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Contact Number',
+                Value: contact.phoneNumber
+            }
+        ]
+
+    },
+     UI.FieldGroup #ProductDetails    : {
+        $Type: 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is the Name of your product?',
+                Value: submissionDescriptions
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is the Category of your product?',
+                Value: product.category
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is the Sub Category of your product?',
+                Value: product.subCategory
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is the Brand of your product?',
+                Value: product.productBrand
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'In which Country is your product produced?',
+                Value: product.countryOrigin
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'In which State is your product produced?',
+                Value: product.stateOrigin
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is your product’s predominant wine varietal classification?',
+                Value: product.wineVarietal
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is your product’s wine region classification?',
+                Value: product.wineRegion
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is your product’s wine sub-region classification?',
+                Value: product.wineSubRegion
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Does your product have a vintage?',
+                Value: product.wineVintage
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : product.segment,
+                Label : 'What is the Segment of your product?',
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is your product’s age statement?',
+                Value: product.productAge
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Please provide some details about your product.',
+                Value: product.productDescription
+            },
+        // For file upload: use a separate facet for Attachments entity
+        ]
+    },
+
+    UI.FieldGroup #ProductSpecs      : {
+        $Type: 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is the Volume of your product’s lowest sellable unit?',
+                Value: product.volume
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What Unit is your product’s volume measured in?',
+                Value: product.volumeUoM
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is the Alcohol by Volume (ABV) Percentage of your product?',
+                Value: product.alcoholvolume
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What type of Container does your product come in?',
+                Value: product.containerType
+            },
+            // Pack selectors (EACH / MULTIPACK) — code lists
+            {
+                $Type: 'UI.DataField',
+                Label: 'Select the applicable pack sizes that your product can be sold as. (MULTIPACK)',
+                Value: packSizes.size //not defined field name
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Multipack Size',
+                Value: packSizes.size
+            },
+
+            // Standard drinks (informational / computed)
+            {
+                $Type: 'UI.DataField',
+                Label: 'Standard Drinks',
+                Value: product.stdDrinks
+            },
+
+            // Pack selectors (EACH / CARTON-CASE) — code lists
+            {
+                $Type: 'UI.DataField',
+                Label: 'Select the applicable pack sizes that your product can be sold as',
+                Value: packSizes.size
+            },
+
+            // Carton/Case Size
+            {
+                $Type: 'UI.DataField',
+                Label: 'Carton / Case Size',
+                Value: packSizes.size
+            },
+   
+
+            // GTIN inputs for each pack type
+            {
+                $Type: 'UI.DataField',
+                Label: 'Please provide the GTIN (Barcode) ',
+                Value: packSizes.gtin
+            },
+
+        ]
+    },
+
+    UI.FieldGroup #rangingLogistics  : {
+        $Type: 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is your proposed Units Per Store Per Week?',
+                Value: product.orderUnit
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?',
+                Value: submissionReason
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : supplier.submission.submissionReason,
+                Label : 'Are you submitting for Local Ranging or a Seasonal / Job Buy or the next available Range Review?',
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'When will this product be available for stock delivery within Endeavour?',
+                Value: stockAvailability
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Would you like to learn more about Fulfilled By Endeavour (fbe) options?',
+                Value: fbe
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Do you have capability to provide Direct to Store Delivery (DSD) or Fulfilled by Endeavour Direct (fbe) for your product?',
+                Value: product.dsdViability
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Do you have a potential deletion in your current portfolio of products ranged to Endeavour Group to facilitate speed to market launch of your new product?',
+                Value: productDeleteStm
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'What is the suggested product?',
+                Value: productDeleteStm
+            },
+           
+
+        ]
+    },
+    
+
+    
+
+   );
+
+   /* -----------------------
+   Sections Layout
+   ----------------------- */
+annotate service.ProductSubmissions @(UI.Facets: [
+    {
+        $Type : 'UI.CollectionFacet',
+        ID    : 'SupplierSection',
+        Label : 'Supplier Details',
+
+        Facets: [{
+            $Type : 'UI.ReferenceFacet',
+            Target: '@UI.FieldGroup#SupplierDetails',
+            Label : 'Supplier Details',
+        }]
+    },
+    {
+        $Type : 'UI.CollectionFacet',
+        ID    : 'productDetails',
+        Label : 'Product Details',
+        Facets: [{
+            $Type : 'UI.ReferenceFacet',
+            Target: '@UI.FieldGroup#ProductDetails',
+            Label : 'Product Information',
+        }]
+    },
+    {
+        $Type : 'UI.CollectionFacet',
+        ID    : 'prodSpecsSection',
+        Label : 'Product Specification',
+        Facets: [{
+            $Type : 'UI.ReferenceFacet',
+            Target: '@UI.FieldGroup#ProductSpecs',
+            Label : 'Product Specification',
+        }]
+    },
+
+    {
+        $Type : 'UI.CollectionFacet',
+        ID    : 'rangingLogistics',
+        Label : 'Ranging & Logistics',
+        Facets: [{
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Ranging Information',
+            Target: '@UI.FieldGroup#rangingLogistics'
+        }]
+    },
+    
+
+    
+]
 );

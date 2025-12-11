@@ -135,7 +135,7 @@
                       "width": "150px"
                     },
                     "DataField::sampleStatus": {
-                      "width": "150px"
+                      "width": "100px"
                     },
                     "InlineActions": {
                       "header": "Actions",
