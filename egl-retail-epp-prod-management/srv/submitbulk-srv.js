@@ -11,6 +11,35 @@ const bannerAliasToID = {
 };
 
 // ---------- Helpers ----------
+function getUserId(req) {
+  // CAP request context is available if this route is behind Approuter/XSUAA
+  // Fallbacks are only for local/dev testing.
+  return (
+    req.user?.id ||
+    req.authInfo?.getEmail?.() ||
+    req.headers['x-user-id'] ||
+    'anonymous'
+  );
+}
+async function assertSubmissionOwner(tx, submissionID, userId) {
+  const row = await tx.run(
+    SELECT.one
+      .from('esp.productsubmission.Submissions')
+      .columns('createdBy')
+      .where({ submissionID })
+  );
+
+  if (!row) {
+    const e = new Error('Submission not found');
+    e.statusCode = 404;
+    throw e;
+  }
+  if (row.createdBy !== userId) {
+    const e = new Error('Forbidden: not your submission');
+    e.statusCode = 403;
+    throw e;
+  }
+}
 function addRowError(rowErrors, row, message, type = 'validation') {
   if (!row) return;
   if (!message) return;
@@ -98,7 +127,6 @@ cdsCostModel:      { field: "cdsCostModel",     entity: "Products" },
 // (Optional—promo meta in Products per your schema)
 promoDetails:      { field: "promoDetails",     entity: "Products" },
 promoFreq:         { field: "promoFreq",        entity: "Products" },
-
 
   // PackSizes  
   cdsCostModel: { field: "cdsCostModel", entity: "PackSizes" },
@@ -255,7 +283,6 @@ const LISTS = {
   cdsCostModel: new Set(['On-Invoice (ZCDO)', 'Deferred (ZCDD)']),
 
 };
-
 
 const inSet = (set, val) => {
   const s = String(val || '');
@@ -509,7 +536,40 @@ const validationSchema = {
 export default cds.service.impl(async function () {
   const app = cds.app;
 
-  app.post('/uploadBulk', upload.single('file'), async (req, res) => {
+    // -------------------- RLS for OData access --------------------
+  // Applies to OData endpoints for UploadService/Submissions
+  // External users will only see their own rows (createdBy = current user) and guessing other submission wont work
+  this.before('READ', 'Submissions', (req) => {
+    const userId = req.user?.id;
+    if (!userId) return; // if no user (dev), do nothing
+
+    // If internal/admin should bypass later, add:
+    // if (req.user.is('Submission.DisplayAll')) return;
+
+    req.query.where({ createdBy: userId });
+  });
+
+  // Block updates/deletes on submissions not created by the user
+  this.before(['UPDATE', 'DELETE'], 'Submissions', async (req) => {
+    const userId = req.user?.id;
+    if (!userId) return req.reject(403);
+
+    const submissionID =
+      req.data?.submissionID;
+
+    if (!submissionID) return req.reject(400, 'submissionID missing');
+
+    const row = await SELECT.one
+      .from('esp.productsubmission.Submissions')
+      .columns('createdBy')
+      .where({ submissionID });
+
+    if (!row) return req.reject(404, 'Submission not found');
+    if (row.createdBy !== userId) return req.reject(403, 'Forbidden');
+  });
+
+  app.post('uploadBulk', upload.single('file'), async (req, res) => {
+    const ownerUserId = getUserId(req);
     try {
       if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
 
@@ -545,11 +605,11 @@ export default cds.service.impl(async function () {
         const rows = [];
         let globalMaxCol = ws.columnCount;
 
-        // In case columnCount under‑reports (merged/empty tails), probe rows:
+        // In case columnCount under-reports (merged/empty tails), probe rows:
         ws.eachRow({ includeEmpty: true }, (row) => {
           const probe = Math.max(
             ws.columnCount || 0,
-            (row.values?.length || 1) - 1,       // row.values is 1‑indexed; index 0 is empty
+            (row.values?.length || 1) - 1,       // row.values is 1-indexed; index 0 is empty
             row.cellCount || 0
           );
           if (probe > globalMaxCol) globalMaxCol = probe;
@@ -693,6 +753,10 @@ export default cds.service.impl(async function () {
 
         entityData.Suppliers.supplierID         = supplierID;
         entityData.Submissions.submissionID     = submissionID;
+        
+              // -------------------- RLS stamp ownership --------------------
+        entityData.Submissions.createdBy = ownerUserId;
+
         entityData.Submissions.supplierID       = supplierID;
         entityData.Submissions.productID        = productID;
         entityData.Products.productID           = productID;
@@ -885,3 +949,5 @@ export default cds.service.impl(async function () {
     }
   });
 });
+
+

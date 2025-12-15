@@ -62,6 +62,7 @@ entity Submissions {
         supplier               : Association to Suppliers
                                      on supplierID = supplier.supplierID;
         dateCreated            : Timestamp;
+        createdby              : String;
         dateInfoProvided       : Timestamp;
         dateLive               : Timestamp;
         dateMadeSuccessful     : Timestamp;

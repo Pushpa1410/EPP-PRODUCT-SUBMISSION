@@ -1,5 +1,89 @@
 {
-  "scopes": [],
-  "attributes": [],
-  "role-templates": []
+  "xsappname": "esp-product-submission",
+  "tenant-mode": "shared",
+
+  "scopes": [
+    { "name": "Submission.ReadByVendor", "description": "Read submissions for a vendor" },
+    { "name": "Submission.CreateByVendor", "description": "Create submission for vendor" },
+    { "name": "Submission.SubmitByVendor", "description": "Submit new product" },
+    { "name": "Submission.UpdateByVendor", "description": "Edit vendor submissions" },
+
+    { "name": "Submission.DisplayAll", "description": "Internal: Display all submissions" },
+    { "name": "Submission.EditAll", "description": "Internal: Edit all submissions" },
+
+    { "name": "SubmissionRequest.Send", "description": "Send submission requests" },
+    { "name": "SubmissionRequestHistory.View", "description": "View submission request history" },
+
+    { "name": "DataExport.Create", "description": "Internal: Create Data Export files" }
+  ],
+
+  "role-templates": [
+    {
+      "name": "ExternalProductViewer",
+      "description": "Supplier viewer",
+      "scope-references": [
+        "Submission.ReadByVendor"
+      ]
+    },
+    {
+      "name": "ExternalProductManager",
+      "description": "Supplier full user",
+      "scope-references": [
+        "Submission.ReadByVendor",
+        "Submission.CreateByVendor",
+        "Submission.SubmitByVendor",
+        "Submission.UpdateByVendor"
+      ]
+    },
+    {
+      "name": "ExternalAgent",
+      "description": "Agent managing multiple suppliers",
+      "scope-references": [
+        "Submission.ReadByVendor",
+        "Submission.CreateByVendor",
+        "Submission.SubmitByVendor",
+        "Submission.UpdateByVendor"
+      ]
+    },
+
+    {
+      "name": "InternalProductManager",
+      "description": "Internal merch user",
+      "scope-references": [
+        "Submission.DisplayAll",
+        "Submission.EditAll"
+      ]
+    },
+    {
+      "name": "CategoryManager",
+      "description": "Internal category manager",
+      "scope-references": [
+        "Submission.DisplayAll",
+        "Submission.EditAll"
+      ]
+    },
+    {
+      "name": "MerchandisingAssistant",
+      "description": "Internal merchandise team",
+      "scope-references": [
+        "Submission.DisplayAll",
+        "Submission.EditAll"
+      ]
+    },
+    {
+      "name": "ESPAdmin",
+      "description": "ESP admin",
+      "scope-references": [
+        "Submission.DisplayAll",
+        "Submission.EditAll",
+        "DataExport.Create"
+      ]
+    }
+
+  ],
+
+  "oauth2-configuration": {
+    "token-validity": 900,
+    "refresh-token-validity": 2592000
+  }
 }
