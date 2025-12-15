@@ -568,7 +568,7 @@ export default cds.service.impl(async function () {
     if (row.createdBy !== userId) return req.reject(403, 'Forbidden');
   });
 
-  app.post('uploadBulk', upload.single('file'), async (req, res) => {
+  app.post('/uploadBulk', upload.single('file'), async (req, res) => {
     const ownerUserId = getUserId(req);
     try {
       if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
