@@ -1,4 +1,4 @@
-ID,volumeUOMCode,volumeUOMDescription
-00000001-0000-0000-0000-000000000001,ML,Millilitres
-00000002-0000-0000-0000-000000000002,G,Grams
-00000003-0000-0000-0000-000000000,EA,Each
+volumeUOMCode,volumeUOMDescription
+ML,Millilitres
+G,Grams
+EA,Each

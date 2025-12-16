@@ -8,7 +8,17 @@ default-*.json
 gen/
 node_modules/
 target/
-
+app/submit-bulk/dist
+app/manage-external/dist
+app/manage-internal/dist
+app/submit-single-prd/dist
+db.sqlite-shm
+db.sqlite-wal
+resources/manageexternal.zip
+resources/manageinternal.zip
+resources/submitbulk.zip
+resources/submitsingleprd.zip
+Makefile_20251216041518.mta
 # Web IDE, App Studio
 .che/
 .gen/

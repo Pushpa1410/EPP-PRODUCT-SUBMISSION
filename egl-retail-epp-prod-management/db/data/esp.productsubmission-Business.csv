@@ -1,4 +1,3 @@
-
-ID,businessCode,businessDesc
-00000001-0000-0000-0000-000000000001,BWS,BWS
-00000002-0000-0000-0000-000000000002,DN,Dan Murphys
+businessCode,businessDesc
+BWS,BWS
+DN,Dan Murphys

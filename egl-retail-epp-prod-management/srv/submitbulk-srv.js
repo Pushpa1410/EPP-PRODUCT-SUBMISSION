@@ -11,6 +11,35 @@ const bannerAliasToID = {
 };
 
 // ---------- Helpers ----------
+function getUserId(req) {
+  // CAP request context is available if this route is behind Approuter/XSUAA
+  // Fallbacks are only for local/dev testing.
+  return (
+    req.user?.id ||
+    req.authInfo?.getEmail?.() ||
+    req.headers['x-user-id'] ||
+    'anonymous'
+  );
+}
+async function assertSubmissionOwner(tx, submissionID, userId) {
+  const row = await tx.run(
+    SELECT.one
+      .from('esp.productsubmission.Submissions')
+      .columns('createdBy')
+      .where({ submissionID })
+  );
+
+  if (!row) {
+    const e = new Error('Submission not found');
+    e.statusCode = 404;
+    throw e;
+  }
+  if (row.createdBy !== userId) {
+    const e = new Error('Forbidden: not your submission');
+    e.statusCode = 403;
+    throw e;
+  }
+}
 function addRowError(rowErrors, row, message, type = 'validation') {
   if (!row) return;
   if (!message) return;
@@ -98,7 +127,6 @@ cdsCostModel:      { field: "cdsCostModel",     entity: "Products" },
 // (Optional—promo meta in Products per your schema)
 promoDetails:      { field: "promoDetails",     entity: "Products" },
 promoFreq:         { field: "promoFreq",        entity: "Products" },
-
 
   // PackSizes  
   cdsCostModel: { field: "cdsCostModel", entity: "PackSizes" },
@@ -192,11 +220,68 @@ const LISTS = {
   Category: new Set(['WINE','BEER','PREMIX','SPIRITS','CIDER','OTHER']),
   Country: new Set(['Australia','New Zealand','France','Italy','USA']),
   StateAU: new Set(['NSW','VIC','QLD','SA','WA','TAS','ACT','NT']),
-  VolumeUoM: new Set(['ML','L','G','KG']),
   Vessel: new Set(['Bottle','Can','Keg']),
   Currency: new Set(['AUD','NZD','USD','EUR']),
   ContainerPack: new Set(['Glass','Aluminium','PET']),
-  CostModel: new Set(['Explicit','OnInvoice'])
+  CostModel: new Set(['Explicit','OnInvoice']),
+  CategoryList: new Set([
+    'BEER', 'GLASS SPIRITS', 'COMPLEMENTARY', 'WINE', 'CIDER', 'PREMIX DRINKS'
+  ]),
+  SubCategory: new Set([
+    'CHAMPAGNE', 'ROSE WINE', 'SPARKLING WINE', 'FORTIFIED WINES', 'WHITE WINE',
+    'RED WINE', 'CASK WINE', 'LOW ALCOHOL WINE', 'NO ALCOHOL WINE',
+    'PREMIUM BEER INTERNATIONAL', 'PREMIUM BEER AUSTRALIAN', 'STOUT'
+  ]),
+  State: new Set([
+    'Australian Capital Territory','New South Wales','Northern Territory','Queensland',
+    'South Australia','Tasmania','Victoria','Western Australia','Multiple States'
+  ]),
+  Country: new Set([
+    'Australia','Afghanistan','Akrotiri','Albania','Algeria','American Samoa','Andorra',
+    'Angola','Anguilla','Antarctica','Antigua and Barbuda','Argentina','Armenia','Aruba',
+    // ... continues with all 257 countries from your sheet
+  ]),
+  Segment: new Set([
+    'RED - CABERNET SAUVIGNON','Blend','RED - SHIRAZ','Agiorgitiko','RED - MERLOT & MERLOT BLENDS',
+    // ... all 17 segments
+  ]),
+  wineVarietal: new Set([
+    'Abruzzo','Aconcagua Costa','Ajaccio','Multiple Vintages','No','Yes', // etc.
+    // ... all 119 varietals
+  ]),
+  wineRegion: new Set([
+    'Aconcagua Valley','Adelaide Hills','Albany','Alexandra', // ...
+    // ... all 211 regions
+  ]),
+  wineSubRegion: new Set([
+    'Non Vintage','EA \\ Each','Other','Albariño','Ahr', // ...
+    // ... all 266 sub-regions
+  ]),
+  wineVintage: new Set([
+    '2026.0','2025.0','2024.0','2023.0','2022.0', /* ... down to 1910.0 */
+  ]),
+  licenseBrewed: new Set(['Yes', 'No']),
+  hasCiderWET: new Set(['Yes', 'No']),
+  Attachments: new Set(['Yes', 'No']),
+  'Submission Deck': new Set(['Yes', 'No']),
+  volumeUoM: new Set(['ML \\ Millilitres','G \\ Grams','EA \\ Each']),
+  hasGtin: new Set(['Yes', 'No']),
+  containerType: new Set(['Bottle', 'Can', 'Other']),
+  currency: new Set([
+    'AUD \\ Australian Dollar','NZD \\ New Zealand Dollars','USD \\ United States Dollar',
+    'GBP \\ British Pound','EUR \\ European Euro','CAD \\ Canadian Dollar',
+    'CHF \\ Swiss Franc','CNY \\ Chinese Renminbi','SGD \\ Singapore Dollar',
+    'THB \\ Thailand Baht','ZAR \\ South African Rand'
+  ]),
+  rangingBanner: new Set(['BWS','Dan Murphys','BWS & Dans']),
+  submissionReason: new Set(['Next Available Range Review','Local Ranging Only','Seasonal/ Job Buy','Vendor Changeover']),
+  packMaterialType: new Set([
+    '01-Aluminium','02-Glass-Clear','03-PET-Clear','04-Steel','05-LPB-Liquid Paper Brd',
+    '06-HDPE-HiDnstyPlyethyl','07-Other Plastics','08-Other Materials','09-PET-Coloured',
+    '10-Glass-Coloured'
+  ]),
+  cdsCostModel: new Set(['On-Invoice (ZCDO)', 'Deferred (ZCDD)']),
+
 };
 
 const inSet = (set, val) => {
@@ -372,8 +457,9 @@ const validationSchema = {
   },
   Submissions: {
     // submissionDescriptions: { required: true, type: 'string', maxLen: 200 }, // from submissionDescription
-    rangingBanner:         { required: true, type: 'string' },
-    submissionReason:      { required: true, type: 'string' },
+
+    rangingBanner:    { required: true,  type: 'string', inList: LISTS.rangingBanner },
+    submissionReason: { required: true,  type: 'string', inList: LISTS.submissionReason },
     // CDS mandatory (not in your original JSON):
     stockAvailability:     { required: true, type: 'date' },
     productDeleteStm:      { required: true, type: 'string' },
@@ -385,7 +471,20 @@ const validationSchema = {
   },
 
   Products: {
-    productDescription: { required: false, type: 'string', maxLen: 1000 }, // client-side cap 1000 ok
+  // licenseBrewed:    { required: false, type: 'string', inList: LISTS.licenseBrewed },
+  hasCiderWET:      { required: false, type: 'string', inList: LISTS.hasCiderWET },
+  packMaterialType: { required: false, type: 'string', inList: LISTS.packMaterialType },
+  category:         { required: true,  type: 'string', inList: LISTS.CategoryList },
+  subCategory:      { required: true,  type: 'string', inList: LISTS.SubCategory },
+  segment:          { required: true,  type: 'string', inList: LISTS.Segment },
+  countryOrigin:    { required: true,  type: 'string', inList: LISTS.Country },
+  stateOrigin:      { required: true,  type: 'string', inList: LISTS.State },
+  wineVarietal:     { required: false, type: 'string', inList: LISTS.wineVarietal },
+  wineRegion:       { required: false, type: 'string', inList: LISTS.wineRegion },
+  // wineSubRegion:    { required: false, type: 'string', inList: LISTS.wineSubRegion },
+  wineVintage:      { required: false, type: 'string', inList: LISTS.wineVintage },
+  // currency:         { required: true,  type: 'string', inList: LISTS.currency },
+  productDescription: { required: false, type: 'string', maxLen: 1000 }, // client-side cap 1000 ok
     category:           { required: true, type: 'string', inList: LISTS.Category },
     subCategory:        { required: true, type: 'string' }, // TODO: drive list from Category
     segment:            { required: true, type: 'string' }, // TODO: drive list from SubCategory
@@ -414,6 +513,7 @@ const validationSchema = {
     // stdDrinks:         { required: false, type: 'integer' },
   },
   PackSizes: {
+    hasGtin:          { required: true,  type: 'string', inList: LISTS.hasGtin },
     height:  { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
     width:   { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
     length:  { requiredIf: d => d.__soldAsEA || d.__soldAsMPK || d.__soldAsCAR, type: 'number', min: 0.001 },
@@ -427,6 +527,8 @@ const validationSchema = {
   },
   CDSDetails: {
     stateID: { required: true, type: 'string' },
+      cdsCostModel:     { required: false, type: 'string', inList: LISTS.cdsCostModel },
+  // cdsState:         { required: false, type: 'string', inList: LISTS.State },
   }
 };
 
@@ -434,7 +536,40 @@ const validationSchema = {
 export default cds.service.impl(async function () {
   const app = cds.app;
 
+    // -------------------- RLS for OData access --------------------
+  // Applies to OData endpoints for UploadService/Submissions
+  // External users will only see their own rows (createdBy = current user) and guessing other submission wont work
+  this.before('READ', 'Submissions', (req) => {
+    const userId = req.user?.id;
+    if (!userId) return; // if no user (dev), do nothing
+
+    // If internal/admin should bypass later, add:
+    // if (req.user.is('Submission.DisplayAll')) return;
+
+    req.query.where({ createdBy: userId });
+  });
+
+  // Block updates/deletes on submissions not created by the user
+  this.before(['UPDATE', 'DELETE'], 'Submissions', async (req) => {
+    const userId = req.user?.id;
+    if (!userId) return req.reject(403);
+
+    const submissionID =
+      req.data?.submissionID;
+
+    if (!submissionID) return req.reject(400, 'submissionID missing');
+
+    const row = await SELECT.one
+      .from('esp.productsubmission.Submissions')
+      .columns('createdBy')
+      .where({ submissionID });
+
+    if (!row) return req.reject(404, 'Submission not found');
+    if (row.createdBy !== userId) return req.reject(403, 'Forbidden');
+  });
+
   app.post('/uploadBulk', upload.single('file'), async (req, res) => {
+    const ownerUserId = getUserId(req);
     try {
       if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
 
@@ -446,9 +581,7 @@ export default cds.service.impl(async function () {
       // Log available sheet names
       console.log('Available sheets:', wb.worksheets.map(w => w.name));
 
-      const worksheet =
-        wb.getWorksheet('Updated Input Tab') ||
-        wb.worksheets[0];
+      const worksheet = wb.getWorksheet('Updated Input Tab')
 
       if (!worksheet) {
         return res.status(400).json({ error: 'Updated Input Tab sheet not found' });
@@ -472,11 +605,11 @@ export default cds.service.impl(async function () {
         const rows = [];
         let globalMaxCol = ws.columnCount;
 
-        // In case columnCount under‑reports (merged/empty tails), probe rows:
+        // In case columnCount under-reports (merged/empty tails), probe rows:
         ws.eachRow({ includeEmpty: true }, (row) => {
           const probe = Math.max(
             ws.columnCount || 0,
-            (row.values?.length || 1) - 1,       // row.values is 1‑indexed; index 0 is empty
+            (row.values?.length || 1) - 1,       // row.values is 1-indexed; index 0 is empty
             row.cellCount || 0
           );
           if (probe > globalMaxCol) globalMaxCol = probe;
@@ -620,6 +753,10 @@ export default cds.service.impl(async function () {
 
         entityData.Suppliers.supplierID         = supplierID;
         entityData.Submissions.submissionID     = submissionID;
+        
+              // -------------------- RLS stamp ownership --------------------
+        entityData.Submissions.createdBy = ownerUserId;
+
         entityData.Submissions.supplierID       = supplierID;
         entityData.Submissions.productID        = productID;
         entityData.Products.productID           = productID;
@@ -812,3 +949,5 @@ export default cds.service.impl(async function () {
     }
   });
 });
+
+

@@ -1,0 +1,9 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <VBox id="_IDGenVBox" class="sapUiSmallMargin">
+        <Text id="_IDGenText" text="Step Progress" />
+        <ProgressIndicator id="_IDGenProgressIndicator" 
+            percentValue="{Progress}" 
+            displayValue="{Progress}%" 
+            state="Success" />
+    </VBox>
+</core:FragmentDefinition>

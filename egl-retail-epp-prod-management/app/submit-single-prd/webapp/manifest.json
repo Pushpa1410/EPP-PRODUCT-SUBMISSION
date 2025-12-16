@@ -17,7 +17,7 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "/odata/v4/submit-singlesrv/",
+        "uri": "odata/v4/submit-singlesrv/",
         "type": "OData",
         "settings": {
           "annotations": [],

@@ -9,7 +9,8 @@
     "csvtojson": "^2.0.10",
     "exceljs": "^4.4.0",
     "express": "^4",
-    "multer": "^2.0.2"
+    "multer": "^2.0.2",
+    "uuid": "^13.0.0"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
@@ -21,26 +22,35 @@
   "scripts": {
     "start": "cds-serve",
     "watch-submit-single": "cds watch --open esp.productsubmission.submitsingle/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "undeploy": "cf undeploy au-retail-sales-prod-management --delete-services --delete-service-keys --delete-service-brokers",
+    "undeploy": "cf undeploy egl-retail-epp-prod-management --delete-services --delete-service-keys --delete-service-brokers",
     "build": "rimraf resources mta_archives && mbt build --mtar archive",
     "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
     "watch-submit-single-prd": "cds watch --open esp.productsubmission.submitsingleprd/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-product-submission-manage": "cds watch --open sales.product.productsubmissionmanage/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "watch-manage-external": "cds watch --open sales.product.manageexternal/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-manage-external": "cds watch --open sales.product.manageexternal/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-submit-bulk": "cds watch --open submitbulk/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "cds": {
     "requires": {
       "cors": true,
-      
+      "[development]": {
+        "db": {
+          "kind": "sqlite",
+          "credentials": {
+            "database": "db.sqlite"
+          }
+        }
+      },
       "[production]": {
+        "db": {
+          "kind": "hana"
+        },
         "auth": "xsuaa"
       }
     }
   },
-  "workspaces": [
-    "app/*"
-  ],
+
   "sapux": [
     "app/submit-single",
     "app/submit-single-prd",

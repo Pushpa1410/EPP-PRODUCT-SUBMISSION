@@ -17,12 +17,17 @@
 //     action uploadBulk() 
 // }
 
-
 using esp.productsubmission as esp from '../db/schema';
 
 service UploadService {
 
   /* -------------------- Submissions: clean column list -------------------- */
+  //External vendors can read/create/update their submissions
+  @restrict: [
+    { grant: 'READ',   to: 'Submission.ReadByVendor' },
+    { grant: 'CREATE', to: 'Submission.CreateByVendor' },
+    { grant: 'WRITE',  to: 'Submission.UpdateByVendor' }
+  ]
   @UI: {
     HeaderInfo: {
       TypeName: 'Submission',
@@ -47,6 +52,10 @@ LineItem: [
   entity Submissions as projection on esp.Submissions;
 
   /* -------------------- Suppliers ---------------------------------------- */
+//External users can read only (master data not editable)
+    @restrict: [
+    { grant: 'READ', to: 'Submission.ReadByVendor' }
+  ]
   @UI: {
     HeaderInfo: {
       TypeName: 'Supplier',
@@ -66,6 +75,10 @@ LineItem: [
   entity Suppliers as projection on esp.Suppliers;
 
   /* -------------------- Contacts ----------------------------------------- */
+  //External users can read only
+    @restrict: [
+    { grant: 'READ', to: 'Submission.ReadByVendor' }
+  ]
   @UI: {
     HeaderInfo: {
       TypeName: 'Contact',
@@ -82,6 +95,11 @@ LineItem: [
   entity Contacts as projection on esp.Contacts;
 
   /* -------------------- PackSizes ---------------------------------------- */
+  //External users can read and update
+    @restrict: [
+    { grant: 'READ',  to: 'Submission.ReadByVendor' },
+    { grant: 'WRITE', to: 'Submission.UpdateByVendor' }
+  ]
   @UI: {
     HeaderInfo: {
       TypeName: 'Pack Size',
@@ -103,6 +121,11 @@ LineItem: [
   entity PackSizes as projection on esp.PackSizes;
 
   /* -------------------- Prices ------------------------------------------- */
+    //External users can read and update
+    @restrict: [
+    { grant: 'READ',  to: 'Submission.ReadByVendor' },
+    { grant: 'WRITE', to: 'Submission.UpdateByVendor' }
+  ]
   @UI: {
     HeaderInfo: {
       TypeName: 'Price',
@@ -123,6 +146,11 @@ LineItem: [
   entity Prices as projection on esp.Prices;
 
   /* -------------------- Cost Details ------------------------------------- */
+    //External users can read and update
+    @restrict: [
+    { grant: 'READ',  to: 'Submission.ReadByVendor' },
+    { grant: 'WRITE', to: 'Submission.UpdateByVendor' }
+  ]
   @UI: {
     HeaderInfo: {
       TypeName: 'Cost Detail',
@@ -147,6 +175,11 @@ LineItem: [
   entity costDetails as projection on esp.CostDetails;
 
   /* -------------------- CDS Details -------------------------------------- */
+    //External users can read and update
+    @restrict: [
+    { grant: 'READ',  to: 'Submission.ReadByVendor' },
+    { grant: 'WRITE', to: 'Submission.UpdateByVendor' }
+  ]
   @UI: {
     HeaderInfo: {
       TypeName: 'CDS Detail',
@@ -166,6 +199,11 @@ LineItem: [
   /* ----------------------------------------------------------------------- */
   /* OPTION 1: Product (show ONLY Product fields, no blobs)                  */
   /* ----------------------------------------------------------------------- */
+    //External users can read and update
+    @restrict: [
+    { grant: 'READ',  to: 'Submission.ReadByVendor' },
+    { grant: 'WRITE', to: 'Submission.UpdateByVendor' }
+  ]
   @UI: {
     HeaderInfo: {
       TypeName: 'Product',
@@ -185,12 +223,23 @@ LineItem: [
 
   
   /* -------------------- Attachments & Notes ------------------------------ */
+    //External users can read and update
+    @restrict: [
+    { grant: 'READ',  to: 'Submission.ReadByVendor' },
+    { grant: 'WRITE', to: 'Submission.UpdateByVendor' }
+  ]
   entity Attachments     as projection on esp.Attachments;
   entity SubmissionNotes as projection on esp.SubmissionNotes;
 
   /* -------------------- Action endpoint (unchanged) ---------------------- */
+  // Bulk submission requires the permission to CREATE submissions by user
+  @restrict: [
+        { grant: 'EXECUTE', to: 'Submission.CreateByVendor' } ,
+        { grant: 'EXECUTE', to: 'Submission.SubmitByVendor' }
+    ]
   @path: '/uploadBulk'
   @upload
   action uploadBulk();
 }
+
 

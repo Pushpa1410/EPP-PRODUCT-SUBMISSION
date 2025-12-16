@@ -1,0 +1,26 @@
+_schema-version: "3.3.0"
+ID: egl-retail-epp-prod-management-dev-ext
+extends: egl-retail-epp-prod-management
+
+modules:
+  - name: egl-retail-epp-prod-management-srv
+    parameters:
+      instances: 1
+      memory: 256M
+      disk-quota: 256M
+
+  - name: egl-retail-epp-prod-management-db-deployer
+    parameters:
+      memory: 256M
+      disk-quota: 256M
+
+resources:
+  - name: egl-retail-epp-prod-management-auth
+    parameters:
+      # DEV xsuaa instance name
+      service-name: egl-retail-epp-prod-management-auth-dev
+
+  - name: egl-retail-epp-prod-management-db
+    parameters:
+      # DEV HDI container instance name
+      service-name: egl-retail-epp-prod-management-db-dev
