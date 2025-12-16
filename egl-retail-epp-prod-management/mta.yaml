@@ -1,7 +1,170 @@
 _schema-version: 3.3.0
 ID: egl-retail-epp-prod-management
+description: A simple CAP project.
 version: 1.0.0
-description: "A simple CAP project."
+modules:
+  - name: egl-retail-epp-prod-management-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      - name: egl-retail-epp-prod-management-auth
+      - name: egl-retail-epp-prod-management-db
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+    build-parameters:
+      builder: npm-ci
+  - name: egl-retail-epp-prod-management-db-deployer
+    type: hdb
+    path: gen/db
+    requires:
+      - name: egl-retail-epp-prod-management-db
+    parameters:
+      buildpack: nodejs_buildpack
+  - name: egl-retail-epp-prod-management-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: egl-retail-epp-prod-management-destination-service
+        parameters:
+          content-target: true
+      - name: egl-retail-epp-prod-management_html_repo_host
+        parameters:
+          service-key:
+            name: egl-retail-epp-prod-management_html_repo_host-key
+      - name: egl-retail-epp-prod-management-auth
+        parameters:
+          service-key:
+            name: egl-retail-epp-prod-management-auth-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: ManagedAppProductSubmission_egl_retail_epp_prod_management_html_repo_host
+              ServiceInstanceName: egl-retail-epp-prod-management-html5-repo
+              ServiceKeyName: egl-retail-epp-prod-management-key
+              sap.cloud.service: ManagedAppProductSubmission
+            - Authentication: OAuth2UserTokenExchange
+              Name: ManagedAppProductSubmission_egl_retail_epp_prod_management_auth
+              ServiceInstanceName: egl-retail-epp-prod-management-auth
+              ServiceKeyName: egl-retail-epp-prod-management-auth-key
+              sap.cloud.service: ManagedAppProductSubmission
+          existing_destinations_policy: ignore
+    build-parameters:
+      no-source: true
+
+  - name: egl-retail-epp-prod-management-app-dep
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: egl-retail-epp-prod-management_html_repo_host
+        parameters:
+          content-target: true
+          service-key: 
+            name: egl-retail-epp-prod-management-html5-repo-key
+      - name: egl-retail-epp-prod-management-auth
+      - name: srv-api
+    parameters:
+      config:
+        destinations:
+        - forwardAuthToken: true
+          name: srv-api
+          url: ~{srv-api/srv-url}
+          timeout: 120000
+        - name: ui5
+          url: https://ui5.sap.com
+    build-parameters:
+      build-result: resources
+      requires:
+        - name: submit-bulk
+          target-path: resources/
+          artifacts:
+            - submitbulk.zip
+        - name: submit-single-prd
+          target-path: resources/
+          artifacts:
+            - submitsingleprd.zip
+        - name: manage-external
+          target-path: resources/
+          artifacts:
+            - manageexternal.zip
+        - name: manage-internal
+          target-path: resources/
+          artifacts:
+            - manageinternal.zip
+  - name: submit-bulk
+    type: html5
+    path: app/submit-bulk
+    build-parameters:
+     build-result: dist
+     builder: custom
+     commands:
+      - npm run build:cf
+     supported-platforms:
+        []
+  - name: submit-single-prd
+    type: html5
+    path: app/submit-single-prd
+    build-parameters:
+     build-result: dist
+     builder: custom
+     commands:
+      - npm run build:cf
+     supported-platforms:
+        []
+  - name: manage-external
+    type: html5
+    path: app/manage-external
+    build-parameters:
+     build-result: dist
+     builder: custom
+     commands:
+      - npm run build:cf
+     supported-platforms:
+        []
+  - name: manage-internal
+    type: html5
+    path: app/manage-internal
+    build-parameters:
+     build-result: dist
+     builder: custom
+     commands:
+      - npm run build:cf
+     supported-platforms:
+        []
+resources:
+  - name: egl-retail-epp-prod-management-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        tenant-mode: dedicated
+        xsappname: egl-retail-epp-prod-management-${org}-${space}
+      path: ./xs-security.json
+      service: xsuaa
+      service-plan: application
+  - name: egl-retail-epp-prod-management-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+  - name: egl-retail-epp-prod-management-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        HTML5Runtime_enabled: true
+        version: 1.0.0
+      service: destination
+      service-name: egl-retail-epp-prod-management-destination-service
+      service-plan: lite
+  - name: egl-retail-epp-prod-management_html_repo_host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: egl-retail-epp-prod-management-html5-repo
+      service-plan: app-host
 parameters:
   enable-parallel-deployments: true
 build-parameters:
@@ -10,43 +173,3 @@ build-parameters:
       commands:
         - npm ci
         - npx cds build --production
-modules:
-  - name: egl-retail-epp-prod-management-srv
-    type: nodejs
-    path: gen/srv
-    parameters:
-      instances: 1
-      buildpack: nodejs_buildpack
-    build-parameters:
-      builder: npm-ci
-    provides:
-      - name: srv-api # required by consumers of CAP services (e.g. approuter)
-        properties:
-          srv-url: ${default-url}
-    requires:
-      - name: egl-retail-epp-prod-management-auth
-      - name: egl-retail-epp-prod-management-db
-
-  - name: egl-retail-epp-prod-management-db-deployer
-    type: hdb
-    path: gen/db
-    parameters:
-      buildpack: nodejs_buildpack
-    requires:
-      - name: egl-retail-epp-prod-management-db
-
-resources:
-  - name: egl-retail-epp-prod-management-auth
-    type: org.cloudfoundry.managed-service
-    parameters:
-      service: xsuaa
-      service-plan: application
-      path: ./xs-security.json
-      config:
-        xsappname: egl-retail-epp-prod-management-${org}-${space}
-        tenant-mode: dedicated
-  - name: egl-retail-epp-prod-management-db
-    type: com.sap.xs.hdi-container
-    parameters:
-      service: hana
-      service-plan: hdi-shared

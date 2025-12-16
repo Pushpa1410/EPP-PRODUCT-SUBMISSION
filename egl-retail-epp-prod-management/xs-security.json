@@ -1,22 +1,60 @@
 {
   "xsappname": "esp-product-submission",
   "tenant-mode": "shared",
-
   "scopes": [
-    { "name": "Submission.ReadByVendor", "description": "Read submissions for a vendor" },
-    { "name": "Submission.CreateByVendor", "description": "Create submission for vendor" },
-    { "name": "Submission.SubmitByVendor", "description": "Submit new product" },
-    { "name": "Submission.UpdateByVendor", "description": "Edit vendor submissions" },
-
-    { "name": "Submission.DisplayAll", "description": "Internal: Display all submissions" },
-    { "name": "Submission.EditAll", "description": "Internal: Edit all submissions" },
-
-    { "name": "SubmissionRequest.Send", "description": "Send submission requests" },
-    { "name": "SubmissionRequestHistory.View", "description": "View submission request history" },
-
-    { "name": "DataExport.Create", "description": "Internal: Create Data Export files" }
+    {
+      "name": "Submission.ReadByVendor",
+      "description": "Read submissions for a vendor"
+    },
+    {
+      "name": "Submission.CreateByVendor",
+      "description": "Create submission for vendor"
+    },
+    {
+      "name": "Submission.SubmitByVendor",
+      "description": "Submit new product"
+    },
+    {
+      "name": "Submission.UpdateByVendor",
+      "description": "Edit vendor submissions"
+    },
+    {
+      "name": "Submission.DisplayAll",
+      "description": "Internal: Display all submissions"
+    },
+    {
+      "name": "Submission.EditAll",
+      "description": "Internal: Edit all submissions"
+    },
+    {
+      "name": "SubmissionRequest.Send",
+      "description": "Send submission requests"
+    },
+    {
+      "name": "SubmissionRequestHistory.View",
+      "description": "View submission request history"
+    },
+    {
+      "name": "DataExport.Create",
+      "description": "Internal: Create Data Export files"
+    },
+    {
+      "name": "$XSAPPNAME.Submission.CreateByVendor",
+      "description": "Submission.CreateByVendor"
+    },
+    {
+      "name": "$XSAPPNAME.Submission.SubmitByVendor",
+      "description": "Submission.SubmitByVendor"
+    },
+    {
+      "name": "$XSAPPNAME.Submission.ReadByVendor",
+      "description": "Submission.ReadByVendor"
+    },
+    {
+      "name": "$XSAPPNAME.Submission.UpdateByVendor",
+      "description": "Submission.UpdateByVendor"
+    }
   ],
-
   "role-templates": [
     {
       "name": "ExternalProductViewer",
@@ -45,7 +83,6 @@
         "Submission.UpdateByVendor"
       ]
     },
-
     {
       "name": "InternalProductManager",
       "description": "Internal merch user",
@@ -79,11 +116,10 @@
         "DataExport.Create"
       ]
     }
-
   ],
-
   "oauth2-configuration": {
     "token-validity": 900,
     "refresh-token-validity": 2592000
-  }
+  },
+  "attributes": []
 }

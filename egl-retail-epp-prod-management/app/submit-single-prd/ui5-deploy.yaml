@@ -16,7 +16,7 @@ builder:
     - name: ui5-task-zipper
       afterTask: generateCachebusterInfo
       configuration:
-        archiveName: espproductsubmissionsubmitsingleprd
+        archiveName: submitsingleprd
         relativePaths: true
         additionalFiles:
           - xs-app.json

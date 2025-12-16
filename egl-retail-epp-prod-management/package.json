@@ -50,9 +50,7 @@
       }
     }
   },
-  "workspaces": [
-    "app/*"
-  ],
+
   "sapux": [
     "app/submit-single",
     "app/submit-single-prd",

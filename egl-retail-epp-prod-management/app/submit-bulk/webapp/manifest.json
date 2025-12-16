@@ -3,9 +3,15 @@
   "sap.app": {
     "id": "product.submission.ui",
     "type": "application",
-    "title": "Product Submission Dashboard"
+    "title": "Product Submission Dashboard",
+    "applicationVersion": {
+      "version": "${version}"
+    }
   },
-
+"sap.cloud": {
+    "public": true,
+    "service": "egl.esp"
+  },
   "sap.ui5": {
     "rootView": {
       "viewName": "product.submission.ui.view.Bulk",
@@ -78,9 +84,10 @@
 },
     "dataSources": {
       "mainService": {
-        "uri": "",
+        "uri": "odata/v4/",
         "type": "OData",
         "settings": {
+          "annotations": [],
           "odataVersion": "4.0"
         }
       }
