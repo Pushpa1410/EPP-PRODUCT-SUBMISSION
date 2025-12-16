@@ -10,25 +10,27 @@ annotate SubmitSinglesrv.Submissions with @(
     UI.HeaderInfo                                : {
         TypeName      : 'Product',
         TypeNamePlural: 'Products',
-        Title         : {Value: 'Submit New Product'} // Dynamic title
-    // Description     : { Value : 'Submit New Product' } // Static subtitle
+        Title         : {Value: 'Submit New Product'} ,
+        CreateActionLabel: 'Add New Submission'// Dynamic title
+  
     },
+    
 
     /* -----------------------
        Header KPIs
        ----------------------- */
-    UI.HeaderFacets                              : [{
-        $Type : 'UI.ReferenceFacet',
-        ID    : 'ProductProgress',
-        Target: '@UI.DataPoint#ProductProgress'
-    }],
-    UI.DataPoint #ProductProgress                : {
-        $Type        : 'UI.DataPointType',
-        Value        : product.productNumber,
-        Title        : 'Step 1: Supplier Details',
-        TargetValue  : 100,
-        Visualization: #Progress
-    },
+    // UI.HeaderFacets                              : [{
+    //     $Type : 'UI.ReferenceFacet',
+    //     ID    : 'ProductProgress',
+    //     Target: '@UI.DataPoint#ProductProgress'
+    // }],
+    // UI.DataPoint #ProductProgress                : {
+    //     $Type        : 'UI.DataPointType',
+    //     Value        : product.productNumber,
+    //     Title        : 'Step 1: Supplier Details',
+    //     TargetValue  : 100,
+    //     Visualization: #Progress
+    // },
     UI.FieldGroup #AdditionalProductDetails      : {
         $Type: 'UI.FieldGroupType',
         Data : [
@@ -70,6 +72,14 @@ annotate SubmitSinglesrv.Submissions with @(
         ],
     },
     UI.FieldGroup #CostDetails                   : {
+        $Type: 'UI.FieldGroupType',
+        Data : [{
+            $Type: 'UI.DataField',
+            Value: product.hasStateCost,
+            Label: 'Do you have any state specific cost price deals or charges for your product?',
+        }, ],
+    },
+    UI.FieldGroup #CostDetailsReview                  : {
         $Type: 'UI.FieldGroupType',
         Data : [{
             $Type: 'UI.DataField',
@@ -129,7 +139,25 @@ annotate SubmitSinglesrv.Submissions with @(
             Label: 'Is your Product Container Deposit Scheme(CDS) applicable?',
         }, ],
     },
+      UI.FieldGroup #StateSpecificCostsReview           : {
+        $Type: 'UI.FieldGroupType',
+        Data : [{
+            $Type: 'UI.DataField',
+            Value: product.cdsApplicable,
+            Label: 'Is your Product Container Deposit Scheme(CDS) applicable?',
+        }, ],
+    },
 );
+
+
+
+
+// annotate SubmitSinglesrv.Suppliers with {
+//   supplierNumber @Common.FieldControl : #ReadOnly;   // ← UI uses this
+// };
+
+
+
 /* -----------------------
    Field Groups for Sections
    ----------------------- */
@@ -139,43 +167,50 @@ annotate SubmitSinglesrv.Submissions @(
         Data : [
             {
                 $Type: 'UI.DataField',
-                Label: 'Endeavour Group Supplier Number',
-                Value: supplier.supplierNumber
+                Label: 'Endeavour Group Supplier Number', 
+                Value:'99012908'             
+              //  Value: supplier.supplierNumber
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'What is the name of your business',
+                Label: 'What is the name of your business',               
                 Value: supplier.description
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact First Name',
-                Value: contact.firstName
+                Value:'John'
+                //Value: contact.firstName
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Last Name',
-                Value: contact.lastName
+                Value:'Smith'
+                //Value: contact.lastName
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Email',
-                Value: contact.email
+                Value:'John Smith@Johnsmith.com'
+              //  Value: contact.email
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Country Code',
-                Value: contact.countryCode
+                Label: 'Contact Number Country Code',
+                Value: '61'
+              //  Value: contact.countryCode
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'If applicable, please input your Vendor Sub Range(VSR) number',
-                Value: supplier.subRange
+                Value: '123456789'
+              //  Value: supplier.subRange
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Number',
-                Value: contact.phoneNumber
+                Value: '4821234546'
+                //Value: contact.phoneNumber
             }
         ]
 
@@ -372,11 +407,6 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: submissionReason
             },
             {
-                $Type : 'UI.DataField',
-                Value : supplier.submission.submissionReason,
-                Label : 'Are you submitting for Local Ranging or a Seasonal / Job Buy or the next available Range Review?',
-            },
-            {
                 $Type: 'UI.DataField',
                 Label: 'When will this product be available for stock delivery within Endeavour?',
                 Value: stockAvailability
@@ -413,57 +443,64 @@ annotate SubmitSinglesrv.Submissions @(
 annotate SubmitSinglesrv.Submissions @(
     UI.FieldGroup #SupplierDetailsReview   : {
         $Type: 'UI.FieldGroupType',
-        Data : [
+       Data : [
             {
                 $Type: 'UI.DataField',
-                Label: 'Endeavour Group Supplier Number',
-                Value: product.supplierNumber
+                Label: 'Endeavour Group Supplier Number', 
+                Value:'99012908'             
+              //  Value: supplier.supplierNumber
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'What is the name of your business',
+                Label: 'What is the name of your business',               
                 Value: supplier.description
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact First Name',
-                Value: contact.firstName
+                Value:'John'
+                //Value: contact.firstName
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Last Name',
-                Value: contact.lastName
+                Value:'Smith'
+                //Value: contact.lastName
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Email',
-                Value: contact.email
+                Value:'John Smith@Johnsmith.com'
+              //  Value: contact.email
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Country Code',
-                Value: contact.countryCode
+                Label: 'Contact Number Country Code',
+                Value: '61'
+              //  Value: contact.countryCode
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'If applicable, please input your Vendor Sub Range(VSR) number',
-                Value: subRange
+                Value: '123456789'
+              //  Value: supplier.subRange
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Number',
-                Value: contact.phoneNumber
+                Value: '4821234546'
+                //Value: contact.phoneNumber
             }
         ]
 
     },
     UI.FieldGroup #ProductDetailsReview    : {
         $Type: 'UI.FieldGroupType',
-        Data : [
+           Data : [
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Name of your product?',
-                Value: product.productDescription
+                Value: submissionDescriptions
             },
             {
                 $Type: 'UI.DataField',
@@ -511,6 +548,11 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: product.wineVintage
             },
             {
+                $Type : 'UI.DataField',
+                Value : product.segment,
+                Label : 'What is the Segment of your product?',
+            },
+            {
                 $Type: 'UI.DataField',
                 Label: 'What is your product’s age statement?',
                 Value: product.productAge
@@ -518,14 +560,14 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Please provide some details about your product.',
-                Value: product.promoDetails
-            }
+                Value: product.productDescription
+            },
         // For file upload: use a separate facet for Attachments entity
         ]
     },
     UI.FieldGroup #ProductSpecsReview      : {
         $Type: 'UI.FieldGroupType',
-        Data : [
+              Data : [
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Volume of your product’s lowest sellable unit?',
@@ -549,8 +591,8 @@ annotate SubmitSinglesrv.Submissions @(
             // Pack selectors (EACH / MULTIPACK) — code lists
             {
                 $Type: 'UI.DataField',
-                Label: 'Select the applicable pack sizes that your product can be sold as',
-                Value: packSizes.size
+                Label: 'Select the applicable pack sizes that your product can be sold as. (MULTIPACK)',
+                Value: packSizes.size //not defined field name
             },
             {
                 $Type: 'UI.DataField',
@@ -569,38 +611,29 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Select the applicable pack sizes that your product can be sold as',
-                Value: packSellUnitEach
+                Value: packSizes.size
             },
 
             // Carton/Case Size
             {
                 $Type: 'UI.DataField',
                 Label: 'Carton / Case Size',
-                Value: cartonCaseSize
+                Value: packSizes.size
             },
+   
 
             // GTIN inputs for each pack type
             {
                 $Type: 'UI.DataField',
-                Label: 'Please provide the GTIN (Barcode) of the lowest sellable unit',
-                Value: gtinEach
+                Label: 'Please provide the GTIN (Barcode) ',
+                Value: packSizes.gtin
             },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Please provide the GTIN (Barcode) of the Multipack',
-                Value: gtinMultipack
-            },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Please provide the GTIN (Barcode) of the Carton/Case',
-                Value: gtinCarton
-            }
 
         ]
     },
     UI.FieldGroup #pricingPromoDetailReview: {
         $Type: 'UI.FieldGroupType',
-        Data : [
+       Data : [
             {
                 $Type: 'UI.DataField',
                 Label: 'How many units are in the Carton/Case we order from you?',
@@ -610,6 +643,11 @@ annotate SubmitSinglesrv.Submissions @(
                 $Type: 'UI.DataField',
                 Label: 'What is the Net Landed Unit Cost (NLUC) of your product?',
                 Value: product.netLUC
+            },
+                     {
+                $Type : 'UI.DataField',
+                Value : packSizes.prices.hasPromoFunding,
+                Label : 'Would you be willing to provide promotional funding support?',
             },
             {
                 $Type: 'UI.DataField',
@@ -623,14 +661,14 @@ annotate SubmitSinglesrv.Submissions @(
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'What is your proposed promotional frequency?',
-                Value: prices.proposedPromo
+                Label: 'Which businesses are you seeking ranging?',
+                Value: rangingBanner
             },
             {
-                $Type: 'UI.DataField',
-                Label: 'Which businesses are you seeking ranging?',
-                Value: prices.rangingBannerID
-            }
+                $Type : 'UI.DataField',
+                Value : packSizes.prices.promoFreq,
+                Label : 'What is your proposed promotional frequency?',
+            },
 
         ]
     },
@@ -778,7 +816,7 @@ annotate SubmitSinglesrv.Submissions @(UI.Facets: [
             },
             {
                 $Type : 'UI.ReferenceFacet',
-                Label : '{i18n>PleaseFillOutThe}',
+                Label : 'Please fill out the table below with your product cost details, ensuring all amounts are entered in Australian Dollars(AUD) for the Doller Values. National First Cost Prices is Mandatory.',
                 ID    : 'CostDetailsTbl',
                 Target: 'costDetails/@UI.LineItem#CostDetailsTbl',
             },
@@ -791,7 +829,7 @@ annotate SubmitSinglesrv.Submissions @(UI.Facets: [
         Facets: [
             {
                 $Type : 'UI.ReferenceFacet',
-                Label : 'State Specific Costs}',
+                Label : 'Container Deposit Scheme',
                 ID    : 'StateSpecificCosts',
                 Target: '@UI.FieldGroup#StateSpecificCosts',
             },
@@ -807,90 +845,15 @@ annotate SubmitSinglesrv.Submissions @(UI.Facets: [
     //Review Facet
     {
         $Type : 'UI.CollectionFacet',
-        Label : 'Review Product Submission}',
+        Label : 'Review Product Submission',
         ID    : 'i18nReviewProductSubmission',
         Facets: [
-            //    {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : 'Supplier Details',
-            //         ID : 'SupplierDetails',
-            //         Target : '@UI.FieldGroup#SupplierDetailsReview',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Target: '@UI.FieldGroup#ProductDetailsReview',
-            //         Label : 'Product Information',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Target: '@UI.FieldGroup#ProductSpecsReview',
-            //         Label : 'Product Specification',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Target: '@UI.FieldGroup#pricingPromoDetailReview',
-            //         Label : 'Pricing & Promotional Details'
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : '{i18n>DanMurphysPricingTable}',
-            //         ID    : 'DanMurphysPricingTabler',
-            //         Target: 'packSizes/@UI.LineItem#DanMurphysPricingTableReview',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : '{i18n>BwsPricingTable}',
-            //         ID    : 'BWSPricingTabler',
-            //         Target: 'packSizes/@UI.LineItem#BWSPricingTableReview',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : 'Ranging Information',
-            //         Target: '@UI.FieldGroup#rangingLogisticsReview'
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : 'Additional Product Details',
-            //         ID    : 'AdditionalProductDetails1r',
-            //         Target: '@UI.FieldGroup#AdditionalProductDetailsReview',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : 'Product Measurements Table',
-            //         ID    : 'ProductMeasurementsTabler',
-            //         Target: 'packSizes/@UI.LineItem#ProductMeasurementsTableReview',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : 'State Specific Costs',
-            //         ID    : 'CostDetailsr',
-            //         Target: '@UI.FieldGroup#CostDetailsReview',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : '{i18n>Costtableheader}',
-            //         ID    : 'CostDetailsTblr',
-            //         Target: 'costDetails/@UI.LineItem#CostDetailsTblReview',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : '{i18n>StateSpecificCosts}',
-            //         ID    : 'StateSpecificCostsr',
-            //         Target: '@UI.FieldGroup#StateSpecificCostsReview',
-            //     },
-            //     {
-            //         $Type : 'UI.ReferenceFacet',
-            //         Label : '{i18n>Cdstble}',
-            //         ID    : 'cdstbler',
-            //         Target: 'cdsDetails/@UI.LineItem#cdstbleReview',
-            //     }
-
-
+           
             // 1) Supplier Details
             {
                 $Type : 'UI.CollectionFacet',
-                Label : 'Review Products Submission}',
-                ID    : 'i18nReviewProductSubmission_Supplier',
+                Label : 'Review Products Submission',
+                ID    : 'ReviewProductSubmission_Supplier',
                 Facets: [{
                     $Type : 'UI.ReferenceFacet',
                     Label : 'Supplier Details',
@@ -1004,52 +967,43 @@ annotate SubmitSinglesrv.Submissions @(UI.Facets: [
                     $Type : 'UI.ReferenceFacet',
                     Label : 'State Specific Costs',
                     Target: '@UI.FieldGroup#CostDetailsReview'
-                }]
-            },
-
-            // 11) State Cost Details Table
+                },
+                {
+                $Type : 'UI.ReferenceFacet',
+                Label : 'Please fill out the table below with your product cost details, ensuring all amounts are entered in Australian Dollars(AUD) for the Doller Values. National First Cost Prices is Mandatory.',
+                ID    : 'CostDetailsTblre',
+                Target: 'costDetails/@UI.LineItem#CostDetailsTblReview',
+            }]
+            
+            },   {
+        $Type : 'UI.CollectionFacet',
+        Label : 'Container Deposit Scheme',
+        ID    : 'ContainerDepositSchemeReview',
+        Facets: [
             {
-                $Type : 'UI.CollectionFacet',
-                Label : '{i18n>Costtableheader}',
-                ID    : 'CostDetailsTblr',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : '{i18n>Costtableheader}',
-                    Target: 'costDetails/@UI.LineItem#CostDetailsTblReview'
-                }]
-            },
-
-            // 12) Container Deposit Scheme – State Specific Costs (FieldGroup)
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : '{i18n>StateSpecificCosts}',
+                $Type : 'UI.ReferenceFacet',
+                Label : 'Container Deposit Scheme',
                 ID    : 'StateSpecificCostsr',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : '{i18n>StateSpecificCosts}',
-                    Target: '@UI.FieldGroup#StateSpecificCostsReview'
-                }]
+                Target: '@UI.FieldGroup#StateSpecificCostsReview',
             },
-
-            // 13) CDS table
             {
-                $Type : 'UI.CollectionFacet',
-                Label : '{i18n>Cdstble}',
+                $Type : 'UI.ReferenceFacet',
+                Label : 'Please fill out the table below with your product cost details, ensuring all the amount are entered in Australian Dollers(AUD) for the Doller values.',
                 ID    : 'cdstbler',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : '{i18n>Cdstble}',
-                    Target: 'cdsDetails/@UI.LineItem#cdstbleReview'
-                }]
-            }
+                Target: 'cdsDetails/@UI.LineItem#cdstbleReview',
+            },
 
         ],
+    }]
+    
+          
     }
 ]);
 
 
 annotate SubmitSinglesrv.PackSizes with @(
-    UI.LineItem #DanMurphysPricingTable        : [
+    UI.LineItem #DanMurphysPricingTable        :
+     [
         {
             $Type: 'UI.DataField',
             Value: submission.product.productDescription,
@@ -1120,7 +1074,7 @@ annotate SubmitSinglesrv.PackSizes with @(
             Label: 'Weight (in millimeters)',
         },
     ],
-    UI.LineItem #DanMurphysPricingTableReview  : [
+    UI.LineItem #DanMurphysPricingTableReview  :  [
         {
             $Type: 'UI.DataField',
             Value: submission.product.productDescription,
@@ -1142,7 +1096,7 @@ annotate SubmitSinglesrv.PackSizes with @(
             Label: 'Proposed Promotional Price',
         },
     ],
-    UI.LineItem #BWSPricingTableReview         : [
+    UI.LineItem #BWSPricingTableReview         :  [
         {
             $Type: 'UI.DataField',
             Value: submission.product.productDescription,
@@ -1168,30 +1122,30 @@ annotate SubmitSinglesrv.PackSizes with @(
         {
             $Type: 'UI.DataField',
             Value: submission.product.productDescription,
-            Label: 'productDescription',
+            Label: 'Product Type',
         },
         {
             $Type: 'UI.DataField',
             Value: height,
-            Label: 'height',
+            Label: 'Height(in millimeters)',
         },
         {
             $Type: 'UI.DataField',
             Value: width,
-            Label: 'width',
+            Label: 'Width (in millimeters)',
         },
         {
             $Type: 'UI.DataField',
             Value: length,
-            Label: 'length',
+            Label: 'Length (in millimeters)',
         },
         {
             $Type: 'UI.DataField',
             Value: weight,
-            Label: 'weight',
+            Label: 'Weight (in millimeters)',
         },
     ],
-
+    
 );
 
 annotate SubmitSinglesrv.costDetails with @(
@@ -1262,73 +1216,73 @@ annotate SubmitSinglesrv.costDetails with @(
             Label: 'Deferred % Deal}',
         },
     ],
-    UI.LineItem #CostDetailsTblReview: [
+    UI.LineItem #CostDetailsTblReview      : [
         {
             $Type: 'UI.DataField',
             Value: stateID,
-            Label: '{i18n>Stateid}',
+            Label: 'State',
         },
         {
             $Type: 'UI.DataField',
             Value: submission.product.hasStateCost,
-            Label: '{i18n>Hasstatecost}',
+            Label: 'Are State Specific Cost Applicable',
         },
         {
             $Type: 'UI.DataField',
             Value: firstCostPrice,
-            Label: '{i18n>Firstcostprice}',
+            Label: 'First Cost Price',
         },
         {
             $Type: 'UI.DataField',
             Value: offInvoiceDealVal,
-            Label: '{i18n>Offinvoicedealval}',
+            Label: 'Off Invoice $ Deal Value',
         },
         {
             $Type: 'UI.DataField',
             Value: offInvoiceDealValPer,
-            Label: '{i18n>Offinvoicedealvalper}',
+            Label: 'Off Invoice % Deal Value',
         },
         {
             $Type: 'UI.DataField',
             Value: miscDealVal,
-            Label: '{i18n>Miscdealval}',
+            Label: 'Misc $ Deal Value',
         },
         {
             $Type: 'UI.DataField',
             Value: miscDealValPer,
-            Label: '{i18n>Miscdealvalper}',
+            Label: 'Misc Deal % Value',
         },
         {
             $Type: 'UI.DataField',
             Value: freightValue,
-            Label: '{i18n>Freightvalue}',
+            Label: 'Freight $ Value',
         },
         {
             $Type: 'UI.DataField',
             Value: freightValuePer,
-            Label: '{i18n>Freightvalueper}',
+            Label: 'Freight % Value',
         },
         {
             $Type: 'UI.DataField',
             Value: miscChangeValue,
-            Label: '{i18n>Miscchangevalue}',
+            Label: 'Misc $ Change Value',
         },
         {
             $Type: 'UI.DataField',
             Value: miscChargeValuePer,
-            Label: '{i18n>Miscchargevalueper}',
+            Label: 'Misc % Change Value',
         },
         {
             $Type: 'UI.DataField',
             Value: deferredDeal,
-            Label: '{i18n>Deferreddeal}',
+            Label: 'Deferred $ Deal}',
         },
         {
             $Type: 'UI.DataField',
             Value: deferredDealPer,
-            Label: '{i18n>Deferreddealper}',
+            Label: 'Deferred % Deal}',
         },
-    ],
+    ]
 );
 
 annotate SubmitSinglesrv.cdsDetails with @(
@@ -1358,22 +1312,22 @@ annotate SubmitSinglesrv.cdsDetails with @(
         {
             $Type: 'UI.DataField',
             Value: cdsState,
-            Label: '{i18n>Cdsstate}',
+            Label: 'Value Type',
         },
         {
             $Type: 'UI.DataField',
             Value: submission.product.cdsApplicable,
-            Label: '{i18n>Cdsapplicable1}',
+            Label: 'Cds Applicable',
         },
         {
             $Type: 'UI.DataField',
             Value: cdsServiceCost,
-            Label: '{i18n>Cdsservicecost}',
+            Label: 'CDSService Cost per carton',
         },
         {
             $Type: 'UI.DataField',
             Value: cdsRegNumber,
-            Label: '{i18n>Cdsregnumber}',
+            Label: 'Beverages Regnumber',
         },
     ]
 );
@@ -1768,5 +1722,28 @@ annotate SubmitSinglesrv.cdsDetails with {
 
 annotate SubmitSinglesrv.Submissions with {
     productDeleteStm @Common.FieldControl : #Mandatory
+};
+
+annotate SubmitSinglesrv.Submissions with {
+    submissionReason @(
+        Common.FieldControl : #Mandatory,
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'SubmissionReason',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : submissionReason,
+                    ValueListProperty : 'submissionReason',
+                },
+            ],
+            Label : 'Submission Reason',
+        },
+        Common.ValueListWithFixedValues : true,
+    )
+};
+
+annotate SubmitSinglesrv.Submissions with {
+    fbe @Common.FieldControl : #Mandatory
 };
 

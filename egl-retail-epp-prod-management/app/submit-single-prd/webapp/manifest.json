@@ -4,8 +4,8 @@
     "id": "esp.productsubmission.submitsingleprd",
     "type": "application",
     "i18n": "i18n/i18n.properties",
-  "applicationVersion": {
-      "version": "${version}"
+    "applicationVersion": {
+      "version": "0.0.1"
     },
     "title": "Submit a New Product",
     "description": "{{appDescription}}",
@@ -25,10 +25,6 @@
         }
       }
     }
-  },
-  "sap.cloud": {
-    "public": true,
-    "service": "egl.esp"
   },
   "sap.ui": {
     "technology": "UI5",

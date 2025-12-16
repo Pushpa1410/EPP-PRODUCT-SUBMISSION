@@ -11,18 +11,14 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 			 */
 
 			onInit: function () {
-				debugger
+				 
 				var _this = this;
 
 				var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
 				if (oSubmitButton) {
-					debugger;
+					 
 				}
-				var oCreateButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save");
-				if (oCreateButton) {
-					debugger;
-					oCreateButton.setVisible(false);
-				}
+				
 				//esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage-scroll
 				//section   esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage-anchorBar
 				// you can access the Fiori elements extensionAPI via this.base.getExtensionAPI
@@ -44,7 +40,13 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 						if (typeof oItem.setEnabled === "function") {
 							oItem.setEnabled(false);
 						}
+						
 					});
+					
+  if (oItem.getKey() === sTargetSectionId && typeof oItem.setEnabled === "function") {
+        oItem.setEnabled(true); // Keep selected tab clickable
+    }
+
 					// Progressbar
 					// setTimeout(function () {
 					// this._oProgress = this.base._findHeaderProgress();
@@ -52,10 +54,22 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 					// }.bind(this), 300);
 
 				}.bind(this), 300)
+				
 			},
 
+onAfterRendering: function () {
+	debugger;
+      // Try typical FE V4 Create button ID
+      const oBundle = this.getView().getModel("i18n").getResourceBundle();
+				var oCreateButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save");
+				if (oCreateButton) {
+					
+					oCreateButton.setText(oBundle.getText("CREATE_OBJECT"));
+				}
+    },
+
 			onCancel: function () {
-debugger;
+
 				// var oFooter = this.base.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::ObjectPage-footerWrapper");
 				// var aButtons = oFooter.getContent();
 				// aButtons.forEach(function (btn) {
@@ -67,11 +81,11 @@ debugger;
 			},
 
 			onPressSubmit: function () {
-				debugger;
+		
 				// MessageToast.show("Custom handler invoked.");
 			},
 			onPressBack: function () {
-				debugger
+			
 			},
 			_findHeaderProgress: function () {
 				var oView = this.base.getView();
