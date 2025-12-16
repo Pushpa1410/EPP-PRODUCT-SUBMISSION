@@ -103,7 +103,15 @@ annotate service.Submissions with @(
         }, ],
     },
 );
+
+
+/* -----------------------
+   Field Groups for Sections
+   ----------------------- */
+
 annotate service.Submissions with @(
+
+    
     UI.FieldGroup #GeneratedGroup : {
         $Type : 'UI.FieldGroupType',
         Data : [
@@ -204,6 +212,7 @@ annotate service.Submissions with @(
             },
         ],
     },
+
 
     UI.FieldGroup #SupplierDetails   : {
         $Type: 'UI.FieldGroupType',
@@ -906,7 +915,9 @@ annotate service.Submissions @(
 
 
 
-
+/* -----------------------
+  List Report Columns
+   ----------------------- */
 
     
     UI.LineItem : [
@@ -945,7 +956,7 @@ annotate service.Submissions @(
         
 // Action Buttons
 
-/*.........
+/*.......
 
         {
             $Type : 'UI.DataFieldForAction',
@@ -969,10 +980,16 @@ annotate service.Submissions @(
             IconUrl: 'sap-icon://decline'
         },
         
+        ...*/
 //  end Action buttons
-...............*/
+
 
     ],
+
+
+/* -----------------------
+  List Report Header Filter Bar
+   ----------------------- */
 
       UI.SelectionFields : [
         submissionID,
@@ -1169,7 +1186,7 @@ annotate service.Submissions with @(
     },
     {
       $Type  : 'UI.DataFieldForAction',
-      Action : 'ManageInternal.assignTo',
+      Action : 'ManageInternal.assignedTo',
       Label  : 'Assign To User'
     },
     {
@@ -1198,20 +1215,33 @@ annotate service.Submissions with @(
       Action : 'ManageInternal.finaliseSubmission',
       Label  : 'Finalise'
     },
-
-
-    // ---------- HEADER FACETS (5 tiles in one row) ----------
-  // Left tile = small block (Submitted / Location / Submission ID)
-  // Next 4 tiles = DataPoints (Status, Actions Required, Retail Price, Last Updated)
-  
       
   ]
 );
 
+ // ---------- HEADER FACETS (5 tiles in one row) ----------
+  // Left tile = small block (Submitted / Location / Submission ID)
+  // Next 4 tiles = DataPoints (Status, Actions Required, Retail Price, Last Updated)
+  
 
 annotate service.Submissions with @(
-    
-/*.......
+    /*.....
+
+    // ---------- OBJECT PAGE HEADER (title + subtitle) ----------
+  UI.HeaderInfo : {
+    TypeName       : 'Product Submission',
+    TypeNamePlural : 'Product Submissions',
+    Title : {
+      $Type : 'UI.DataField',
+      Value : ProductName
+    },
+    Description : {
+      $Type : 'UI.DataField',
+       Value : SubmissionID
+    }
+  },
+
+
 UI.HeaderFacets : [
     {
       $Type  : 'UI.ReferenceFacet',
@@ -1241,7 +1271,31 @@ UI.HeaderFacets : [
     
 ],
 
-.......*/
+
+// ---------- DATA POINTS for Header tiles ----------
+
+  UI.DataPoint #HeaderStatus : {
+    Title : 'Status',
+    Value : status
+  },
+
+  UI.DataPoint #HeaderActionRequired : {
+    Title : 'Actions Required',
+    Value : ActionRequired
+  },
+
+  UI.DataPoint #HeaderRetailPrice : {
+    Title : 'Retail Price',
+    // placeholder 
+    Value : Workstream
+  },
+
+  UI.DataPoint #HeaderLastUpdated : {
+    Title : 'Last Updated',
+    Value : dateCreated
+  },
+
+  ...*/
 
 
  // ---------- HEADER FIELD GROUP (left tile) ----------
@@ -1269,32 +1323,5 @@ UI.HeaderFacets : [
   },
   
   
-// ---------- DATA POINTS for Header tiles ----------
-
-/*......
-
-  UI.DataPoint #HeaderStatus : {
-    Title : 'Status',
-    Value : status
-  },
-
-  UI.DataPoint #HeaderActionRequired : {
-    Title : 'Actions Required',
-    Value : ActionRequired
-  },
-
-  UI.DataPoint #HeaderRetailPrice : {
-    Title : 'Retail Price',
-    // placeholder 
-    Value : Workstream
-  },
-
-  UI.DataPoint #HeaderLastUpdated : {
-    Title : 'Last Updated',
-    Value : dateCreated
-  },
- ...........*/
-
-
 
 );
