@@ -11,21 +11,21 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 			 */
 
 			onInit: function () {
-				 
+
 				var _this = this;
 
 				var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
 				if (oSubmitButton) {
-					 
+
 				}
-				
+
 				//esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage-scroll
 				//section   esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage-anchorBar
 				// you can access the Fiori elements extensionAPI via this.base.getExtensionAPI
 				var oModel = this.base.getExtensionAPI().getModel();
 
 				var oView = this.base.getView();
-				var oOP = oView.byId("esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage");
+				// var oOP = oView.byId("esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage");
 				// Wait briefly until the ObjectPage is in the view
 				setTimeout(function () {
 					var oOP = oView.byId("fe::ObjectPage"); // verify this ID with UI5 Inspector
@@ -40,12 +40,19 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 						if (typeof oItem.setEnabled === "function") {
 							oItem.setEnabled(false);
 						}
-						
+
 					});
-					
-  if (oItem.getKey() === sTargetSectionId && typeof oItem.setEnabled === "function") {
-        oItem.setEnabled(true); // Keep selected tab clickable
-    }
+
+	//const sTargetSectionId = (oOP.getSelectedSection() || oOP.getSections()[0]).getId();				
+//   // 2) Re-enable ONLY the selected tab (so keyboard focus can highlight it)
+//   const aItems = oAnchorBar.getItems();
+//   aItems.forEach(function (oItem) {
+//     const sKey = (typeof oItem.getKey === "function") ? oItem.getKey() : oItem.getId();
+//     if (sKey === sTargetSectionId && typeof oItem.setEnabled === "function") {
+//       oItem.setEnabled(true);
+//     }
+//   });
+
 
 					// Progressbar
 					// setTimeout(function () {
@@ -54,19 +61,19 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 					// }.bind(this), 300);
 
 				}.bind(this), 300)
-				
+
 			},
 
-onAfterRendering: function () {
-	debugger;
-      // Try typical FE V4 Create button ID
-      const oBundle = this.getView().getModel("i18n").getResourceBundle();
+			onAfterRendering: function () {
+				
+				// Try typical FE V4 Create button ID
+				const oBundle = this.getView().getModel("i18n").getResourceBundle();
 				var oCreateButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save");
 				if (oCreateButton) {
-					
-					oCreateButton.setText(oBundle.getText("CREATE_OBJECT"));
+					oCreateButton.setVisible(false);
+				//	oCreateButton.setText(oBundle.getText("CREATE_OBJECT"));
 				}
-    },
+			},
 
 			onCancel: function () {
 
@@ -81,11 +88,11 @@ onAfterRendering: function () {
 			},
 
 			onPressSubmit: function () {
-		
+
 				// MessageToast.show("Custom handler invoked.");
 			},
 			onPressBack: function () {
-			
+
 			},
 			_findHeaderProgress: function () {
 				var oView = this.base.getView();

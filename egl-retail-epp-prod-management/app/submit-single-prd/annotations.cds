@@ -220,6 +220,7 @@ annotate SubmitSinglesrv.Submissions @(
         Data : [
             {
                 $Type: 'UI.DataField',
+                Id:![iddesc],
                 Label: 'What is the Name of your product?',
                 Value: submissionDescriptions
             },
@@ -367,7 +368,7 @@ annotate SubmitSinglesrv.Submissions @(
             },
                      {
                 $Type : 'UI.DataField',
-                Value : packSizes.prices.hasPromoFunding,
+                Value : prices.hasPromoFunding,
                 Label : 'Would you be willing to provide promotional funding support?',
             },
             {
@@ -500,7 +501,7 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Name of your product?',
-                Value: submissionDescriptions
+                Value: submissionDescriptions        
             },
             {
                 $Type: 'UI.DataField',
@@ -698,7 +699,7 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Do you have capability to provide Direct to Store Delivery (DSD) or Fulfilled by Endeavour Direct (fbe) for your product?',
-                Value: fbe
+                Value: product.dsdViability
             },
             {
                 $Type: 'UI.DataField',
@@ -718,6 +719,9 @@ annotate SubmitSinglesrv.Submissions @(
 /* -----------------------
    Sections Layout
    ----------------------- */
+//    annotate SubmitSinglesrv.Submissions with @UI.FieldGroup#ProductDetailsReview : {
+//   @UI.Editable : false
+// };
 annotate SubmitSinglesrv.Submissions @(UI.Facets: [
     {
         $Type : 'UI.CollectionFacet',
@@ -1604,17 +1608,17 @@ annotate SubmitSinglesrv.ContainerPack with {
         Common.Text.@UI.TextArrangement : #TextOnly,
 )};
 
-annotate SubmitSinglesrv.PackSizes with {
-    size @Common.FieldControl : #Mandatory
-};
+// annotate SubmitSinglesrv.PackSizes with {
+//     size @Common.FieldControl : #Mandatory
+// };
 
-annotate SubmitSinglesrv.PackSizes with {
-    hasGtin @Common.FieldControl : #Mandatory
-};
+// annotate SubmitSinglesrv.PackSizes with {
+//     hasGtin @Common.FieldControl : #Mandatory
+// };
 
-annotate SubmitSinglesrv.PackSizes with {
-    gtin @Common.FieldControl : #Mandatory
-};
+// annotate SubmitSinglesrv.PackSizes with {
+//     gtin @Common.FieldControl : #Mandatory
+// };
 
 annotate SubmitSinglesrv.ContainerPack with {
     containerPackCode @Common.Text : containerPackDescription

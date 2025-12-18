@@ -7,7 +7,7 @@ sap.ui.define([
     override: {
       // Runs before the page is shown
       onAfterRendering: function () {
-          debugger;
+        debugger;
       }
     },
 
@@ -19,7 +19,7 @@ sap.ui.define([
      */
 
     onInit: function () {
-        
+
       // FE V4 ObjectPage has a stable id "fe::ObjectPage" in most templates.
       // If not found, inspect the view (Ctrl+Shift+P: Support Assistant or UI5 Inspector).
       // var oView = this.base.getView();
@@ -38,61 +38,61 @@ sap.ui.define([
     },
 
     onPressSubmit: function () {
-  
- var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
-       var oNextButton= sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
-       var oConfirmBtn=sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::Confirm");
-     var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
-     if(oSubmitButton){oSubmitButton.setVisible(false);}
-       if(oBackButton){ oBackButton.setVisible(false);}
-       if(oNextButton){ oNextButton.setVisible(false);}
-        if(oConfirmBtn){ oConfirmBtn.setVisible(true);} 
-   
-  var oOP = this._view.getAggregation('content')[0];
-  var oAnchorBar = oOP.getAggregation("_anchorBar");
-  if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
+      var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
+      var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
+      var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
+      var oConfirmBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::Confirm");
+      var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
+      if (oSubmitButton) { oSubmitButton.setVisible(false); }
+      if (oBackButton) { oBackButton.setVisible(false); }
+      if (oNextButton) { oNextButton.setVisible(false); }
+      if (oConfirmBtn) { oConfirmBtn.setVisible(true); }
+       if (oSaveBtn) { oConfirmBtn.setVisible(true); }
 
-  // Collect all navigation targets (sections or subsections)
-  var aSections = (oOP.getSections && oOP.getSections()) || [];
-  
+      var oOP = this._view.getAggregation('content')[0];
+      var oAnchorBar = oOP.getAggregation("_anchorBar");
+      if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
+
+      // Collect all navigation targets (sections or subsections)
+      var aSections = (oOP.getSections && oOP.getSections()) || [];
       var sCurrentKey = oAnchorBar.getSelectedKey();
-  var aTargets = [];
-  aSections.forEach(function (oSection) {
-    var aSubs = oSection.getSubSections && oSection.getSubSections();
-    if (aSubs && aSubs.length) {
-      aSubs.forEach(function (oSub) { aTargets.push(oSub); });
-    } else {
-      aTargets.push(oSection);
-    }
-  });
+      var aTargets = [];
+      aSections.forEach(function (oSection) {
+        var aSubs = oSection.getSubSections && oSection.getSubSections();
+        if (aSubs && aSubs.length) {
+          aSubs.forEach(function (oSub) { aTargets.push(oSub); });
+        } else {
+          aTargets.push(oSection);
+        }
+      });
 
-  if (!aTargets.length) {
-    sap.m.MessageToast.show("No sections available.");
-    return;
-  }
+      if (!aTargets.length) {
+        sap.m.MessageToast.show("No sections available.");
+        return;
+      }
 
-  // Pick the last target
-  var oLastTarget = aTargets[aTargets.length - 1];
-  var sLastId = oLastTarget.getId && oLastTarget.getId();
+      // Pick the last target
+      var oLastTarget = aTargets[8];
+      // var oLastTarget = aSections[aSections.length - 1];
+      var sLastId = oLastTarget.getId && oLastTarget.getId();
 
-  // Update the AnchorBar selection to last
-  if (oAnchorBar && typeof oAnchorBar.setSelectedKey === "function" && sLastId) {
-    oAnchorBar.setSelectedKey(sLastId);
-  }
+      // Update the AnchorBar selection to last
+      if (oAnchorBar && typeof oAnchorBar.setSelectedKey === "function" && sLastId) {
+        oAnchorBar.setSelectedKey(sLastId);
+      }
 
-  // Scroll the ObjectPage to the last section
-  if (typeof oOP.scrollToSection === "function" && sLastId) {
-    oOP.scrollToSection(sLastId, 0);
-  }
+      // Scroll the ObjectPage to the last section
+      if (typeof oOP.scrollToSection === "function" && sLastId) {
+        oOP.scrollToSection(sLastId, 0);
+      }
 
-},
+    },
 
-onPressConfirm: function () {
-  
-},
+    onPressConfirm: function () {
+
+    },
     onPressNext: function () {
-        
-    
+
       var oOP = this._view.getAggregation('content')[0];
       var oAnchorBar = oOP.getAggregation("_anchorBar");
       if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
@@ -126,7 +126,6 @@ onPressConfirm: function () {
       // Compute next index (no wrap; you can enable wrap if desired)
       var iNext = iCurrent >= 0 ? iCurrent + 1 : 1;
       if (iNext >= aTargets.length) {
-       
         return;
       }
 
@@ -136,63 +135,115 @@ onPressConfirm: function () {
 
       //  Update the anchor bar selection (even when items are disabled)
       if (oAnchorBar && typeof oAnchorBar.setSelectedKey === "function" && sNextId) {
-        oAnchorBar.setSelectedKey(sNextId);
+        // oAnchorBar.setSelectedKey(sNextId);
+        oOP.setSelectedSection(oNextTarget);
       }
 
       // Scroll the Object Page to the next target
       if (typeof oOP.scrollToSection === "function" && sNextId) {
         oOP.scrollToSection(sNextId, 0); // 0 ms or provide a duration
       }
-      //Pregressbar
-      // this._syncProgressWithSectionIndex(aTargets, iNext);
-// Update progress = ((iCurrent+2)/sections)*100
-//         const newProgress = Math.round(((iCurrent + 2) / aSections.length) * 100);
-// const oView = this._view || (typeof this.getView === "function" && this.getView());
-//         // Update backend field
-//         const oCtx = oView.getBindingContext();
-//         await oCtx.setProperty("Progress", newProgress);
-//         await oCtx.getModel().submitBatch("update");
-      
-     // ****Submit button visibility
-     var oNextButton= sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
+      /* ************Pregressbar************ */
+      var oView = this._view || (typeof this.getView === "function" && this.getView());
+      var oProgress = oView.getModel("progressModel");
+
+      if (oProgress) {
+        //var total = aTargets.length;
+        var total = 8;
+        var step = 100 / total;
+        var pct = Number(((iNext + 1) * step).toFixed(2));  // 12.5, 25, 37.5, ..., 100
+
+        oProgress.setProperty("/totalTabs", total);
+        oProgress.setProperty("/currentIndex", iNext);
+        oProgress.setProperty("/percent", pct);
+      }
+
+
+
+      // ****Submit button visibility
+      var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
       var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
-      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" ||  sCurrentKey =="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
-          
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
+
         oSubmitButton.setVisible(true);  // Show button
       }
       else {
         oSubmitButton.setVisible(false); // Hide button
       }
       //back button visibility
-       var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
-     
-    if (sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection" || sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails" || sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" ||  sCurrentKey =="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
-          
+      var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
+
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
+
         oBackButton.setVisible(true);  // Show button
-      }else{
-        oBackButton.setVisible(false); 
+      } else {
+        oBackButton.setVisible(false);
       }
-      if (sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails"){
-             oNextButton.setVisible(false); 
-      }else{oNextButton.setVisible(true); }
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
+        oNextButton.setVisible(false);
+      } else { oNextButton.setVisible(true); }
     },
 
-  
-   _findObjectPage: function(oSource) {
-    // walk up the parents to find ObjectPageLayout
-    let p = oSource;
-    while (p && p.getParent && !(p.getMetadata && p.getMetadata().getName() === "sap.uxap.ObjectPageLayout")) {
-      p = p.getParent();
-    }
-    return p;
-  },
 
-  
-productCancel: function (oEvent) {
-  sap.m.MessageToast.show("Cancelled.");
-    
+    _findObjectPage: function (oSource) {
+      // walk up the parents to find ObjectPageLayout
+      let p = oSource;
+      while (p && p.getParent && !(p.getMetadata && p.getMetadata().getName() === "sap.uxap.ObjectPageLayout")) {
+        p = p.getParent();
+      }
+      return p;
+    },
 
-},
+
+    productCancel: function (oEvent) {
+      sap.m.MessageToast.show("Cancelled.");
+  var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
+   if (oSaveBtn) { oConfirmBtn.setVisible(false); }
+      try {
+        const oView = this._view || (typeof this.getView === "function" && this.getView());
+        const oOP = oView && oView.getAggregation && oView.getAggregation('content')[0];
+        const oAnchorBar = oOP && oOP.getAggregation && oOP.getAggregation("_anchorBar");
+
+        if (!oOP || !oAnchorBar || typeof oOP.getSections !== "function") {
+          return;
+        }
+
+        const aSections = oOP.getSections() || [];
+        const aTargets = [];
+        aSections.forEach(function (oSection) {
+          const aSubs = oSection.getSubSections && oSection.getSubSections();
+          if (aSubs && aSubs.length) {
+            aSubs.forEach(function (oSub) { aTargets.push(oSub); });
+          } else {
+            aTargets.push(oSection);
+          }
+        });
+
+        if (!aTargets.length) {
+          return;
+        }
+
+        const sFirstId = aTargets[0].getId && aTargets[0].getId();
+        if (!sFirstId) {
+          return;
+        }
+
+        // Select in AnchorBar and scroll
+        if (typeof oAnchorBar.setSelectedKey === "function") {
+          oAnchorBar.setSelectedKey(sFirstId);
+        }
+        if (typeof oOP.scrollToSection === "function") {
+          oOP.scrollToSection(sFirstId, 0);
+        }
+
+        // If you sync a progress bar, do it here:
+        // if (typeof this._syncProgressWithSectionIndex === "function") {
+        //   this._syncProgressWithSectionIndex(aTargets, 0);
+        // }
+      } catch (navErr) {
+        // console.warn("Navigation to first tab failed.", navErr);
+      }
+    },
 
 
     onPressBack: function () {
@@ -247,197 +298,198 @@ productCancel: function (oEvent) {
         oOP.scrollToSection(sNextId, 0); // 0 ms or provide a duration
       }
 
-          // ****Submit button visibility
+      // ****Submit button visibility
 
 
       // Get the custom Submit button by its generated ID
       var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
-      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" ||  sCurrentKey =="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails" || sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::ContainerDepositScheme") {
-          
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::ContainerDepositScheme") {
+
         oSubmitButton.setVisible(true);  // Show button
       }
       else {
         oSubmitButton.setVisible(false); // Hide button
       }
-       var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
-     
-if(sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails"){
-     oBackButton.setVisible(false); 
-}else{ oBackButton.setVisible(true); }
- var oNextButton= sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
-      
-if (sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails" || sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails" || sCurrentKey== "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::ContainerDepositScheme" || sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection"){
-             oNextButton.setVisible(true); 
-      }else{oNextButton.setVisible(false); }
+      var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
+
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
+        oBackButton.setVisible(false);
+      } else { oBackButton.setVisible(true); }
+      var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
+
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::ContainerDepositScheme" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection") {
+        oNextButton.setVisible(true);
+      } else { oNextButton.setVisible(false); }
       //Progressbar
 
       this._syncProgressWithSectionIndex(aTargets, iPrev);
     },
 
-  
-onPressCancel: async function () {
-    
-  const oView = this._view || (typeof this.getView === "function" && this.getView());
-  if (!oView) {
-    sap.m.MessageToast.show("Unable to access view.");
-    return;
-  }
+ onPressSave: async function () {},
+    onPressCancel: async function () {
 
-  const oModel   = oView.getModel && oView.getModel();          // OData V4 model
-  const oContext = oView.getBindingContext && oView.getBindingContext(); // OP context
-
-  if (!oModel || !oContext) {
-    sap.m.MessageToast.show("Unable to access model or binding context.");
-    return;
-  }
-
-  // ---- Preferred path: Fiori Elements EditFlow (draft-aware)
-  try {
-    const oExtAPI   = (typeof this.getExtensionAPI === "function") && this.getExtensionAPI();
-    const oEditFlow = oExtAPI && oExtAPI.getEditFlow && oExtAPI.getEditFlow();
-
-    if (oEditFlow && typeof oEditFlow.cancel === "function") {
-      await oEditFlow.cancel();         // discard changes & exit edit mode
-      sap.m.MessageToast.show("All changes discarded.");
-
-      // After success, navigate to first tab
-      this._navigateToFirstTab();
-      return;
-    }
-  } catch (e) {
-    // Fall back below
-    // console.warn("EditFlow cancel failed; using manual fallback.", e);
-  }
-
-  // ---- Fallback: Manual handling with OData V4
-  try {
-    const bIsTransient =
-      (typeof oContext.isTransient === "function") && oContext.isTransient();
-
-    // Case A: transient (new draft in create mode) → delete context to clear everything
-    if (bIsTransient) {
-      await oContext.delete();
-      sap.m.MessageToast.show("New draft canceled. Inputs cleared.");
-
-      // Navigate to first tab
-      this._navigateToFirstTab();
-      return;
-    }
-
-    // Case B: existing draft or active entity
-    // First, revert pending local changes
-    if (typeof oModel.resetChanges === "function") {
-      oModel.resetChanges();
-    }
-
-    // If requirement is to EMPTY fields (not just revert) → safe clear primitives only
-    const oData = (typeof oContext.getObject === "function") && oContext.getObject();
-    if (oData && typeof oData === "object") {
-      const aSkipKeys = []; // e.g. ["submissionID"] if you must preserve certain keys
-
-      Object.keys(oData).forEach(function (sProp) {
-        // Guard against falsy/empty property names
-        if (!sProp || typeof sProp !== "string" || !sProp.trim()) {
-          return; // avoids "Property '' does not exist" errors
-        }
-
-        const vVal = oData[sProp];
-
-        // Skip keys explicitly
-        if (aSkipKeys.includes(sProp)) {
-          return;
-        }
-
-        // Skip draft admin block
-        if (sProp === "DraftAdministrativeData") {
-          return;
-        }
-
-        // Skip associations/navigation & nested objects/arrays
-        const isObject   = vVal && typeof vVal === "object";
-        const isArray    = Array.isArray(vVal);
-        const looksAssoc = isObject && !isArray &&
-                           (vVal.__ref || vVal.$ref || vVal.$Type || typeof vVal === "object");
-        if (isArray || looksAssoc) {
-          return;
-        }
-
-        // Clear only scalar primitives (string/number/boolean/date/null)
-        // Policy: set to null (or "" if you want empty strings)
-        oContext.setProperty(sProp, null);
-        // Alternative policy:
-        // if (typeof vVal === "string") {
-        //   oContext.setProperty(sProp, "");
-        // } else {
-        //   oContext.setProperty(sProp, null);
-        // }
-      });
-
-      // If you want immediate persistence to draft on server, uncomment:
-      // if (typeof oModel.submitBatch === "function") {
-      //   await oModel.submitBatch("$auto");
-      // }
-    }
-
-    sap.m.MessageToast.show("Inputs cleared.");
-
-    // Navigate to first tab
-    this._navigateToFirstTab();
-  } catch (err) {
-    // console.error("Cancel/clear fallback failed:", err);
-    sap.m.MessageToast.show("Cancel failed. Please try again.");
-  }
-},
-
-/**
- * Helper: Navigate Object Page to the first tab (first section/subsection).
- */
-_navigateToFirstTab: function () {
-  try {
-    const oView = this._view || (typeof this.getView === "function" && this.getView());
-    const oOP   = oView && oView.getAggregation && oView.getAggregation('content')[0];
-    const oAnchorBar = oOP && oOP.getAggregation && oOP.getAggregation("_anchorBar");
-
-    if (!oOP || !oAnchorBar || typeof oOP.getSections !== "function") {
-      return;
-    }
-
-    const aSections = oOP.getSections() || [];
-    const aTargets  = [];
-    aSections.forEach(function (oSection) {
-      const aSubs = oSection.getSubSections && oSection.getSubSections();
-      if (aSubs && aSubs.length) {
-        aSubs.forEach(function (oSub) { aTargets.push(oSub); });
-      } else {
-        aTargets.push(oSection);
+      const oView = this._view || (typeof this.getView === "function" && this.getView());
+      if (!oView) {
+        sap.m.MessageToast.show("Unable to access view.");
+        return;
       }
-    });
 
-    if (!aTargets.length) {
-      return;
-    }
+      const oModel = oView.getModel && oView.getModel();          // OData V4 model
+      const oContext = oView.getBindingContext && oView.getBindingContext(); // OP context
 
-    const sFirstId = aTargets[0].getId && aTargets[0].getId();
-    if (!sFirstId) {
-      return;
-    }
+      if (!oModel || !oContext) {
+        sap.m.MessageToast.show("Unable to access model or binding context.");
+        return;
+      }
 
-    // Select in AnchorBar and scroll
-    if (typeof oAnchorBar.setSelectedKey === "function") {
-      oAnchorBar.setSelectedKey(sFirstId);
-    }
-    if (typeof oOP.scrollToSection === "function") {
-      oOP.scrollToSection(sFirstId, 0);
-    }
+      // ---- Preferred path: Fiori Elements EditFlow (draft-aware)
+      try {
+        const oExtAPI = (typeof this.getExtensionAPI === "function") && this.getExtensionAPI();
+        const oEditFlow = oExtAPI && oExtAPI.getEditFlow && oExtAPI.getEditFlow();
 
-    // If you sync a progress bar, do it here:
-    // if (typeof this._syncProgressWithSectionIndex === "function") {
-    //   this._syncProgressWithSectionIndex(aTargets, 0);
-    // }
-  } catch (navErr) {
-    // console.warn("Navigation to first tab failed.", navErr);
-  }
-},
+        if (oEditFlow && typeof oEditFlow.cancel === "function") {
+          await oEditFlow.cancel();         // discard changes & exit edit mode
+          sap.m.MessageToast.show("All changes discarded.");
+
+          // After success, navigate to first tab
+          this._navigateToFirstTab();
+          return;
+        }
+      } catch (e) {
+        // Fall back below
+        // console.warn("EditFlow cancel failed; using manual fallback.", e);
+      }
+
+      // ---- Fallback: Manual handling with OData V4
+      try {
+        const bIsTransient =
+          (typeof oContext.isTransient === "function") && oContext.isTransient();
+
+        // Case A: transient (new draft in create mode) → delete context to clear everything
+        if (bIsTransient) {
+          await oContext.delete();
+          sap.m.MessageToast.show("New draft canceled. Inputs cleared.");
+
+          // Navigate to first tab
+          this._navigateToFirstTab();
+          return;
+        }
+
+        // Case B: existing draft or active entity
+        // First, revert pending local changes
+        if (typeof oModel.resetChanges === "function") {
+          oModel.resetChanges();
+        }
+
+        // If requirement is to EMPTY fields (not just revert) → safe clear primitives only
+        const oData = (typeof oContext.getObject === "function") && oContext.getObject();
+        if (oData && typeof oData === "object") {
+          const aSkipKeys = []; // e.g. ["submissionID"] if you must preserve certain keys
+
+          Object.keys(oData).forEach(function (sProp) {
+            // Guard against falsy/empty property names
+            if (!sProp || typeof sProp !== "string" || !sProp.trim()) {
+              return; // avoids "Property '' does not exist" errors
+            }
+
+            const vVal = oData[sProp];
+
+            // Skip keys explicitly
+            if (aSkipKeys.includes(sProp)) {
+              return;
+            }
+
+            // Skip draft admin block
+            if (sProp === "DraftAdministrativeData") {
+              return;
+            }
+
+            // Skip associations/navigation & nested objects/arrays
+            const isObject = vVal && typeof vVal === "object";
+            const isArray = Array.isArray(vVal);
+            const looksAssoc = isObject && !isArray &&
+              (vVal.__ref || vVal.$ref || vVal.$Type || typeof vVal === "object");
+            if (isArray || looksAssoc) {
+              return;
+            }
+
+            // Clear only scalar primitives (string/number/boolean/date/null)
+            // Policy: set to null (or "" if you want empty strings)
+            oContext.setProperty(sProp, null);
+            // Alternative policy:
+            // if (typeof vVal === "string") {
+            //   oContext.setProperty(sProp, "");
+            // } else {
+            //   oContext.setProperty(sProp, null);
+            // }
+          });
+
+          // If you want immediate persistence to draft on server, uncomment:
+          // if (typeof oModel.submitBatch === "function") {
+          //   await oModel.submitBatch("$auto");
+          // }
+        }
+
+        sap.m.MessageToast.show("Inputs cleared.");
+
+        // Navigate to first tab
+        this._navigateToFirstTab();
+      } catch (err) {
+        // console.error("Cancel/clear fallback failed:", err);
+        sap.m.MessageToast.show("Cancel failed. Please try again.");
+      }
+
+    },
+
+    /**
+     * Helper: Navigate Object Page to the first tab (first section/subsection).
+     */
+    _navigateToFirstTab: function () {
+      try {
+        const oView = this._view || (typeof this.getView === "function" && this.getView());
+        const oOP = oView && oView.getAggregation && oView.getAggregation('content')[0];
+        const oAnchorBar = oOP && oOP.getAggregation && oOP.getAggregation("_anchorBar");
+
+        if (!oOP || !oAnchorBar || typeof oOP.getSections !== "function") {
+          return;
+        }
+
+        const aSections = oOP.getSections() || [];
+        const aTargets = [];
+        aSections.forEach(function (oSection) {
+          const aSubs = oSection.getSubSections && oSection.getSubSections();
+          if (aSubs && aSubs.length) {
+            aSubs.forEach(function (oSub) { aTargets.push(oSub); });
+          } else {
+            aTargets.push(oSection);
+          }
+        });
+
+        if (!aTargets.length) {
+          return;
+        }
+
+        const sFirstId = aTargets[0].getId && aTargets[0].getId();
+        if (!sFirstId) {
+          return;
+        }
+
+        // Select in AnchorBar and scroll
+        if (typeof oAnchorBar.setSelectedKey === "function") {
+          oAnchorBar.setSelectedKey(sFirstId);
+        }
+        if (typeof oOP.scrollToSection === "function") {
+          oOP.scrollToSection(sFirstId, 0);
+        }
+
+        // If you sync a progress bar, do it here:
+        // if (typeof this._syncProgressWithSectionIndex === "function") {
+        //   this._syncProgressWithSectionIndex(aTargets, 0);
+        // }
+      } catch (navErr) {
+        // console.warn("Navigation to first tab failed.", navErr);
+      }
+    },
     // Progressbar 
     _findHeaderProgress: function () {
       var oView = this.base.getView();

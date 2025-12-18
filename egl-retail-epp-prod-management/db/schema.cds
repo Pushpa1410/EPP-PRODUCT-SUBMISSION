@@ -1,6 +1,7 @@
 namespace esp.productsubmission;
 
-type status : String(20) enum {
+type Status : String(20) enum {
+  New        = 'New';
   Submitted  = 'Submitted';
   InReview   = 'InReview';
   Approved   = 'Approved';
@@ -9,17 +10,17 @@ type status : String(20) enum {
 }
 
 entity Suppliers {
-    key supplierID     : String;
+    key supplierID     : UUID;
         abn            : String(11);
-        description    : String;
+        description    : String @mandatory;
         supplierNumber : Integer;
         subRange       : String;
         // 1:N supplier to many contacts
         contacts       : Composition of many Contacts
                              on contacts.supplierID = supplierID;
         // 1:1 supllier to one submission
-        submission     : Association to Submissions
-                             on submission.supplierID = supplierID;
+        // submission     : Composition of many Submissions
+        //                      on submission.supplierID = supplierID;
         
 
 
@@ -30,7 +31,7 @@ entity Suppliers {
 entity Contacts {
     key contactID    : UUID;
         //fk for supplier
-        supplierID   : String;
+        supplierID   : UUID;
         supplier     : Association to Suppliers
                            on supplierID = supplier.supplierID;
         //fk for submission
@@ -48,17 +49,17 @@ entity Submissions {
     key submissionID           : UUID;
         // 1:1 product
         productID              : UUID;
-        product                : Association to Products
+        product                : Composition of many Products
                                      on productID = product.productID;
         assignedTo             : String;
         assignedWorkstream     : String;
         //1:1 contact
         contactID              : UUID;
-        contact                : Association to Contacts
+        contact                : Composition of many Contacts
                                      on contactID = contact.contactID;
         // 1: 1 supplier
         supplierID             : String;
-        supplier               : Association to Suppliers
+        supplier               : Composition of many Suppliers
                                      on supplierID = supplier.supplierID;
         dateCreated            : Timestamp;
         createdby              : String;
@@ -77,7 +78,7 @@ entity Submissions {
         subrange               : String;
         unitsStoreWeekBWS      : Integer;
         unitsStoreWeekDM       : Integer;
-        status                 : String;  
+        status               : Status;  
         // 1:n added
         costDetails            : Composition of many CostDetails
                                      on costDetails.submission = $self;
@@ -139,7 +140,7 @@ entity Products {
 }
 
 entity CostDetails {
-    key stateID              : String;
+    key stateID              : UUID;
     key submissionID         : UUID;
         submission           : Association to Submissions
                                    on submissionID = submission.submissionID;
@@ -159,7 +160,7 @@ entity CostDetails {
 }
 
 entity CDSDetails {
-    key stateID          : String;
+    key stateID          : UUID;
     key submissionID     : UUID;
         submission       : Association to Submissions
                                on submissionID = submission.submissionID;
@@ -189,10 +190,10 @@ entity PackSizes {
 
 entity Prices {
     key packSizeID      : UUID;
-    key rangingBannerID : String;
+    key rangingBannerID : UUID;
         packSize        : Association to PackSizes
                               on packSizeID = packSize.packSizeID;
-        hasPromoFunding : Boolean @mandatory;
+        hasPromoFunding : Boolean;
         proposedPromo   : Decimal(10, 2);
         proposedMargin  : Decimal(5, 2);
         retailPrice     : Decimal(10, 2);
@@ -201,7 +202,7 @@ entity Prices {
 
 entity Attachments {
     key attachmentID : UUID;
-    key submissionID : String;
+    key submissionID : UUID;
         submission   : Association to Submissions
                            on submissionID = submission.submissionID;
         attachment   : LargeString;

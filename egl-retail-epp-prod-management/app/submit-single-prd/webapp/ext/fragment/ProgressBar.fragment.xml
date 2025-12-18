@@ -1,19 +1,26 @@
-<!-- <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:macros="sap.fe.macros">
-	<VBox width="100%" ="{ handler: 'esp/productsubmission/submitsingleprd/ext/fragment/ProgressBar'}">
-		
-			<ProgressIndicator
-				class="sapUiSmallMarginBottom"
-				percentValue="30"
-				displayValue="30%"
-				showValue="true"
-				state="None" />
-			
-		
-		
-		
-	</VBox>
-</core:FragmentDefinition> -->
-<mvc:View
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMargin">
+    
+  <Text
+      id="opHeaderStepText"
+      text="{= ${progressModel>/labels/${progressModel>/currentIndex}} || ('Step ' + (${progressModel>/currentIndex}+1)) }"
+      wrapping="false"/>
+
+    <ProgressIndicator
+      id="opHeaderProgress"
+      percentValue="{progressModel>/percent}"
+      displayValue="{= ${progressModel>/percent} + '%'}"
+      showValue="true"
+      state="Information"
+      height="1.5rem"
+      width="18rem" />
+    <!-- <Text text="{= 'Tab ' + (${progressModel>/currentIndex}+1) + ' / ' + ${progressModel>/totalTabs} }" />
+    <Button id="opHeaderNext" type="Emphasized" text="{i18n>BTN_NEXT}" press=".onNextHeader"/> -->
+   </HBox>
+
+</core:FragmentDefinition>
+<!-- <mvc:View
 	controllerName="sap.m.sample.ProgressIndicator.controller.ProgressIndicator"
 	xmlns:l="sap.ui.layout"
 	xmlns:mvc="sap.ui.core.mvc"
@@ -24,6 +31,7 @@
 		<l:content>
 		
 			<ProgressIndicator
+				id="idProgressIndicator"
 				class="sapUiSmallMarginBottom"
 				percentValue="30"
 				displayValue="30%"
@@ -35,4 +43,4 @@
 		
 		</l:content>
 	</l:VerticalLayout>
-</mvc:View>
+</mvc:View> -->

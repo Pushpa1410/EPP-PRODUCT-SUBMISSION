@@ -23,6 +23,10 @@
           "annotations": [],
           "odataVersion": "4.0"
         }
+      },
+      "progressDS": {
+        "type": "JSON",
+        "uri": "ext/progress.json"
       }
     }
   },
@@ -63,6 +67,13 @@
           "bundleName": "esp.productsubmission.submitsingleprd.i18n.i18n"
         }
       },
+      "progressModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "dataSource": "progressDS",
+        "settings": {
+          "json": true
+        }
+      },
       "": {
         "dataSource": "mainService",
         "preload": true,
@@ -99,11 +110,23 @@
           "options": {
             "settings": {
               "editableHeaderContent": false,
+              "showCreateButton": false,
               "contextPath": "/Submissions",
               "content": {
                 "header": {
                   "visible": true,
-                  "anchorBarVisible": true
+                  "anchorBarVisible": true,
+                  "facets": {
+                    "ProgressBar": {
+                      "template": "esp.productsubmission.submitsingleprd.ext.fragment.ProgressBar",
+                      "title": "",
+                      "stashed": false,
+                      "requestGroupId": "Heroes",
+                      "flexSettings": {
+                        "designtime": "Default"
+                      }
+                    }
+                  }
                 },
                 "footer": {
                   "actions": {
@@ -135,6 +158,16 @@
                         "placement": "After",
                         "anchor": "ExtObjectPage"
                       }
+                    },
+                    "savebtn": {
+                      "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressSave",
+                      "visible": false,
+                      "enabled": true,
+                      "text": "Save",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "productCancel"
+                      }
                     }
                   }
                 }
@@ -142,7 +175,8 @@
               "sectionLayout": "Tabs",
               "controlConfiguration": {
                 "Submissions": {
-                  "creationMode": "None"
+                  "creationMode": "None",
+                  "visible": false
                 },
                 "packSizes/@com.sap.vocabularies.UI.v1.LineItem#DanMurphysPricingTable": {
                   "tableSettings": {
