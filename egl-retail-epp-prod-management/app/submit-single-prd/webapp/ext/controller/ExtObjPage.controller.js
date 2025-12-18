@@ -59,8 +59,13 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 					// this._oProgress = this.base._findHeaderProgress();
 					// this.base._syncProgressWithSectionIndex(); // initialize progress to current position
 					// }.bind(this), 300);
+					//var oCreteBtn= oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4];
 
 				}.bind(this), 300)
+				setTimeout(function () {
+					oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
+					 oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
+				}.bind(this), 4000)
 
 			},
 
@@ -70,8 +75,8 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 				const oBundle = this.getView().getModel("i18n").getResourceBundle();
 				var oCreateButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save");
 				if (oCreateButton) {
-					oCreateButton.setVisible(false);
-				//	oCreateButton.setText(oBundle.getText("CREATE_OBJECT"));
+					//oCreateButton.setVisible(false);
+					oCreateButton.setText(oBundle.getText("CREATE_OBJECT"));
 				}
 			},
 

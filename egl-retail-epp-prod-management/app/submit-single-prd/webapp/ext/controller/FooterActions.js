@@ -7,7 +7,7 @@ sap.ui.define([
     override: {
       // Runs before the page is shown
       onAfterRendering: function () {
-        debugger;
+  
       }
     },
 
@@ -47,7 +47,7 @@ sap.ui.define([
       if (oBackButton) { oBackButton.setVisible(false); }
       if (oNextButton) { oNextButton.setVisible(false); }
       if (oConfirmBtn) { oConfirmBtn.setVisible(true); }
-       if (oSaveBtn) { oConfirmBtn.setVisible(true); }
+       if (oSaveBtn) { oSaveBtn.setVisible(true); }
 
       var oOP = this._view.getAggregation('content')[0];
       var oAnchorBar = oOP.getAggregation("_anchorBar");
@@ -198,7 +198,7 @@ sap.ui.define([
     productCancel: function (oEvent) {
       sap.m.MessageToast.show("Cancelled.");
   var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
-   if (oSaveBtn) { oConfirmBtn.setVisible(false); }
+   if (oSaveBtn) { oSaveBtn.setVisible(false); }
       try {
         const oView = this._view || (typeof this.getView === "function" && this.getView());
         const oOP = oView && oView.getAggregation && oView.getAggregation('content')[0];
@@ -325,7 +325,10 @@ sap.ui.define([
       this._syncProgressWithSectionIndex(aTargets, iPrev);
     },
 
- onPressSave: async function () {},
+ onPressSave:  function () {
+
+  
+ },
     onPressCancel: async function () {
 
       const oView = this._view || (typeof this.getView === "function" && this.getView());
