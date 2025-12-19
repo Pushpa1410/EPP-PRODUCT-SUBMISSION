@@ -1,6 +1,7 @@
 sap.ui.define([
-  "sap/m/MessageToast"
-], function (MessageToast) {
+  "sap/m/MessageToast",
+  "sap/ui/core/message/Message"
+], function (MessageToast, Message) {
   'use strict';
   return {
 
@@ -20,21 +21,7 @@ sap.ui.define([
 
     onInit: function () {
 
-      // FE V4 ObjectPage has a stable id "fe::ObjectPage" in most templates.
-      // If not found, inspect the view (Ctrl+Shift+P: Support Assistant or UI5 Inspector).
-      // var oView = this.base.getView();
-      // var oOP = oView.byId("fe::ObjectPage");
-      // if (oOP && oOP.attachSectionChange) {
-      //   oOP.attachSectionChange(this._onSectionChange, this);
-      // } else {
-      //   // Fallback (delayed) because OP might not be in the DOM at init time
-      //   setTimeout(function () {
-      //     var oOP2 = oView.byId("fe::ObjectPage");
-      //     if (oOP2 && oOP2.attachSectionChange) {
-      //       oOP2.attachSectionChange(this._onSectionChange, this);
-      //     }
-      //   }.bind(this), 500);
-      // }
+    
     },
 
     onPressSubmit: function () {
@@ -88,17 +75,47 @@ sap.ui.define([
 
     },
 
-    onPressConfirm: function () {
-
-    },
     onPressNext: function () {
-
+      var that=this;
+      var oView = this._view || (typeof this.getView === "function" && this.getView());
+      const oCtx = oView.getBindingContext();            // root OP context (Submissions)
+      const oModel = oCtx?.getModel();
+      const sEntityPath = oCtx?.getPath();               // e.g., /Submissions(guid'...')
+      const oMM = sap.ui.getCore().getMessageManager();
       var oOP = this._view.getAggregation('content')[0];
       var oAnchorBar = oOP.getAggregation("_anchorBar");
       if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
 
       var aSections = (oOP.getSections && oOP.getSections()) || [];
       var sCurrentKey = oAnchorBar.getSelectedKey();
+      //***************validation code for each tab 
+      /*
+          if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
+        const sValue1 = oCtx.getProperty("submissionDescriptions"); // sample: root field
+ const sValue2 = oCtx.getProperty("product.category");
+        if (!sValue1 || String(sValue1).trim() === "") {
+         
+          oMM.addMessages(new Message({
+            message: "What is the Name of your product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sEntityPath}/submissionDescriptions`, // service property path
+            processor: oModel
+          }));
+
+        }
+        // else   if (!sValue2 || String(sValue2).trim() === ""){
+        //     oMM.addMessages(new Message({
+        //     message: "What is the Category of your product?”.",
+        //     type: sap.ui.core.MessageType.Error,
+        //     target: `${sEntityPath}/product.category`, // service property path
+        //     processor: oModel
+        //   }));
+        // }
+       else{
+        this._navigateToNextSection();
+       }
+
+*/
 
       var aTargets = [];
       aSections.forEach(function (oSection) {
@@ -191,7 +208,100 @@ sap.ui.define([
       if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
         oNextButton.setVisible(false);
       } else { oNextButton.setVisible(true); }
-      
+
+      that._navigateToNextSection();
+    },
+
+ _navigateToNextSection: function () {
+  debugger;
+      var oOP = this._view.getAggregation('content')[0];
+      var oAnchorBar = oOP.getAggregation("_anchorBar");
+      if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
+
+      var aSections = (oOP.getSections && oOP.getSections()) || [];
+      var sCurrentKey = oAnchorBar.getSelectedKey();
+      var aTargets = [];
+      aSections.forEach(function (oSection) {
+        var aSubs = oSection.getSubSections && oSection.getSubSections();
+        if (aSubs && aSubs.length) {
+          aSubs.forEach(function (oSub) { aTargets.push(oSub); });
+        } else {
+          aTargets.push(oSection);
+        }
+      });
+
+      // Find current index by id match
+      var iCurrent = aTargets.findIndex(function (oCtrl) {
+        return oCtrl.getId && oCtrl.getId() === sCurrentKey;
+      });
+
+      // If not found (keys may differ), try matching by the section id itself (parent)
+      if (iCurrent < 0) {
+        iCurrent = aTargets.findIndex(function (oCtrl) {
+          var oParentSection = oCtrl.getParent && oCtrl.getParent();
+          return oParentSection && oParentSection.getId && oParentSection.getId() === sCurrentKey;
+        });
+      }
+
+      // Compute next index (no wrap; you can enable wrap if desired)
+      var iNext = iCurrent >= 0 ? iCurrent + 1 : 1;
+      if (iNext >= aTargets.length) {
+        return;
+      }
+
+      var oNextTarget = aTargets[iNext];
+      var sNextId = oNextTarget.getId && oNextTarget.getId();
+
+
+      //  Update the anchor bar selection (even when items are disabled)
+      if (oAnchorBar && typeof oAnchorBar.setSelectedKey === "function" && sNextId) {
+        // oAnchorBar.setSelectedKey(sNextId);
+        oOP.setSelectedSection(oNextTarget);
+      }
+
+      // Scroll the Object Page to the next target
+      if (typeof oOP.scrollToSection === "function" && sNextId) {
+        oOP.scrollToSection(sNextId, 0); // 0 ms or provide a duration
+      }
+      /* ************Pregressbar************ */
+
+      var oProgress = oView.getModel("progressModel");
+
+      if (oProgress) {
+        //var total = aTargets.length;
+        var total = 8;
+        var step = 100 / total;
+        var pct = Number(((iNext + 1) * step).toFixed(2));  // 12.5, 25, 37.5, ..., 100
+
+        oProgress.setProperty("/totalTabs", total);
+        oProgress.setProperty("/currentIndex", iNext);
+        oProgress.setProperty("/percent", pct);
+      }
+
+
+
+      // ****Submit button visibility
+      var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
+      var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
+
+        oSubmitButton.setVisible(true);  // Show button
+      }
+      else {
+        oSubmitButton.setVisible(false); // Hide button
+      }
+      //back button visibility
+      var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
+
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
+
+        oBackButton.setVisible(true);  // Show button
+      } else {
+        oBackButton.setVisible(false);
+      }
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
+        oNextButton.setVisible(false);
+      } else { oNextButton.setVisible(true); }
     },
 
 
@@ -207,8 +317,79 @@ sap.ui.define([
 
     productCancel: function (oEvent) {
       sap.m.MessageToast.show("Cancelled.");
-  var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
-   if (oSaveBtn) { oSaveBtn.setVisible(false); }
+      debugger;
+      var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
+      var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
+      if (oNextButton) { oNextButton.setVisible(true); }
+      if (oBackButton) { oBackButton.setVisible(false); }
+      var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
+      if (oSaveBtn) { oSaveBtn.setVisible(false); }
+      try {
+        const oView = this._view || (typeof this.getView === "function" && this.getView());
+        const oOP = oView && oView.getAggregation && oView.getAggregation('content')[0];
+        const oAnchorBar = oOP && oOP.getAggregation && oOP.getAggregation("_anchorBar");
+
+        if (!oOP || !oAnchorBar || typeof oOP.getSections !== "function") {
+          return;
+        }
+
+        const aSections = oOP.getSections() || [];
+        const aTargets = [];
+        aSections.forEach(function (oSection) {
+          const aSubs = oSection.getSubSections && oSection.getSubSections();
+          if (aSubs && aSubs.length) {
+            aSubs.forEach(function (oSub) { aTargets.push(oSub); });
+          } else {
+            aTargets.push(oSection);
+          }
+        });
+
+        if (!aTargets.length) {
+          return;
+        }
+
+        const sFirstId = aTargets[0].getId && aTargets[0].getId();
+        if (!sFirstId) {
+          return;
+        }
+
+        // Select in AnchorBar and scroll
+        if (typeof oAnchorBar.setSelectedKey === "function") {
+          oAnchorBar.setSelectedKey(sFirstId);
+        }
+        if (typeof oOP.scrollToSection === "function") {
+          oOP.scrollToSection(sFirstId, 0);
+        }
+
+        // If you sync a progress bar, do it here:
+        // if (typeof this._syncProgressWithSectionIndex === "function") {
+        //   this._syncProgressWithSectionIndex(aTargets, 0);
+        // }
+      } catch (navErr) {
+        // console.warn("Navigation to first tab failed.", navErr);
+      }
+    },
+
+
+    _findObjectPage: function (oSource) {
+      // walk up the parents to find ObjectPageLayout
+      let p = oSource;
+      while (p && p.getParent && !(p.getMetadata && p.getMetadata().getName() === "sap.uxap.ObjectPageLayout")) {
+        p = p.getParent();
+      }
+      return p;
+    },
+
+
+    productCancel: function (oEvent) {
+      sap.m.MessageToast.show("Cancelled.");
+    var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
+      var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
+      if (oNextButton) { oNextButton.setVisible(true); }
+      if (oBackButton) { oBackButton.setVisible(false); }
+      var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
+      if (oSaveBtn) { oSaveBtn.setVisible(false); }
+
       try {
         const oView = this._view || (typeof this.getView === "function" && this.getView());
         const oOP = oView && oView.getAggregation && oView.getAggregation('content')[0];
@@ -347,7 +528,7 @@ sap.ui.define([
     },
 
  onPressSave:  function () {
-
+debugger;
   
  },
     onPressCancel: async function () {

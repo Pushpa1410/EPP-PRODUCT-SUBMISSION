@@ -179,8 +179,8 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact First Name',
-                Value:'John'
-                //Value: contact.firstName
+               // Value:'John'
+                Value: contact.firstName
             },
             {
                 $Type: 'UI.DataField',
@@ -191,8 +191,8 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Email',
-                Value:'John Smith@Johnsmith.com'
-              //  Value: contact.email
+               // Value:'John Smith@Johnsmith.com'
+               Value: contact.email
             },
             {
                 $Type: 'UI.DataField',
@@ -1608,17 +1608,6 @@ annotate SubmitSinglesrv.ContainerPack with {
         Common.Text.@UI.TextArrangement : #TextOnly,
 )};
 
-// annotate SubmitSinglesrv.PackSizes with {
-//     size @Common.FieldControl : #Mandatory
-// };
-
-// annotate SubmitSinglesrv.PackSizes with {
-//     hasGtin @Common.FieldControl : #Mandatory
-// };
-
-// annotate SubmitSinglesrv.PackSizes with {
-//     gtin @Common.FieldControl : #Mandatory
-// };
 
 annotate SubmitSinglesrv.ContainerPack with {
     containerPackCode @Common.Text : containerPackDescription

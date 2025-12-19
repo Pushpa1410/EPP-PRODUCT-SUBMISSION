@@ -132,7 +132,7 @@
                   "actions": {
                     "BtnBack": {
                       "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressBack",
-                      "visible": true,
+                      "visible": false,
                       "enabled": true,
                       "text": "Back"
                     },
@@ -163,7 +163,7 @@
                       "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressSave",
                       "visible": false,
                       "enabled": true,
-                      "text": "Save",
+                      "text": "Submit",
                       "position": {
                         "placement": "After",
                         "anchor": "productCancel"

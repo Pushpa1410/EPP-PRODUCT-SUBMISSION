@@ -14,10 +14,10 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 
 				var _this = this;
 
-				var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
-				if (oSubmitButton) {
+				debugger;
+			
 
-				}
+			
 
 				//esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage-scroll
 				//section   esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage-anchorBar
@@ -42,63 +42,32 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 						}
 
 					});
-
-	//const sTargetSectionId = (oOP.getSelectedSection() || oOP.getSections()[0]).getId();				
-//   // 2) Re-enable ONLY the selected tab (so keyboard focus can highlight it)
-//   const aItems = oAnchorBar.getItems();
-//   aItems.forEach(function (oItem) {
-//     const sKey = (typeof oItem.getKey === "function") ? oItem.getKey() : oItem.getId();
-//     if (sKey === sTargetSectionId && typeof oItem.setEnabled === "function") {
-//       oItem.setEnabled(true);
-//     }
-//   });
-
-
-					// Progressbar
-					// setTimeout(function () {
-					// this._oProgress = this.base._findHeaderProgress();
-					// this.base._syncProgressWithSectionIndex(); // initialize progress to current position
-					// }.bind(this), 300);
-					//var oCreteBtn= oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4];
-
-				}.bind(this), 300)
-				setTimeout(function () {
-					oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
-					 oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
-				}.bind(this), 4000)
+	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
+					oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
+				}.bind(this), 3000)
+				// setTimeout(function () {
+				// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
+				// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
+				// }.bind(this), 3000)
 
 			},
 
 			onAfterRendering: function () {
-				
-				// Try typical FE V4 Create button ID
-				const oBundle = this.getView().getModel("i18n").getResourceBundle();
-				var oCreateButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save");
-				if (oCreateButton) {
-					//oCreateButton.setVisible(false);
-					oCreateButton.setText(oBundle.getText("CREATE_OBJECT"));
+
+					if (sap.ushell?.Container?.getUser) {
+					const oUser = sap.ushell.Container.getUser();
+					const sFullName = oUser.getFullName();
+					const sEmail = oUser.getEmail();
+
+					var oViews = this._view || (typeof this.getView === "function" && this.getView());
+					const oCtx = oViews.getBindingContext();            // root OP context (Submissions)				
+					if (!oCtx) return;
+					// set value
+					oCtx.setProperty("contact.email", sEmail);
+					oCtx.setProperty("contact.firstName", sFullName);
 				}
 			},
 
-			onCancel: function () {
-
-				// var oFooter = this.base.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::ObjectPage-footerWrapper");
-				// var aButtons = oFooter.getContent();
-				// aButtons.forEach(function (btn) {
-				//     if (btn.getText() === "Submit") {
-				//         btn.attachPress(this.onSubmitPress.bind(this));
-				//     }
-				// }.bind(this));
-
-			},
-
-			onPressSubmit: function () {
-
-				// MessageToast.show("Custom handler invoked.");
-			},
-			onPressBack: function () {
-
-			},
 			_findHeaderProgress: function () {
 				var oView = this.base.getView();
 
