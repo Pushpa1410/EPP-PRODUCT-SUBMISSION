@@ -1,0 +1,11 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "EPP-Product-Submission-SQLite",
+            "group": "EPP-Product-Submission",
+            "database": "${workspaceFolder:EPP-PRODUCT-SUBMISSION}/egl-retail-epp-prod-management/db"
+        }
+    ]
+}

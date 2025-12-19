@@ -137,6 +137,15 @@ sap.ui.define([
       if (oAnchorBar && typeof oAnchorBar.setSelectedKey === "function" && sNextId) {
         // oAnchorBar.setSelectedKey(sNextId);
         oOP.setSelectedSection(oNextTarget);
+        oOP.getAggregation("_anchorBar").getItems().forEach(function (oItem) {
+						if (oItem.getText()==oNextTarget.getTitle()) {
+							 oItem.setEnabled(true);
+						}
+            else{
+              oItem.setEnabled(false);
+            }
+
+					});
       }
 
       // Scroll the Object Page to the next target
@@ -182,6 +191,7 @@ sap.ui.define([
       if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
         oNextButton.setVisible(false);
       } else { oNextButton.setVisible(true); }
+      
     },
 
 
@@ -291,6 +301,17 @@ sap.ui.define([
       // 1) Update the anchor bar selection (even when items are disabled)
       if (oAnchorBar && typeof oAnchorBar.setSelectedKey === "function" && sNextId) {
         oAnchorBar.setSelectedKey(sNextId);
+        //var sNextTarget=oOP.getSelectedSection();
+        var oNextTarget=sap.ui.getCore().byId(sNextId);
+         oOP.getAggregation("_anchorBar").getItems().forEach(function (oItem) {
+						if (oItem.getText()==oNextTarget.getTitle()) {
+							 oItem.setEnabled(true);
+						}
+            else{
+              oItem.setEnabled(false);
+            }
+
+					});
       }
 
       // 2) Scroll the Object Page to the next target
