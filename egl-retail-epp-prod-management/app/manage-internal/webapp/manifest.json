@@ -4,7 +4,7 @@
     "id": "esp.productsubmission.manageinternal",
     "type": "application",
     "i18n": "i18n/i18n.properties",
-   "applicationVersion": {
+    "applicationVersion": {
       "version": "${version}"
     },
     "title": "{{appTitle}}",
@@ -150,6 +150,43 @@
                       },
                       "template": "esp.productsubmission.manageinternal.ext.fragment.InlineActions"
                     }
+                  },
+                  "actions": {
+                    "AssignToUser": {
+                      "press": "esp.productsubmission.manageinternal.ext.controller.TableButton.AssignToUser",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Assign"
+                    },
+                    "RequestSample": {
+                      "press": "esp.productsubmission.manageinternal.ext.controller.TableButton.RequestSample",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Request"
+                    },
+                    "Withdraw": {
+                      "press": "esp.productsubmission.manageinternal.ext.controller.TableButton.Withdraw",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Withdraw"
+                    },
+                    "Restart": {
+                      "press": "esp.productsubmission.manageinternal.ext.controller.TableButton.Restart",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Restart"
+                    },
+                    "Reject": {
+                      "press": "esp.productsubmission.manageinternal.ext.controller.TableButton.Reject",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Reject"
+                    }
                   }
                 },
                 "@com.sap.vocabularies.UI.v1.SelectionFields": {
@@ -179,17 +216,47 @@
             "settings": {
               "editableHeaderContent": false,
               "contextPath": "/Submissions",
-              "sectionLayout": "Tabs"
+              "sectionLayout": "Tabs",
+              "content": {
+                "header": {
+                  "actions": {
+                    "DataFieldForAction::ManageInternal.RequestSample": {
+                      "afterExecution": {
+                        "enableAutoScroll": false
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
       }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "esp.productsubmission.manageinternal.ext.controller.ListReportExt"
+          }
+        },
+        "sap.ui.viewExtensions": {
+          "sap.fe.templates.ListReport.ListReport": {
+            "TableRow": {
+              "className": "sap.ui.core.Fragment",
+              "type": "XML",
+              "name": "esp.productsubmission.manageinternal.ext.fragment.InlineActions"
+            }
+          }
+        }
+      }
+    },
+    "sap.fiori": {
+      "registrationIds": [],
+      "archeType": "transactional"
     }
   },
-  "sap.fiori": {
-    "registrationIds": [],
-    "archeType": "transactional"
-  }
+  "sap.fiori": {}
 }
 
 

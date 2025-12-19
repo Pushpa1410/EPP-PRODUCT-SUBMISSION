@@ -750,6 +750,9 @@ export default cds.service.impl(async function () {
 
         entityData.CDSDetails.stateID   = 'DEFAULT' + Math.random().toString(36).substring(2, 8);
         entityData.CostDetails.stateID  = 'DEFAULT' + Math.random().toString(36).substring(2, 8);
+        entityData.Submissions.status   = 'Submitted';
+        entityData.Submissions.dateCreated = new Date().toISOString().split('T')[0];
+        entityData.Submissions.assignedWorkstream = 'Placeholder';
 
         entityData.Suppliers.supplierID         = supplierID;
         entityData.Submissions.submissionID     = submissionID;

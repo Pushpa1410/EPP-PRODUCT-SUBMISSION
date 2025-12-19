@@ -1069,6 +1069,7 @@ annotate service.Submissions with {
 
 annotate service.Product with {
     category @(
+        Common.FilterDefaultValue : 'ALL',     
         Common.Label : 'Category',
         Common.ValueList : {
             $Type : 'Common.ValueListType',
@@ -1088,6 +1089,7 @@ annotate service.Product with {
 
 annotate service.Product with {
     subCategory @(
+           Common.FilterDefaultValue : 'ALL', 
         Common.Label : 'Sub Category',
         Common.ValueList : {
             $Type : 'Common.ValueListType',
@@ -1096,6 +1098,7 @@ annotate service.Product with {
                 {
                     $Type : 'Common.ValueListParameterInOut',
                     LocalDataProperty : subCategory,
+                    DefaultValue : 'All',
                     ValueListProperty : 'subCategory',
                 },
             ],
@@ -1107,6 +1110,7 @@ annotate service.Product with {
 
 annotate service.Submissions with {
     status @(
+           Common.FilterDefaultValue : 'ALL', 
         Common.Label : 'Status',
         Common.ValueList : {
             $Type : 'Common.ValueListType',
@@ -1127,7 +1131,20 @@ annotate service.Submissions with {
 annotate service.Submissions with {
     dateCreated @(
         Common.Label : 'Submission Date',
-        )
+       Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Submissions',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : dateCreated,
+                    ValueListProperty : 'dateCreated',
+                },
+            ],
+            Label : 'Submission Date',
+        },
+        Common.ValueListWithFixedValues : true,
+    )
 };
 
 
@@ -1177,6 +1194,34 @@ annotate service.Submissions with {
 // Header toolbar buttons (Object Page) 
 // ======================================================================
 annotate service.Submissions with @(
+    
+//        UI.HeaderFacets : [
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrSubmitInfo',
+//       Target : '@UI.FieldGroup#HdrSubmitInfo'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrStatus',
+//       Target : '@UI.DataPoint#HdrStatus'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrActionRequired',
+//       Target : '@UI.DataPoint#HdrActionRequired'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrRetailPrice',
+//       Target : '@UI.DataPoint#HdrRetailPrice'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrLastUpdated',
+//       Target : '@UI.DataPoint#HdrLastUpdated'
+//     }
+//   ],
 
   UI.Identification : [
     {
@@ -1208,7 +1253,7 @@ annotate service.Submissions with @(
     {
       $Type  : 'UI.DataFieldForAction',
       Action : 'ManageInternal.approveSubmission',
-      Label  : 'Approve'
+      Label  : 'Accept'
     },
     {
       $Type  : 'UI.DataFieldForAction',
@@ -1225,53 +1270,53 @@ annotate service.Submissions with @(
   
 
 annotate service.Submissions with @(
-    /*.....
 
     // ---------- OBJECT PAGE HEADER (title + subtitle) ----------
-  UI.HeaderInfo : {
-    TypeName       : 'Product Submission',
-    TypeNamePlural : 'Product Submissions',
-    Title : {
-      $Type : 'UI.DataField',
-      Value : ProductName
-    },
-    Description : {
-      $Type : 'UI.DataField',
-       Value : SubmissionID
-    }
-  },
+//   UI.HeaderInfo : {
+//     TypeName       : 'Product Submission',
+//     TypeNamePlural : 'Product Submissions',
+  
+    // Title : {
+    //   $Type : 'UI.DataField',
+    //   Value : ProductName
+    // },
+    // Description : {
+    //   $Type : 'UI.DataField',
+    //    Value : SubmissionID
+    // }
+//   },
 
 
-UI.HeaderFacets : [
-    {
-      $Type  : 'UI.ReferenceFacet',
-      ID     : 'HeaderSubmitInfo',
-      Target : '@UI.FieldGroup#HdrSubmitInfo'
-    },
-    {
-      $Type  : 'UI.ReferenceFacet',
-      ID     : 'HeaderStatus',
-      Target : '@UI.DataPoint#HdrStatus'
-    },
-    {
-      $Type  : 'UI.ReferenceFacet',
-      ID     : 'HeaderActionRequired',
-      Target : '@UI.DataPoint#HeaderActionRequired'
-    },
-    {
-      $Type  : 'UI.ReferenceFacet',
-      ID     : 'HeaderRetailPrice',
-      Target : '@UI.DataPoint#HeaderRetailPrice'
-    },
-    {
-      $Type  : 'UI.ReferenceFacet',
-      ID     : 'HeaderLastUpdated',
-      Target : '@UI.DataPoint#HeaderLastUpdated'
-    },
+// UI.HeaderFacets : [
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HeaderSubmitInfo',
+//       Target : '@UI.FieldGroup#HdrSubmitInfo'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HeaderStatus',
+//       Target : '@UI.DataPoint#HdrStatus'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HeaderActionRequired',
+//       Target : '@UI.DataPoint#HeaderActionRequired'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HeaderRetailPrice',
+//       Target : '@UI.DataPoint#HeaderRetailPrice'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HeaderLastUpdated',
+//       Target : '@UI.DataPoint#HeaderLastUpdated'
+//     },
     
-],
+// ],
 
-
+/** 
 // ---------- DATA POINTS for Header tiles ----------
 
   UI.DataPoint #HeaderStatus : {
@@ -1299,29 +1344,170 @@ UI.HeaderFacets : [
 
 
  // ---------- HEADER FIELD GROUP (left tile) ----------
-  UI.FieldGroup #HeaderSubmitInfo : {
-    $Type : 'UI.FieldGroupType',
-    Data  : [
-      {
-        $Type : 'UI.DataField',
-        // placeholder: 
-        Value : UserID,
-        Label : 'Submitted By'
-      },
-      {
-        $Type : 'UI.DataField',
-        // placeholder: 
-        Value : location,
-        Label : 'Location'
-      },
-      {
-        $Type : 'UI.DataField',
-        Value : SubmissionID,
-        Label : 'Submission ID'
-      }
-    ]
-  },
+//   UI.FieldGroup #HeaderSubmitInfo : {
+//     $Type : 'UI.FieldGroupType',
+//     Data  : [
+//       {
+//         $Type : 'UI.DataField',
+//         // placeholder: 
+//         Value : UserID,
+//         Label : 'Submitted By'
+//       },
+//       {
+//         $Type : 'UI.DataField',
+//         // placeholder: 
+//         Value : location,
+//         Label : 'Location'
+//       },
+//       {
+//         $Type : 'UI.DataField',
+//         Value : SubmissionID,
+//         Label : 'Submission ID'
+//       }
+//     ]
+//   },
   
   
 
 );
+// annotate service.ProductSubmissions with @(
+
+//   // ---------- OBJECT PAGE HEADER (title + subtitle) ----------
+//   UI.HeaderInfo : {
+//     TypeName       : 'Product Submission',
+//     TypeNamePlural : 'Product Submissions',
+//     Title : {
+//       $Type : 'UI.DataField',
+//       Value : ProductName
+//     },
+//     Description : {
+//       $Type : 'UI.DataField'
+//       // We are not showing SubmissionID here anymore
+//       // Value : SubmissionID
+//     }
+//   },
+
+//   // ---------- HEADER FACETS (5 tiles in one row) ----------
+//   // Left tile = small block (Submitted / Location / Submission ID)
+//   // Next 4 tiles = DataPoints (Status, Actions Required, Retail Price, Last Updated)
+//   UI.HeaderFacets : [
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrSubmitInfo',
+//       Target : '@UI.FieldGroup#HdrSubmitInfo'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrStatus',
+//       Target : '@UI.DataPoint#HdrStatus'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrActionRequired',
+//       Target : '@UI.DataPoint#HdrActionRequired'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrRetailPrice',
+//       Target : '@UI.DataPoint#HdrRetailPrice'
+//     },
+//     {
+//       $Type  : 'UI.ReferenceFacet',
+//       ID     : 'HdrLastUpdated',
+//       Target : '@UI.DataPoint#HdrLastUpdated'
+//     }
+//   ],
+
+
+//   // ---------- DATA POINTS for the 4 right header tiles ----------
+//   UI.DataPoint #HdrStatus : {
+//     Title : 'Status',
+//     Value : Status
+//   },
+
+//   UI.DataPoint #HdrActionRequired : {
+//     Title : 'Actions Required',
+//     Value : ActionRequired
+//   },
+
+//   UI.DataPoint #HdrRetailPrice : {
+//     Title : 'Retail Price',
+//     // placeholder value for now (no RetailPrice field yet)
+//     Value : Workstream
+//   },
+
+//   UI.DataPoint #HdrLastUpdated : {
+//     Title : 'Last Updated',
+//     Value : SubmitDate
+//   },
+
+//   // ---------- FILTER BAR ----------
+//   UI.SelectionFields : [
+//     SubmissionID,
+//     Category,
+//     SubCategory,
+//     Status,
+//     ActionRequired,
+//     SubmitDate,
+//     Workstream
+//   ],
+
+//   // ---------- LIST REPORT COLUMNS ----------
+//   UI.LineItem : [
+//     {
+//       $Type : 'UI.DataField',
+//       Value : ProductName,
+//       Label : 'Product Name'
+//     },
+//     {
+//       $Type : 'UI.DataField',
+//       Value : Category,
+//       Label : 'Category'
+//     },
+//     {
+//       $Type : 'UI.DataField',
+//       Value : SubCategory,
+//       Label : 'Sub Category'
+//     },
+//     {
+//       $Type : 'UI.DataField',
+//       Value : Status,
+//       Label : 'Status'
+//     },
+//     {
+//       $Type : 'UI.DataField',
+//       Value : ActionRequired,
+//       Label : 'Action Required'
+//     },
+//     {
+//       $Type : 'UI.DataField',
+//       Value : SubmitDate,
+//       Label : 'Submit Date'
+//     }
+//   ],
+
+//   // ---------- HEADER FIELD GROUP (left tile) ----------
+//   UI.FieldGroup #HdrSubmitInfo : {
+//     $Type : 'UI.FieldGroupType',
+//     Data  : [
+//       {
+//         $Type : 'UI.DataField',
+//         // placeholder: later bind to SubmittedBy
+//         Value : Workstream,
+//         Label : 'Submitted By'
+//       },
+//       {
+//         $Type : 'UI.DataField',
+//         // placeholder: later bind to Location
+//         Value : Category,
+//         Label : 'Location'
+//       },
+//       {
+//         $Type : 'UI.DataField',
+//         Value : SubmissionID,
+//         Label : 'Submission ID'
+//       }
+//     ]
+//   },
+
+// );
