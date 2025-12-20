@@ -480,11 +480,11 @@ annotate service.Submissions with @(
                 Label: 'Do you have a potential deletion in your current portfolio of products ranged to Endeavour Group to facilitate speed to market launch of your new product?',
                 Value: productDeleteStm
             },
-            {
-                $Type: 'UI.DataField',
-                Label: 'What is the suggested product?',
-                Value: productDeleteStm
-            },
+            // {
+            //     $Type: 'UI.DataField',
+            //     Label: 'What is the suggested product?',
+            //     Value: productDeleteStm
+            // },
            
 
         ]
@@ -731,11 +731,11 @@ annotate service.Submissions @(
                 Label: 'Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?',
                 Value: rangingBanner
             },
-            {
-                $Type: 'UI.DataField',
-                Label: 'When will this product be available for stock delivery within Endeavour?',
-                Value: stockAvailability
-            },
+            // {
+            //     $Type: 'UI.DataField',
+            //     Label: 'When will this product be available for stock delivery within Endeavour?',
+            //     Value: stockAvailability
+            // },
             {
                 $Type: 'UI.DataField',
                 Label: 'Would you like to learn more about Fulfilled By Endeavour (fbe) options?',
@@ -896,7 +896,7 @@ annotate service.Submissions @(
         Facets: [
             {
                 $Type : 'UI.ReferenceFacet',
-                Label : 'State Specific Costs}',
+                Label : 'State Specific Costs',
                 ID    : 'StateSpecificCosts',
                 Target: '@UI.FieldGroup#StateSpecificCosts',
             },
@@ -1267,8 +1267,46 @@ annotate service.Submissions with @(
  // ---------- HEADER FACETS (5 tiles in one row) ----------
   // Left tile = small block (Submitted / Location / Submission ID)
   // Next 4 tiles = DataPoints (Status, Actions Required, Retail Price, Last Updated)
-  
+  annotate service.Submissions with @(
+    
+ UI.HeaderInfo : {
+    TypeName       : 'Product Submission',
+    TypeNamePlural : 'Product Submissions',
+    Title : {
+      $Type : 'UI.DataField',
+      Value : ProductName
+    },
+    Description : {
+      $Type : 'UI.DataField'
+      // We are not showing SubmissionID here anymore
+      // Value : SubmissionID
+    }
+  },
+// ---------- HEADER FIELD GROUP (left tile) ----------
+  UI.FieldGroup #HdrSubmitInfo : {
+    $Type : 'UI.FieldGroupType',
+    Data  : [
+      {
+        $Type : 'UI.DataField',
+        // placeholder: later bind to SubmittedBy
+        Value : assignedWorkstream,
+        Label : 'Submitted By'
+      },
+      {
+        $Type : 'UI.DataField',
+        // placeholder: later bind to Location
+        Value : product.countryOrigin,
+        Label : 'Location'
+      },
+      {
+        $Type : 'UI.DataField',
+        Value : submissionID,
+        Label : 'Submission ID'
+      }
+    ]
+  },
 
+);
 annotate service.Submissions with @(
 
     // ---------- OBJECT PAGE HEADER (title + subtitle) ----------
@@ -1366,7 +1404,6 @@ annotate service.Submissions with @(
 //       }
 //     ]
 //   },
-  
   
 
 );
@@ -1511,3 +1548,67 @@ annotate service.Submissions with @(
 //   },
 
 // );
+
+
+//Header Info
+
+
+annotate service.Submissions with @(
+   UI.HeaderInfo                                : {
+        TypeName      : 'Product',
+        TypeNamePlural: 'Products',
+        Title         : {Value: 'Manage Internal'} ,
+        CreateActionLabel: 'Add New Submission'// Dynamic title
+ 
+    },
+      UI.HeaderFacets : [
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrSubmitInfo',
+      Target : '@UI.FieldGroup#HdrSubmitInfo'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrStatus',
+      Target : '@UI.DataPoint#HdrStatus'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrActionRequired',
+      Target : '@UI.DataPoint#HdrActionRequired'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrRetailPrice',
+      Target : '@UI.DataPoint#HdrRetailPrice'
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'HdrLastUpdated',
+      Target : '@UI.DataPoint#HdrLastUpdated'
+    },
+   
+  ],
+  UI.DataPoint #HdrStatus : {
+    Title : 'Status',
+    Value :status
+  },
+
+  UI.DataPoint #HdrActionRequired : {
+    Title : 'Actions Required',
+    Value : submissionReason
+  },
+
+  UI.DataPoint #HdrRetailPrice : {
+    Title : 'Retail Price',
+    // placeholder value for now (no RetailPrice field yet)
+    Value : assignedWorkstream
+  },
+
+  UI.DataPoint #HdrLastUpdated : {
+    Title : 'Last Updated',
+    Value : dateCreated
+  },
+);
+
+

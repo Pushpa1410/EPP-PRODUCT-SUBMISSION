@@ -4,7 +4,8 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 		override: 
     {
       onInit: function () {
-        // debugger
+      
+        
         const oView = this.base.getView();
         console.log('[ListReportExt] onInit: trying to fetch InlineActions fragment from table cells');
         // debugger
@@ -17,7 +18,7 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
         //   return;
         // }
         oTable.attachEventOnce('updateFinished', () => {
-          debugger
+          
           const aItems = oTable.getItems();
           aItems.forEach((oItem, idx) => {
             const aCells = oItem.getCells();
@@ -36,7 +37,7 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
               'Assign:',  !!oAssignBtn
             );
             if (oApproveBtn) {
-              debugger
+              // debugger
               oApproveBtn.attachPress(() => console.log(`[InlineActions] Row ${idx} approve (attached in onInit)`));
               oApproveBtn.data('initBound', true);
             }
@@ -44,9 +45,83 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
           });
         });
       },
-    
+     onAfterRendering:function(oEvent){
+// debugger
+var aButtons=this.getView().byId("esp.productsubmission.manageinternal::SubmissionsList--fe::table::Submissions::LineItem-innerTable").getHeaderToolbar().getActions();
+       aButtons.forEach(function(oItem){
+         var oAction=oItem.getAction();
+     
+        if(oAction.getText()=="Assign"){
+           oAction.setIcon("sap-icon://add-contact");
+           oAction.setText("");
+         }
+         else if(oAction.getText()=="Request"){
+            oAction.setIcon("sap-icon://shipping-status");
+           oAction.setText("");
+         }
+         else if(oAction.getText()=="Withdraw"){
+            oAction.setIcon("sap-icon://undo");
+           oAction.setText("");
+         }
+         else if(oAction.getText()=="Restart"){
+            oAction.setIcon("sap-icon://refresh");
+           oAction.setText("");
+         }
+         else if(oAction.getText()=="Reject"){
+            oAction.setIcon("sap-icon://decline");
+           oAction.setText("");
+         }
+       else if(oAction.getText()=="Approve"){
+            oAction.setIcon("sap-icon://accept");
+           oAction.setText("");
+         }
+         else if(oAction.getText()=="Finalise"){
+            oAction.setIcon("sap-icon://validate");
+           oAction.setText("");
+         }
+     });
+
+				this.getView().byId("esp.productsubmission.manageinternal::SubmissionsList--fe::table::Submissions::LineItem::StandardAction::Delete").setVisible(false);
+				this.getView().byId("esp.productsubmission.manageinternal::SubmissionsList--fe::table::Submissions::LineItem::StandardAction::Create").setVisible(false);
+      },
+      onPageReady: async function () {
+        // debugger
+     const oTable = this.byId("esp.productsubmission.manageinternal::SubmissionsList--fe::table::Submissions::LineItem");
+     if (!oTable) {
+       return;
+     }
+     const oToolbar = oTable.getHeaderToolbar();
+     if (!oToolbar) {
+       return;
+     }
+     oToolbar.getContent().forEach(function (btn) {
+       if (btn.getText && btn.getText() === "Assign") {
+         btn.setIcon("sap-icon://add-user");
+         btn.setText("");
+       }
+       if (btn.getText && btn.getText() === "Request") {
+         btn.setIcon("sap-icon://request");
+         btn.setText("");
+       }
+       if (btn.getText && btn.getText() === "Withdraw") {
+         btn.setIcon("sap-icon://undo");
+         btn.setText("");
+       }
+       if (btn.getText && btn.getText() === "Restart") {
+         btn.setIcon("sap-icon://refresh");
+         btn.setText("");
+       }
+       if (btn.getText && btn.getText() === "Reject") {
+         btn.setIcon("sap-icon://decline");
+         btn.setText("");
+       }
+     });
+
+				this.getView().byId("esp.productsubmission.manageinternal::SubmissionsList--fe::table::Submissions::LineItem::StandardAction::Delete").setVisible(false);
+				this.getView().byId("esp.productsubmission.manageinternal::SubmissionsList--fe::table::Submissions::LineItem::StandardAction::Create").setVisible(false);
+			},
 onPressApprove: function (oEvent) {
-  debugger
+  
       const ctx = oEvent?.getSource?.getBindingContext?.();
       console.log('[InlineActions] Approve clicked. Key:', ctx?.getProperty?.('submissionID'));
     },

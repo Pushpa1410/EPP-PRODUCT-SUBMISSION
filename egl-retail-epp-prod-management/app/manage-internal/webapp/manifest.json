@@ -154,10 +154,10 @@
                   "actions": {
                     "AssignToUser": {
                       "press": "esp.productsubmission.manageinternal.ext.controller.TableButton.AssignToUser",
-                      "visible": true,
-                      "enabled": true,
+                      "type": "Transparent",
                       "requiresSelection": false,
-                      "text": "Assign"
+                      "text": "Assign",
+                      "icon": "sap-icon://add"
                     },
                     "RequestSample": {
                       "press": "esp.productsubmission.manageinternal.ext.controller.TableButton.RequestSample",
@@ -186,6 +186,28 @@
                       "enabled": true,
                       "requiresSelection": false,
                       "text": "Reject"
+                    },
+                    "Approve": {
+                      "press": "esp.productsubmission.manageinternal.ext.controller.TableButton.Approve",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Approve",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Reject"
+                      }
+                    },
+                    "Finalise": {
+                      "press": "esp.productsubmission.manageinternal.ext.controller.TableButton.Finalise",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Finalise",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Approve"
+                      }
                     }
                   }
                 },
@@ -237,7 +259,13 @@
       "extensions": {
         "sap.ui.controllerExtensions": {
           "sap.fe.templates.ListReport.ListReportController": {
-            "controllerName": "esp.productsubmission.manageinternal.ext.controller.ListReportExt"
+            "controllerNames": [
+              "esp.productsubmission.manageinternal.ext.controller.ListReportExt",
+              "esp.productsubmission.manageinternal.ext.controller.ExtInternalListReport"
+            ]
+          },
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "esp.productsubmission.manageinternal.ext.controller.InternalObjectPage"
           }
         },
         "sap.ui.viewExtensions": {
@@ -258,5 +286,3 @@
   },
   "sap.fiori": {}
 }
-
-

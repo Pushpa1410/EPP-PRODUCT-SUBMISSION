@@ -4,7 +4,7 @@
     "id": "sales.product.manageexternal",
     "type": "application",
     "i18n": "i18n/i18n.properties",
-   "applicationVersion": {
+    "applicationVersion": {
       "version": "${version}"
     },
     "title": "{{appTitle}}",
@@ -134,6 +134,18 @@
               "contextPath": "/ProductSubmissions",
               "sectionLayout": "Tabs"
             }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "sales.product.manageexternal.ext.controller.ExtObjectPage"
+          },
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "sales.product.manageexternal.ext.controller.ExtListPage"
           }
         }
       }
