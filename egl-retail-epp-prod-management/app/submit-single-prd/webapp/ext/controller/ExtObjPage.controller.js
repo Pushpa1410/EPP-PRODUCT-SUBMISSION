@@ -15,9 +15,9 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 				var _this = this;
 
 				debugger;
-			
 
-			
+
+
 
 				//esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage-scroll
 				//section   esp.productsubmission.submitsingleprd::ProductObjectPage--fe::ObjectPage-anchorBar
@@ -42,31 +42,53 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 						}
 
 					});
-	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
-					oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
-				}.bind(this), 3000)
+					//oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
+					//oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
+				}.bind(this), 300)
 				// setTimeout(function () {
 				// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
 				// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
 				// }.bind(this), 3000)
 
 			},
+			onPageReady: async function () {
+				var oUserFirstname = sap.ushell.Container.getService("UserInfo").getUser().getFirstName();
+				var oUserEmail=sap.ushell.Container.getService("UserInfo").getUser().getEmail();
+				var oUserLastName=sap.ushell.Container.getService("UserInfo").getUser().getLastName();
+				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::SupplierDetails::FormElement::DataField::contact::firstName::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserFirstname);
+				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::SupplierDetails::FormElement::DataField::contact::lastName::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserLastName);
+				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::SupplierDetails::FormElement::DataField::contact::email::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserEmail);
+				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::SupplierDetails::FormElement::DataField::contact::firstName::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserFirstname);
+				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::SupplierDetails::FormElement::DataField::contact::lastName::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserLastName);
+				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::SupplierDetails::FormElement::DataField::contact::email::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserEmail);
+				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save").setVisible(false);
+                this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Cancel").setVisible(false);
+				
+			},
 
 			onAfterRendering: function () {
+				debugger
+			// var oFooter =	this.base.getFooter();
+			// var oFooterAction= oFooter.actions;
+			// oFooterAction[4].setVisible(false);
+	// var oView = this.base.getView().[4].setVisible(false);
+	
+	// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
+	// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
+				// 	if (sap.ushell?.Container?.getUser) {
+				// 	const oUser = sap.ushell.Container.getUser();
+				// 	const sFullName = oUser.getFullName();
+				// 	const sEmail = oUser.getEmail();
 
-					if (sap.ushell?.Container?.getUser) {
-					const oUser = sap.ushell.Container.getUser();
-					const sFullName = oUser.getFullName();
-					const sEmail = oUser.getEmail();
-
-					var oViews = this._view || (typeof this.getView === "function" && this.getView());
-					const oCtx = oViews.getBindingContext();            // root OP context (Submissions)				
-					if (!oCtx) return;
-					// set value
-					oCtx.setProperty("contact.email", sEmail);
-					oCtx.setProperty("contact.firstName", sFullName);
-				}
+				// 	var oViews = this._view || (typeof this.getView === "function" && this.getView());
+				// 	const oCtx = oViews.getBindingContext();            // root OP context (Submissions)				
+				// 	if (!oCtx) return;
+				// 	// set value
+				// 	oCtx.setProperty("contact.email", sEmail);
+				// 	oCtx.setProperty("contact.firstName", sFullName);
+				// }
 			},
+			
 
 			_findHeaderProgress: function () {
 				var oView = this.base.getView();

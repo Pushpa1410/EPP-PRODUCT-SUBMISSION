@@ -179,19 +179,16 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact First Name',
-               // Value:'John'
                 Value: contact.firstName
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Last Name',
-                Value:'Smith'
-                //Value: contact.lastName
+                Value: contact.lastName
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Email',
-               // Value:'John Smith@Johnsmith.com'
                Value: contact.email
             },
             {
@@ -218,11 +215,11 @@ annotate SubmitSinglesrv.Submissions @(
     UI.FieldGroup #ProductDetails    : {
         $Type: 'UI.FieldGroupType',
         Data : [
-            {
+            
+             {
                 $Type: 'UI.DataField',
-                Id:![iddesc],
                 Label: 'What is the Name of your product?',
-                Value: submissionDescriptions
+                Value: product.productDescription        
             },
             {
                 $Type: 'UI.DataField',
@@ -458,21 +455,18 @@ annotate SubmitSinglesrv.Submissions @(
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Contact First Name',
-                Value:'John'
-                //Value: contact.firstName
+                Label: 'Contact First Name',            
+                Value: contact.firstName
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Contact Last Name',
-                Value:'Smith'
-                //Value: contact.lastName
+                Label: 'Contact Last Name',    
+                Value: contact.lastName
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Contact Email',
-                Value:'John Smith@Johnsmith.com'
-              //  Value: contact.email
+                Label: 'Contact Email',              
+                Value: contact.email
             },
             {
                 $Type: 'UI.DataField',
@@ -501,7 +495,7 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Name of your product?',
-                Value: submissionDescriptions        
+                Value: product.productDescription        
             },
             {
                 $Type: 'UI.DataField',
@@ -1500,7 +1494,8 @@ annotate SubmitSinglesrv.Submissions with {
 };
 
 annotate SubmitSinglesrv.Product with {
-    productBrand @Common.FieldControl : #Mandatory
+    productBrand @Common.FieldControl : #Mandatory;
+    productDescription @Common.FieldControl : #Mandatory
 };
 
 annotate SubmitSinglesrv.Product with {
@@ -1531,15 +1526,15 @@ annotate SubmitSinglesrv.Suppliers with {
 };
 
 annotate SubmitSinglesrv.Contacts with {
-    firstName @Common.FieldControl : #Mandatory
+    firstName @Common.FieldControl : #ReadOnly
 };
 
 annotate SubmitSinglesrv.Contacts with {
-    lastName @Common.FieldControl : #Mandatory
+    lastName @Common.FieldControl : #Optional
 };
 
 annotate SubmitSinglesrv.Contacts with {
-    email @Common.FieldControl : #Mandatory
+    email @Common.FieldControl : #ReadOnly
 };
 
 annotate SubmitSinglesrv.Contacts with {
