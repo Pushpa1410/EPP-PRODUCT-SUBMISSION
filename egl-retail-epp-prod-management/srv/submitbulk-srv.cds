@@ -219,15 +219,7 @@ LineItem: [
           { Value: stateOrigin, Label: 'State' }
     ]
   }
-  entity Product as projection on esp.Products;
-
   
-  /* -------------------- Attachments & Notes ------------------------------ */
-    //External users can read and update
-    @restrict: [
-    { grant: 'READ',  to: 'Submission.ReadByVendor' },
-    { grant: 'WRITE', to: 'Submission.UpdateByVendor' }
-  ]
   entity Attachments     as projection on esp.Attachments;
   entity SubmissionNotes as projection on esp.SubmissionNotes;
 
