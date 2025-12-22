@@ -4,10 +4,27 @@ using ProductSubmissionService as service from '../../srv/productsubmission-serv
 // 1. Simple labels
 // ======================================================================
 annotate service.ProductSubmissions with {
-  @Common.Label : 'Submission ID'
+  @(
+    Common.Label : 'Submission ID',
+    Common.ValueList : {
+        $Type : 'Common.ValueListType',
+        CollectionPath : 'ProductSubmissions',
+        Parameters : [
+            {
+                $Type : 'Common.ValueListParameterInOut',
+                LocalDataProperty : SubmissionID,
+                ValueListProperty : 'SubmissionID',
+            },
+        ],
+    },
+    Common.ValueListWithFixedValues : true,
+)
   SubmissionID;
 
-  @Common.Label : 'Product Name'
+  @(
+    Common.Label : 'Product Name',
+    UI.MultiLineText : true,
+)
   ProductName;
 
   @(
@@ -467,40 +484,45 @@ annotate service.ProductSubmissions with @(
     UI.FieldGroup #RangingLogistics : {
         $Type : 'UI.FieldGroupType',
         Data : [
-             {
-                $Type: 'UI.DataField',
-                Label: 'How many units are in the Carton/Case we order from you?',
-                Value: orderUnit
-            },
             {
-                $Type: 'UI.DataField',
-                Label: 'What is the Net Landed Unit Cost (NLUC) of your product?',
-                Value: netLUC
-            },
-                     {
                 $Type : 'UI.DataField',
-                Value : hasPromoFunding,
-                Label : 'Would you be willing to provide promotional funding support?',
-            },
-            {
-                $Type: 'UI.DataField',
-                Label: 'What is the currency used for Net Landed Unit Cost (NLUC)?',
-                Value: currency
-            },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Please provide details to the type of promotional funding support',
-                Value: promoFreq
-            },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Which businesses are you seeking ranging?',
-                Value: rangingBanner
+                Value : orderUnit,
+                Label : 'What is your proposed Units Per Store Per Week?',
             },
             {
                 $Type : 'UI.DataField',
-                Value : promoFreq,
-                Label : 'What is your proposed promotional frequency?',
+                Value : submissionReason,
+                Label : 'Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : submissionReason,
+                Label : 'Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : stockAvailability,
+                Label : 'When will this product be available for stock delivery within Endeavour?',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : fbe,
+                Label : 'Would you like to learn more about Fulfilled By Endeavour (fbe) options?',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : productDeleteStm,
+                Label : 'Do you have a potential deletion in your current portfolio of products ranged to Endeavour Group to facilitate speed to market launch of your new product?',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : ProductName,
+                Label : 'What is the suggested product?',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : dsdViability,
+                Label : 'Do you have capability to provide Direct to Store Delivery (DSD) or Fulfilled by Endeavour Direct (fbe) for your product?',
             },
         ],
     },
@@ -591,12 +613,12 @@ annotate service.ProductSubmissions with {
     ValueList : {
       $Type          : 'Common.ValueListType',
       Label          : 'Category',
-      CollectionPath : 'ProductSubmissions',
+      CollectionPath : 'Categories',
       Parameters     : [
         {
           $Type             : 'Common.ValueListParameterInOut',
           LocalDataProperty : Category,
-          ValueListProperty : 'Category'
+          ValueListProperty : 'categoryDescription'
         }
       ]
     }
@@ -608,12 +630,12 @@ annotate service.ProductSubmissions with {
     ValueList : {
       $Type          : 'Common.ValueListType',
       Label          : 'Sub Category',
-      CollectionPath : 'ProductSubmissions',
+      CollectionPath : 'SubCategories',
       Parameters     : [
         {
           $Type             : 'Common.ValueListParameterInOut',
           LocalDataProperty : SubCategory,
-          ValueListProperty : 'SubCategory'
+          ValueListProperty : 'subCategoryDescription'
         }
       ]
     }
@@ -1434,7 +1456,9 @@ annotate service.ProductSubmissions with {
 };
 
 annotate service.ProductSubmissions with {
-    orderUnit @Common.FieldControl : #Mandatory
+    orderUnit @(
+        Common.FieldControl : #Mandatory,
+        )
 };
 
 annotate service.ProductSubmissions with {
@@ -1464,4 +1488,53 @@ annotate service.ProductSubmissions with {
 annotate service.ProductSubmissions with {
     hiPalletConfig @Common.FieldControl : #Mandatory
 };
+
+annotate service.ProductSubmissions with {
+    fbe @(
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'ProductSubmissions',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : fbe,
+                    ValueListProperty : 'fbe',
+                },
+            ],
+        },
+        Common.ValueListWithFixedValues : true,
+)};
+
+
+// annotate service.ProductSubmissions with {
+//     dsdViability @(
+//         Common.ValueList : {
+//             $Type : 'Common.ValueListType',
+//             CollectionPath : 'Product',
+//             Parameters : [
+//                 {
+//                     $Type : 'Common.ValueListParameterInOut',
+//                     LocalDataProperty : dsdViability,
+//                     ValueListProperty : 'dsdViability',
+//                 },
+//             ],
+//         },
+//         Common.ValueListWithFixedValues : true,
+// )};
+
+annotate service.ProductSubmissions with {
+    submissionReason @(
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'SubmissionReason',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : submissionReason,
+                    ValueListProperty : 'submissionReason',
+                },
+            ],
+        },
+        Common.ValueListWithFixedValues : true,
+)};
 

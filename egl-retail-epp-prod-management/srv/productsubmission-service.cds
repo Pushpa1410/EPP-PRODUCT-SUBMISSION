@@ -119,6 +119,9 @@ service ProductSubmissionService {
        packSizes.width as width,       
        packSizes.weight as weight,  
        packSizes.prices.hasPromoFunding as  hasPromoFunding,
+       stockAvailability as stockAvailability ,
+       submissionReason  as submissionReason ,
+       productDeleteStm  as productDeleteStm ,
       
   };
   
