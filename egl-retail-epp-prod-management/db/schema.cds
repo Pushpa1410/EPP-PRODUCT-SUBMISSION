@@ -82,7 +82,7 @@ entity Submissions:managed{
         subrange               : String;
         unitsStoreWeekBWS      : Integer;
         unitsStoreWeekDM       : Integer;
-        status                 : Association to Statuses; 
+        status                 : String;
 
         // 1:n added
         costDetails            : Composition of many CostDetails
@@ -95,7 +95,7 @@ entity Submissions:managed{
                                      on attachments.submission = $self;
         submissionNotes        : Composition of many SubmissionNotes
                                      on submissionNotes.submission = $self;
-      
+      assignedWorkstream : String;
         alcoholvolume      : Double;
         category           : String @mandatory;//Code List
         cdsApplicable      : Boolean;
@@ -288,3 +288,6 @@ entity Business{
 entity  SubmissionReason{
        key submissionReason       : String(100)
 } 
+entity ActionsRequired{
+  key actions : String;
+}
