@@ -7,22 +7,22 @@ annotate service.Submissions with @(
         Data : [
             {
                 $Type: 'UI.DataField',
-                Value: product.supplierRefCode,
+                Value: supplierRefCode,
                 Label: 'What is your reference code for your product with in your business?',
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.maxShelfLife,
+                Value: maxShelfLife,
                 Label: 'What is the maximum shelf life of your product in days?',
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.tiPalletConfig,
+                Value: tiPalletConfig,
                 Label: 'What is the number of cartons/cases on a layer of a pallet(TI)?',
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.isHazardous,
+                Value: isHazardous,
                 Label: 'Is your submission considered as a hazardous or Dangerous goods?',
             },
             {
@@ -32,12 +32,12 @@ annotate service.Submissions with @(
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.packMaterialType,
+                Value: packMaterialType,
                 Label: 'What material does your product''s lowest sellable unit come in?',
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.hiPalletConfig,
+                Value: hiPalletConfig,
                 Label: 'What is the number of layers of Cartons/Cases of a pallet(HI)',
             },
         ],
@@ -46,7 +46,7 @@ annotate service.Submissions with @(
         $Type: 'UI.FieldGroupType',
         Data : [{
             $Type: 'UI.DataField',
-            Value: product.hasStateCost,
+            Value: hasStateCost,
             Label: 'Do you have any state specific cost price deals or charges for your product?',
         }, ],
     },
@@ -59,22 +59,22 @@ annotate service.Submissions with @(
         Data : [
             {
                 $Type: 'UI.DataField',
-                Value: product.supplierRefCode,
+                Value: supplierRefCode,
                 Label: 'What is your reference code for your product with in your business?',
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.maxShelfLife,
+                Value: maxShelfLife,
                 Label: 'What is the maximum shelf life of your product in days?',
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.tiPalletConfig,
+                Value: tiPalletConfig,
                 Label: 'What is the number of cartons/cases on a layer of a pallet(TI)?',
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.isHazardous,
+                Value: isHazardous,
                 Label: 'Is your submission considered as a hazardous or Dangerous goods?',
             },
             {
@@ -84,12 +84,12 @@ annotate service.Submissions with @(
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.packMaterialType,
+                Value: packMaterialType,
                 Label: 'What material does your product''s lowest sellable unit come in?',
             },
             {
                 $Type: 'UI.DataField',
-                Value: product.hiPalletConfig,
+                Value: hiPalletConfig,
                 Label: 'What is the number of layers of Cartons/Cases of a pallet(HI)',
             },
         ],
@@ -98,7 +98,7 @@ annotate service.Submissions with @(
         $Type: 'UI.FieldGroupType',
         Data : [{
             $Type: 'UI.DataField',
-            Value: product.cdsApplicable,
+            Value: cdsApplicable,
             Label: 'Is your Product Container Deposit Scheme(CDS) applicable?',
         }, ],
     },
@@ -267,68 +267,68 @@ annotate service.Submissions with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Name of your product?',
-                Value: submissionDescriptions
+                Value: productDescription
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Category of your product?',
-                Value: product.category
+                Value: category
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Sub Category of your product?',
-                Value: product.subCategory
+                Value: subCategory
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Brand of your product?',
-                Value: product.productBrand
+                Value: productBrand
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'In which Country is your product produced?',
-                Value: product.countryOrigin
+                Value: countryOrigin
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'In which State is your product produced?',
-                Value: product.stateOrigin
+                Value: stateOrigin
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your product’s predominant wine varietal classification?',
-                Value: product.wineVarietal
+                Value: wineVarietal
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your product’s wine region classification?',
-                Value: product.wineRegion
+                Value: wineRegion
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your product’s wine sub-region classification?',
-                Value: product.wineSubRegion
+                Value: wineSubRegion
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Does your product have a vintage?',
-                Value: product.wineVintage
+                Value: wineVintage
             },
             {
                 $Type : 'UI.DataField',
-                Value : product.segment,
+                Value : segment,
                 Label : 'What is the Segment of your product?',
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your product’s age statement?',
-                Value: product.productAge
+                Value: productAge
             },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Please provide some details about your product.',
-                Value: product.productDescription
-            },
+            // {
+            //     $Type: 'UI.DataField',
+            //     Label: 'Please provide some details about your product.',
+            //     Value: productDescription
+            // },
         // For file upload: use a separate facet for Attachments entity
         ]
     },
@@ -339,28 +339,28 @@ annotate service.Submissions with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Volume of your product’s lowest sellable unit?',
-                Value: product.volume
+                Value: volume
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What Unit is your product’s volume measured in?',
-                Value: product.volumeUoM
+                Value: volumeUoM
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Alcohol by Volume (ABV) Percentage of your product?',
-                Value: product.alcoholvolume
+                Value: alcoholvolume
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What type of Container does your product come in?',
-                Value: product.containerType
+                Value: containerType
             },
             // Pack selectors (EACH / MULTIPACK) — code lists
             {
                 $Type: 'UI.DataField',
                 Label: 'Select the applicable pack sizes that your product can be sold as. (MULTIPACK)',
-                Value: packSizes.size //not defined field name
+                Value: packSizes.size//not defined field name
             },
             {
                 $Type: 'UI.DataField',
@@ -372,7 +372,7 @@ annotate service.Submissions with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Standard Drinks',
-                Value: product.stdDrinks
+                Value: stdDrinks
             },
 
             // Pack selectors (EACH / CARTON-CASE) — code lists
@@ -406,12 +406,12 @@ annotate service.Submissions with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'How many units are in the Carton/Case we order from you?',
-                Value: product.orderUnit
+                Value: orderUnit
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Net Landed Unit Cost (NLUC) of your product?',
-                Value: product.netLUC
+                Value: netLUC
             },
                      {
                 $Type : 'UI.DataField',
@@ -421,12 +421,12 @@ annotate service.Submissions with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the currency used for Net Landed Unit Cost (NLUC)?',
-                Value: product.currency
+                Value: currency
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Please provide details to the type of promotional funding support',
-                Value: product.promoFreq
+                Value: promoFreq
             },
             {
                 $Type: 'UI.DataField',
@@ -448,7 +448,7 @@ annotate service.Submissions with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your proposed Units Per Store Per Week?',
-                Value: product.orderUnit
+                Value: orderUnit
             },
             {
                 $Type: 'UI.DataField',
@@ -473,7 +473,7 @@ annotate service.Submissions with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Do you have capability to provide Direct to Store Delivery (DSD) or Fulfilled by Endeavour Direct (fbe) for your product?',
-                Value: product.dsdViability
+                Value: dsdViability
             },
             {
                 $Type: 'UI.DataField',
@@ -501,7 +501,7 @@ annotate service.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Endeavour Group Supplier Number',
-                Value: product.supplierNumber
+                Value: supplierNumber
             },
             {
                 $Type: 'UI.DataField',
@@ -547,63 +547,63 @@ annotate service.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Name of your product?',
-                Value: product.productDescription
+                Value: productDescription
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Category of your product?',
-                Value: product.category
+                Value: category
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Sub Category of your product?',
-                Value: product.subCategory
+                Value: subCategory
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Brand of your product?',
-                Value: product.productBrand
+                Value: productBrand
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'In which Country is your product produced?',
-                Value: product.countryOrigin
+                Value: countryOrigin
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'In which State is your product produced?',
-                Value: product.stateOrigin
+                Value: stateOrigin
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your product’s predominant wine varietal classification?',
-                Value: product.wineVarietal
+                Value: wineVarietal
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your product’s wine region classification?',
-                Value: product.wineRegion
+                Value: wineRegion
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your product’s wine sub-region classification?',
-                Value: product.wineSubRegion
+                Value: wineSubRegion
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Does your product have a vintage?',
-                Value: product.wineVintage
+                Value: wineVintage
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your product’s age statement?',
-                Value: product.productAge
+                Value: productAge
             },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Please provide some details about your product.',
-                Value: product.promoDetails
-            }
+            // {
+            //     $Type: 'UI.DataField',
+            //     Label: 'Please provide some details about your product.',
+            //     Value: promoDetails
+            // }
         // For file upload: use a separate facet for Attachments entity
         ]
     },
@@ -613,22 +613,22 @@ annotate service.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Volume of your product’s lowest sellable unit?',
-                Value: product.volume
+                Value: volume
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What Unit is your product’s volume measured in?',
-                Value: product.volumeUoM
+                Value: volumeUoM
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Alcohol by Volume (ABV) Percentage of your product?',
-                Value: product.alcoholvolume
+                Value: alcoholvolume
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What type of Container does your product come in?',
-                Value: product.containerType
+                Value: containerType
             },
             // Pack selectors (EACH / MULTIPACK) — code lists
             {
@@ -646,7 +646,7 @@ annotate service.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Standard Drinks',
-                Value: product.stdDrinks
+                Value: stdDrinks
             },
 
             // Pack selectors (EACH / CARTON-CASE) — code lists
@@ -688,22 +688,22 @@ annotate service.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'How many units are in the Carton/Case we order from you?',
-                Value: product.orderUnit
+                Value: orderUnit
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Net Landed Unit Cost (NLUC) of your product?',
-                Value: product.netLUC
+                Value: netLUC
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the currency used for Net Landed Unit Cost (NLUC)?',
-                Value: product.currency
+                Value: currency
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Please provide details to the type of promotional funding support',
-                Value: product.promoFreq
+                Value: promoFreq
             },
             {
                 $Type: 'UI.DataField',
@@ -724,7 +724,7 @@ annotate service.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your proposed Units Per Store Per Week?',
-                Value: product.orderUnit
+                Value: orderUnit
             },
             {
                 $Type: 'UI.DataField',
@@ -927,16 +927,16 @@ annotate service.Submissions @(
         },
         {
             $Type : 'UI.DataField',
-            Value : product.productDescription,
+            Value : productDescription,
             Label : 'Product Name',
         },
         {
             $Type : 'UI.DataField',
-            Value : product.category,
+            Value : category,
         },
         {
             $Type : 'UI.DataField',
-            Value : product.subCategory,
+            Value : subCategory,
         },
         {
             $Type : 'UI.DataField',
@@ -993,8 +993,8 @@ annotate service.Submissions @(
 
       UI.SelectionFields : [
         submissionID,
-        product.category,
-        product.subCategory,
+        category,
+        subCategory,
         status,
         dateCreated,
         assignedWorkstream,
@@ -1058,7 +1058,93 @@ annotate service.Submissions @(
 
 
 
+annotate service.Submissions with {
 
+  // Status dropdown
+  status @Common: {
+    ValueListWithFixedValues : true,
+    ValueList : {
+      $Type          : 'Common.ValueListType',
+      Label          : 'Status',
+      CollectionPath : 'Stauses',
+      Parameters     : [
+        {
+          $Type             : 'Common.ValueListParameterInOut',
+          LocalDataProperty : status,
+          ValueListProperty : 'status'
+        }
+      ]
+    }
+  };
+
+  // Category dropdown
+  category @Common: {
+    ValueListWithFixedValues : true,
+    ValueList : {
+      $Type          : 'Common.ValueListType',
+      Label          : 'Category',
+      CollectionPath : 'Categories',
+      Parameters     : [
+        {
+          $Type             : 'Common.ValueListParameterInOut',
+          LocalDataProperty : category,
+          ValueListProperty : 'categoryDescription'
+        }
+      ]
+    }
+  };
+
+  // Sub Category dropdown
+  subCategory @Common: {
+    ValueListWithFixedValues : true,
+    ValueList : {
+      $Type          : 'Common.ValueListType',
+      Label          : 'Sub Category',
+      CollectionPath : 'SubCategories',
+      Parameters     : [
+        {
+          $Type             : 'Common.ValueListParameterInOut',
+          LocalDataProperty : subCategory,
+          ValueListProperty : 'subCategoryDescription'
+        }
+      ]
+    }
+  };
+
+  // Action Required dropdown
+   actionRequired@Common: {
+    ValueListWithFixedValues : true,
+    ValueList : {
+      $Type          : 'Common.ValueListType',
+      Label          : 'Action Required',
+      CollectionPath : 'SubmissionReason',
+      Parameters     : [
+        {
+          $Type             : 'Common.ValueListParameterInOut',
+          LocalDataProperty : actionRequired,
+          ValueListProperty : 'submissionReason'
+        }
+      ]
+    }
+  };
+
+  // Workstream dropdown
+  Workstream @Common: {
+    ValueListWithFixedValues : true,
+    ValueList : {
+      $Type          : 'Common.ValueListType',
+      Label          : 'Workstream',
+      CollectionPath : 'ProductSubmissions',
+      Parameters     : [
+        {
+          $Type             : 'Common.ValueListParameterInOut',
+          LocalDataProperty : Workstream,
+          ValueListProperty : 'Workstream'
+        }
+      ]
+    }
+  };
+};
 
 
 annotate service.Submissions with {
@@ -1067,13 +1153,13 @@ annotate service.Submissions with {
         )
 };
 
-annotate service.Product with {
+annotate service.Submissions with {
     category @(
         Common.FilterDefaultValue : 'ALL',     
         Common.Label : 'Category',
         Common.ValueList : {
             $Type : 'Common.ValueListType',
-            CollectionPath : 'Product',
+            CollectionPath : 'Submissions',
             Parameters : [
                 {
                     $Type : 'Common.ValueListParameterInOut',
@@ -1087,13 +1173,13 @@ annotate service.Product with {
     )
 };
 
-annotate service.Product with {
+annotate service.Submissions with {
     subCategory @(
            Common.FilterDefaultValue : 'ALL', 
         Common.Label : 'Sub Category',
         Common.ValueList : {
             $Type : 'Common.ValueListType',
-            CollectionPath : 'Product',
+            CollectionPath : 'Submissions',
             Parameters : [
                 {
                     $Type : 'Common.ValueListParameterInOut',
@@ -1269,19 +1355,19 @@ annotate service.Submissions with @(
   // Next 4 tiles = DataPoints (Status, Actions Required, Retail Price, Last Updated)
   annotate service.Submissions with @(
     
- UI.HeaderInfo : {
-    TypeName       : 'Product Submission',
-    TypeNamePlural : 'Product Submissions',
-    Title : {
-      $Type : 'UI.DataField',
-      Value : ProductName
-    },
-    Description : {
-      $Type : 'UI.DataField'
-      // We are not showing SubmissionID here anymore
-      // Value : SubmissionID
-    }
-  },
+//  UI.HeaderInfo : {
+//     TypeName       : 'Product Submission',
+//     TypeNamePlural : 'Product Submissions',
+//     Title : {
+//       $Type : 'UI.DataField',
+//       Value : productDescription
+//     },
+//     Description : {
+//       $Type : 'UI.DataField'
+//       // We are not showing SubmissionID here anymore
+//       // Value : SubmissionID
+//     }
+//   },
 // ---------- HEADER FIELD GROUP (left tile) ----------
   UI.FieldGroup #HdrSubmitInfo : {
     $Type : 'UI.FieldGroupType',
@@ -1295,7 +1381,7 @@ annotate service.Submissions with @(
       {
         $Type : 'UI.DataField',
         // placeholder: later bind to Location
-        Value : product.countryOrigin,
+        Value : countryOrigin,
         Label : 'Location'
       },
       {

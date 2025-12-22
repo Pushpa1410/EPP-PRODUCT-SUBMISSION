@@ -77,13 +77,13 @@ entity Submissions:managed{
         rangingBanner          : String @mandatory;//Code List
         sampleStatus           : String;//code list
         stockAvailability      : Date @mandatory;
-        submissionDescriptions : String(75) @mandatory;
+        submissionDescriptions : String(75);
         submissionReason       : String;//Code  List
         subrange               : String;
         unitsStoreWeekBWS      : Integer;
         unitsStoreWeekDM       : Integer;
         status                 : String;
-
+        actionRequired: String;
         // 1:n added
         costDetails            : Composition of many CostDetails
                                      on costDetails.submission = $self;

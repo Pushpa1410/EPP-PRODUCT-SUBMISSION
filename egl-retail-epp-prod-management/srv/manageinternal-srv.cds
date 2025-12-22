@@ -1,20 +1,31 @@
-using esp.productsubmission as esp from '../db/schema';
+using esp.productsubmission as db from '../db/schema';
 
 service ManageInternal {
-   @odata.draft.enabled: true 
-   entity Submissions as projection on esp.Submissions;
-   entity Suppliers    as projection on esp.Suppliers;
-   entity Contacts     as projection on esp.Contacts;
-   
-   entity costDetails as projection on esp.CostDetails;
-   entity cdsDetails as projection on esp.CDSDetails;
-   entity PackSizes as projection on esp.PackSizes;
-   entity Prices as projection on esp.Prices;
-   entity Attachments as projection on esp.Attachments;
-   entity SubmissionNotes as projection on esp.SubmissionNotes; 
-   entity Categories as projection on esp.Categories;
-   entity SubCategories as projection on esp.SubCategories;
-    entity Statuses as projection on esp.Statuses;
+  
+entity Submissions @odata.draft.enabled
+    as projection on db.Submissions;
+  entity Suppliers    as projection on db.Suppliers;
+   entity Contacts     as projection on db.Contacts;
+   entity costDetails as projection on db.CostDetails;
+   entity cdsDetails as projection on db.CDSDetails;
+   entity PackSizes as projection on db.PackSizes;
+   entity Prices as projection on db.Prices;
+   entity Attachments as projection on db.Attachments;
+   entity SubmissionNotes as projection on db.SubmissionNotes;
+   entity Categories as projection on db.Categories;
+   entity SubCategories as projection on db.SubCategories;
+   entity Country as projection on db.Country;
+   entity State as projection on db.State;
+   entity Segment as projection on db.Segment;
+   entity Vintage as projection on db.Vintage;
+   entity WineVarietal as projection on db.WineVarietal;
+   entity VolumeUOM as projection on db.VolumeUOM;
+   entity ContainerPack as projection on db.ContainerPack;
+   entity ProductComponent as projection on db.ProductComponent;
+   entity Currency as projection on db.Currency;
+   entity Business as projection on db.Business;
+   entity SubmissionReason as projection on db.SubmissionReason;
+   entity Statuses as projection on db.Statuses;
 
   action assignedTo(submissionID : String) returns Boolean;
   action approveSubmission(submissionID : String) returns Boolean;
