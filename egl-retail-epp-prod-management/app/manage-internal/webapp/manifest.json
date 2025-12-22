@@ -3,6 +3,20 @@
   "sap.app": {
     "id": "esp.productsubmission.manageinternal",
     "type": "application",
+    "crossNavigation": {
+      "inbounds": {
+        "display": {
+          "semanticObject": "manageinternal",
+          "action": "display",
+          "title": "{{appTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    },
+
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
       "version": "${version}"
@@ -25,7 +39,9 @@
         }
       }
     }
+    
   },
+  
   "sap.cloud": {
     "public": true,
     "service": "egl.esp"

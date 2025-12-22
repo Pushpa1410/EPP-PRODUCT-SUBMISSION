@@ -2,9 +2,9 @@ using { esp.productsubmission as db } from '../db/schema';
 
 service ProductSubmissionService {
 
-  @Capabilities.InsertRestrictions.Insertable : false
+  @Capabilities.InsertRestrictions.Insertable : true
   @Capabilities.UpdateRestrictions.Updatable  : true
-  @Capabilities.DeleteRestrictions.Deletable : false
+  @Capabilities.DeleteRestrictions.Deletable : true
 
 //  entity ProductSubmissions as projection on db.Submissions;
  entity Suppliers    as projection on db.Suppliers;

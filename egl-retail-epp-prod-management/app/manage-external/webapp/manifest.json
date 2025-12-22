@@ -7,6 +7,19 @@
     "applicationVersion": {
       "version": "${version}"
     },
+     "crossNavigation": {
+      "inbounds": {
+        "display": {
+          "semanticObject": "manageexternal",
+          "action": "display",
+          "title": "{{appTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    },
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
     "resources": "resources.json",
@@ -17,7 +30,7 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "odata/v4/product-submission/",
+        "uri": "/odata/v4/product-submission/",
         "type": "OData",
         "settings": {
           "annotations": [],

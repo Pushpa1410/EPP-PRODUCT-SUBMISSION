@@ -7,6 +7,19 @@
     "applicationVersion": {
      "version": "${version}"
     },
+     "crossNavigation": {
+      "inbounds": {
+        "display": {
+          "semanticObject": "submitsingle",
+          "action": "display",
+          "title": "{{appTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    },
     "title": "Submit a New Product",
     "description": "{{appDescription}}",
     "resources": "resources.json",

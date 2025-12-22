@@ -6,6 +6,19 @@
     "title": "Product Submission Dashboard",
     "applicationVersion": {
       "version": "${version}"
+    },
+     "crossNavigation": {
+      "inbounds": {
+        "display": {
+          "semanticObject": "submitbulk",
+          "action": "display",
+          "title": "{{appTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
     }
   },
 "sap.cloud": {
