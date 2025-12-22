@@ -52,7 +52,9 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 
 			},
 			onPageReady: async function () {
-				var oUserFirstname = sap.ushell.Container.getService("UserInfo").getUser().getFirstName();
+				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save").setVisible(false);
+                this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Cancel").setVisible(false);
+				if(sap.ushell.Container){var oUserFirstname = sap.ushell.Container.getService("UserInfo").getUser().getFirstName();
 				var oUserEmail=sap.ushell.Container.getService("UserInfo").getUser().getEmail();
 				var oUserLastName=sap.ushell.Container.getService("UserInfo").getUser().getLastName();
 				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::SupplierDetails::FormElement::DataField::contact::firstName::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserFirstname);
@@ -61,9 +63,7 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::SupplierDetails::FormElement::DataField::contact::firstName::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserFirstname);
 				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::SupplierDetails::FormElement::DataField::contact::lastName::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserLastName);
 				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::SupplierDetails::FormElement::DataField::contact::email::MultiValueField::_mvf").getAggregation("_content")[0].setValue(oUserEmail);
-				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save").setVisible(false);
-                this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Cancel").setVisible(false);
-				
+				}
 			},
 
 			onAfterRendering: function () {

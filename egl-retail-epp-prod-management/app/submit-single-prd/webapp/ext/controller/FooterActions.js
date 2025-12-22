@@ -74,57 +74,57 @@ sap.ui.define([
       }
 
     },
-//     onPressNext: function () {
-//       debugger;
-//       var oFooter = sap.ui.require("esp/productsubmission/submitsingleprd/ext/controller/FooterActions");
+    //     onPressNext: function () {
+    //       debugger;
+    //       var oFooter = sap.ui.require("esp/productsubmission/submitsingleprd/ext/controller/FooterActions");
 
 
-//       // var that = this;
-//       var oView = this._view || (typeof this.getView === "function" && this.getView());
-//       const oCtx = oView.getBindingContext();            // root OP context (Submissions)
-//       const oModel = oCtx?.getModel();
-//       const sEntityPath = oCtx?.getPath();               // e.g., /Submissions(guid'...')
-//       const oMM = sap.ui.getCore().getMessageManager();
-//       var oOP = this._view.getAggregation('content')[0];
-//       var oAnchorBar = oOP.getAggregation("_anchorBar");
-//       if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
-//       var aSections = (oOP.getSections && oOP.getSections()) || [];
-//       var sCurrentKey = oAnchorBar.getSelectedKey();
-// var oBinding = oView.getController().currentBinding;
-// var oBoundContext = oBinding.getBoundContext();
-// var sPath = oBinding.getPath();
-// var oModels = oBinding.getModel();
-// var oContextBinding = oModels.bindContext(sPath+"/supplier");
-// //oContextBinding.setProperty(sPath + "/productDescription", "siyad")
+    //       // var that = this;
+    //       var oView = this._view || (typeof this.getView === "function" && this.getView());
+    //       const oCtx = oView.getBindingContext();            // root OP context (Submissions)
+    //       const oModel = oCtx?.getModel();
+    //       const sEntityPath = oCtx?.getPath();               // e.g., /Submissions(guid'...')
+    //       const oMM = sap.ui.getCore().getMessageManager();
+    //       var oOP = this._view.getAggregation('content')[0];
+    //       var oAnchorBar = oOP.getAggregation("_anchorBar");
+    //       if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
+    //       var aSections = (oOP.getSections && oOP.getSections()) || [];
+    //       var sCurrentKey = oAnchorBar.getSelectedKey();
+    // var oBinding = oView.getController().currentBinding;
+    // var oBoundContext = oBinding.getBoundContext();
+    // var sPath = oBinding.getPath();
+    // var oModels = oBinding.getModel();
+    // var oContextBinding = oModels.bindContext(sPath+"/supplier");
+    // //oContextBinding.setProperty(sPath + "/productDescription", "siyad")
 
-//       //***************validation code for each tab 
-//       //**Product Details Tab Validation */
-//       if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
-//         const sValue1 = oCtx.getProperty("product.productDescription"); 
-//         if (!sValue1 || String(sValue1).trim() === "") {
-//           oMM.addMessages(new Message({
-//             message: "What is the Name of your product?”.",
-//             type: sap.ui.core.MessageType.Error,
-//             target: `${sPath}/product/product.productDescription`, // service property path
-//             processor: oModel
-//           }));
+    //       //***************validation code for each tab 
+    //       //**Product Details Tab Validation */
+    //       if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
+    //         const sValue1 = oCtx.getProperty("product.productDescription"); 
+    //         if (!sValue1 || String(sValue1).trim() === "") {
+    //           oMM.addMessages(new Message({
+    //             message: "What is the Name of your product?”.",
+    //             type: sap.ui.core.MessageType.Error,
+    //             target: `${sPath}/product/product.productDescription`, // service property path
+    //             processor: oModel
+    //           }));
 
-//         }
+    //         }
 
-//         else {
-//           oFooter.onPressNavigateTONext(this);
-//         }
-//       } else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection") {
-//         oFooter.onPressNavigateTONext(this);
-//       }
-//       else { oFooter.onPressNavigateTONext(this); }
-//     }, 
-      
-onPressNext: async function () {
+    //         else {
+    //           oFooter.onPressNavigateTONext(this);
+    //         }
+    //       } else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection") {
+    //         oFooter.onPressNavigateTONext(this);
+    //       }
+    //       else { oFooter.onPressNavigateTONext(this); }
+    //     }, 
+
+    onPressNext: async function () {
       debugger;
       var oFooter = sap.ui.require("esp/productsubmission/submitsingleprd/ext/controller/FooterActions");
- 
- 
+
+
       // var that = this;
       var oView = this._view || (typeof this.getView === "function" && this.getView());
       const oCtx = oView.getBindingContext();            // root OP context (Submissions)
@@ -140,158 +140,352 @@ onPressNext: async function () {
       var sPath = oBinding.getPath();
       var oModels = oBinding.getModel();
       var oContextBindingSupplier = oModels.bindContext(sPath + "/supplier?$select=IsActiveEntity,description,supplierID");
-        var oContextBindingProduct = oModels.bindContext(sPath + "/product?$select=IsActiveEntity,productDescription,category");
-    
+      var oContextBindingProduct = oModels.bindContext(sPath + "/product?$select=IsActiveEntity,productDescription,category");
+
       //***************validation code for each tab*****************
+
+     if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
+            const sValue1 = oCtx.getProperty("productDescription"); 
+            const sValue2 = oCtx.getProperty("category"); 
+            const sValue3 = oCtx.getProperty("subCategory");
+            
+             const sValue4 = oCtx.getProperty("productBrand"); 
+            const sValue5 = oCtx.getProperty("countryOrigin"); 
+            const sValue6 = oCtx.getProperty("stateOrigin"); 
+             const sValue7 = oCtx.getProperty("wineVarietal"); 
+            const sValue8 = oCtx.getProperty("wineRegion"); 
+            const sValue9 = oCtx.getProperty("wineSubRegion"); 
+             const sValue10 = oCtx.getProperty("wineVintage"); 
+            const sValue11 = oCtx.getProperty("segment"); 
+           
+
+            if (!sValue1 || String(sValue1).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is the Name of your product?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/productDescription`, // service property path
+                processor: oModel
+              }));
+
+            }           
+            else if (!sValue2 || String(sValue2).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is the Category of your product?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/category`, // service property path
+                processor: oModel
+              }));
+            }
+             else if (!sValue3 || String(sValue3).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is the Sub Category of your product?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/subCategory`, // service property path
+                processor: oModel
+              }));
+            }
+
+
+             else if (!sValue4 || String(sValue4).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is the Brand of your product?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/productBrand`, // service property path
+                processor: oModel
+              }));
+            } else if (!sValue5 || String(sValue5).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "In which Country is your product produced?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/countryOrigin`, // service property path
+                processor: oModel
+              }));
+            } else if (!sValue6 || String(sValue6).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "In which State is your product produced?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/stateOrigin`, // service property path
+                processor: oModel
+              }));
+            } else if (!sValue7 || String(sValue7).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is your product’s predominant wine varietal classification?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/wineVarietal`, // service property path
+                processor: oModel
+              }));
+            }else if (!sValue8 || String(sValue8).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is your product’s wine region classification?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/wineRegion`, // service property path
+                processor: oModel
+              }));
+            } else if (!sValue9 || String(sValue9).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is your product’s wine sub-region classification?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/wineSubRegion`, // service property path
+                processor: oModel
+              }));
+            } else if (!sValue10 || String(sValue10).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "Does your product have a vintage?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/wineVintage`, // service property path
+                processor: oModel
+              }));
+            } else if (!sValue11 || String(sValue11).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is the Segment of your product?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/segment`, // service property path
+                processor: oModel
+              }));
+            }
+
+            else {
+              oFooter.onPressNavigateTONext(this);
+            }
+          }else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection") {
+              const volume = oCtx.getProperty("volume"); 
+                 const volumeUoM = oCtx.getProperty("volumeUoM"); 
+                    const containerType = oCtx.getProperty("containerType"); 
+               if (!volume || String(volume).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is the Volume of your product’s lowest sellable unit?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/volume`, // service property path
+                processor: oModel
+              }));
+
+            }  else   if (!volumeUoM || String(volumeUoM).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What Unit is your product’s volume measured in?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/volumeUoM`, // service property path
+                processor: oModel
+              }));
+
+            }  else   if (!containerType || String(containerType).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What type of Container does your product come in?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/containerType`, // service property path
+                processor: oModel
+              }));
+
+            }  
+             else{
+               oFooter.onPressNavigateTONext(this);
+          }
+          }else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail") {
+               const orderUnit = oCtx.getProperty("orderUnit"); 
+               const netLUC= oCtx.getProperty("netLUC"); 
+                const currency = oCtx.getProperty("currency"); 
+               const rangingBanner= oCtx.getProperty("rangingBanner"); 
+              if (!orderUnit || String(orderUnit).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "How many units are in the Carton/Case we order from you?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/orderUnit`, // service property path
+                processor: oModel
+              }));
+
+            }  else  if (!rangingBanner || String(rangingBanner).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "Which businesses are you seeking ranging?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/rangingBanner`, // service property path
+                processor: oModel
+              }));
+
+            }  else  if (!currency || String(currency).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is the currency used for Net Landed Unit Cost (NLUC)?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/currency`, // service property path
+                processor: oModel
+              }));
+
+            }  else  if (!netLUC || String(netLUC).trim() === "") {
+              oMM.addMessages(new Message({
+                message: "What is the Net Landed Unit Cost (NLUC) of your product?”.",
+                type: sap.ui.core.MessageType.Error,
+                target: `${sPath}/netLUC`, // service property path
+                processor: oModel
+              }));
+
+            }  
+             else {
+              oFooter.onPressNavigateTONext(this);
+            }
+          }
+
+          else{
+               oFooter.onPressNavigateTONext(this);
+          }
+
+
+
+
+
       //** Tab--2 Product Details***********/
-      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
- if(sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductDetails::FormElement::DataField::product::productDescription::MultiValueField::_mvf").getAggregation("items").length==0){
-             oMM.addMessages(new Message({
-             message: "Please provide some details about your product",
-               type: sap.ui.core.MessageType.Error,
-              target: `${sPath}/product/productDescription`, // service property path
-              processor: oModel
-            }
-            ));
-        }else if(sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductDetails::FormElement::DataField::product::category::MultiValueField::_mvf").getAggregation("items").length==0){
-    oMM.addMessages(new Message({
-             message: "What is the Category of your product",
-               type: sap.ui.core.MessageType.Error,
-              target: `${sPath}/product/category`, // service property path
-              processor: oModel
-            }
-            ));
-        }
-           else{
-            oMM.removeAllMessages();
-          oFooter.onPressNavigateTONext(this);
-          
-         }
-        
-        // oContextBindingProduct.requestObject().then(function (data) {
-        //   if (data.value.length==0) {
-        //     oMM.addMessages(new Message({
-        //       message: "Please provide some details about your product",
-        //       type: sap.ui.core.MessageType.Error,
-        //       target: `${sPath}/product/productDescription`, // service property path
-        //       processor: oModel
-        //     }
-        //     ));
-        //   }
-        //   else {
-        //     oFooter.onPressNavigateTONext(this);
-        //   }
-        // })
- 
-      }
-      //************ Tab--1 Supplier Tab   ***************/
-      else if(sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection") {
-        
-        if(sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::SupplierDetails::FormElement::DataField::supplier::description::MultiValueField::_mvf").getAggregation("items").length == 0){
-          
-                     oMM.addMessages(new Message({
-              message: "What is the Name of your business?”.",
-              type: sap.ui.core.MessageType.Error,
-              target: `${sPath}/supplier/description`, 
-              processor: oModel
-            }
-            ));
-        }else{
-           oMM.removeAllMessages();
-          oFooter.onPressNavigateTONext(this);
-         }
-        //   oContextBindingSupplier.requestObject().then(function (data) {
-        //   if (data.value.length==0) {
-        //     oMM.addMessages(new Message({
-        //       message: "What is the Name of your business?”.",
-        //       type: sap.ui.core.MessageType.Error,
-        //       target: `${sPath}/supplier/description`, 
-        //       processor: oModel
-        //     }
-        //     ));
- 
-        //   }else{oFooter.onPressNavigateTONext(this); }
-        // })
-      }
-      else if(sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection"){
-            if(sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::volume::MultiValueField::_mvf").getAggregation("items").length == 0){
-          
-                     oMM.addMessages(new Message({
-              message: "What is the Volume of your product’s lowest sellable unit”.",
-              type: sap.ui.core.MessageType.Error,
-              target: `${sPath}/product/volume`, 
-              processor: oModel
-            }
-            ));
-        }
-        else  if(sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::volumeUoM::MultiValueField::_mvf").getAggregation("items").length == 0){
-          
-                     oMM.addMessages(new Message({
-              message: "What Unit is your product’s volume measured in?”.",
-              type: sap.ui.core.MessageType.Error,
-              target: `${sPath}/product/volumeUoM`, 
-              processor: oModel
-            }
-            ));
-        }  else  if(sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::alcoholvolume::MultiValueField::_mvf").getAggregation("items").length == 0){
-          
-                     oMM.addMessages(new Message({
-              message: "What is the Alcohol by Volume (ABV) Percentage of your product?”.",
-              type: sap.ui.core.MessageType.Error,
-              target: `${sPath}/product/alcoholvolume`, 
-              processor: oModel
-            }
-            ));
-        }
-        else{
-           oMM.removeAllMessages();
-          oFooter.onPressNavigateTONext(this);
-         }
-      }
-           else if(sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail") {
-        
-        if(sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::pricingPromoDetail::FormElement::DataField::product::orderUnit::MultiValueField::_mvf").getAggregation("items").length == 0){
-          
-                     oMM.addMessages(new Message({
-              message: "How many units are in the Carton/Case we order from you?",
-              type: sap.ui.core.MessageType.Error,
-              target: `${sPath}/product/orderUnit`, 
-              processor: oModel
-            }
-            ));
-        }else if(sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::pricingPromoDetail::FormElement::DataField::product::netLUC::MultiValueField::_mvf").getAggregation("items").length == 0){
-          
-                     oMM.addMessages(new Message({
-              message: "What is the Net Landed Unit Cost (NLUC) of your product?",
-              type: sap.ui.core.MessageType.Error,
-              target: `${sPath}/product/netLUC`, 
-              processor: oModel
-            }
-            ));
-        }else{
-          
-          oFooter.onPressNavigateTONext(this);
-         }
-        }
-        else if(sCurrentKey=="esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics"){
-          if(sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::alcoholvolume::MultiValueField::_mvf").getAggregation("items").length == 0){
-          
-                     oMM.addMessages(new Message({
-              message: "What is the Alcohol by Volume (ABV) Percentage of your product?”.",
-              type: sap.ui.core.MessageType.Error,
-              target: `${sPath}/product/alcoholvolume`, 
-              processor: oModel
-            }
-            ));
-        }
-        else{
-           oMM.removeAllMessages();
-          oFooter.onPressNavigateTONext(this);
-         }
-        }
-      else { oFooter.onPressNavigateTONext(this); }
+      // if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
+      //   oMM.removeAllMessages();
+      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductDetails::FormElement::DataField::product::productDescription::MultiValueField::_mvf").getAggregation("items").length == 0) {
+      //     oMM.addMessages(new Message({
+      //       message: "Please provide some details about your product",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/product/productDescription`, // service property path
+      //       processor: oModel
+      //     }
+      //     ));
+      //   } else if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductDetails::FormElement::DataField::product::category::MultiValueField::_mvf").getAggregation("items").length == 0) {
+      //     oMM.addMessages(new Message({
+      //       message: "What is the Category of your product",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/product/category`, // service property path
+      //       processor: oModel
+      //     }
+      //     ));
+      //   }
+      //   else {
+      //     oMM.removeAllMessages();
+      //     oFooter.onPressNavigateTONext(this);
+
+      //   }
+
+      //   // oContextBindingProduct.requestObject().then(function (data) {
+      //   //   if (data.value.length==0) {
+      //   //     oMM.addMessages(new Message({
+      //   //       message: "Please provide some details about your product",
+      //   //       type: sap.ui.core.MessageType.Error,
+      //   //       target: `${sPath}/product/productDescription`, // service property path
+      //   //       processor: oModel
+      //   //     }
+      //   //     ));
+      //   //   }
+      //   //   else {
+      //   //     oFooter.onPressNavigateTONext(this);
+      //   //   }
+      //   // })
+
+      // }
+      // //************ Tab--1 Supplier Tab   ***************/
+      // else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection") {
+      //   oMM.removeAllMessages();
+      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::SupplierDetails::FormElement::DataField::supplier::description::MultiValueField::_mvf").getAggregation("items").length == 0) {
+
+      //     oMM.addMessages(new Message({
+      //       message: "What is the Name of your business?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/supplier/description`,
+      //       processor: oModel
+      //     }
+      //     ));
+      //   } else {
+      //     oMM.removeAllMessages();
+      //     oFooter.onPressNavigateTONext(this);
+      //   }
+      //   //   oContextBindingSupplier.requestObject().then(function (data) {
+      //   //   if (data.value.length==0) {
+      //   //     oMM.addMessages(new Message({
+      //   //       message: "What is the Name of your business?”.",
+      //   //       type: sap.ui.core.MessageType.Error,
+      //   //       target: `${sPath}/supplier/description`, 
+      //   //       processor: oModel
+      //   //     }
+      //   //     ));
+
+      //   //   }else{oFooter.onPressNavigateTONext(this); }
+      //   // })
+      // }
+      // else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection") {
+      //   oMM.removeAllMessages();
+      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::volume::MultiValueField::_mvf").getAggregation("items").length == 0) {
+
+      //     oMM.addMessages(new Message({
+      //       message: "What is the Volume of your product’s lowest sellable unit”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/product/volume`,
+      //       processor: oModel
+      //     }
+      //     ));
+      //   }
+      //   else if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::volumeUoM::MultiValueField::_mvf").getAggregation("items").length == 0) {
+
+      //     oMM.addMessages(new Message({
+      //       message: "What Unit is your product’s volume measured in?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/product/volumeUoM`,
+      //       processor: oModel
+      //     }
+      //     ));
+      //   } else if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::alcoholvolume::MultiValueField::_mvf").getAggregation("items").length == 0) {
+
+      //     oMM.addMessages(new Message({
+      //       message: "What is the Alcohol by Volume (ABV) Percentage of your product?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/product/alcoholvolume`,
+      //       processor: oModel
+      //     }
+      //     ));
+      //   }
+      //   else {
+      //     oMM.removeAllMessages();
+      //     oFooter.onPressNavigateTONext(this);
+      //   }
+      // }
+      // else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail") {
+      //   oMM.removeAllMessages();
+      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::pricingPromoDetail::FormElement::DataField::product::orderUnit::MultiValueField::_mvf").getAggregation("items").length == 0) {
+
+      //     oMM.addMessages(new Message({
+      //       message: "How many units are in the Carton/Case we order from you?",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/product/orderUnit`,
+      //       processor: oModel
+      //     }
+      //     ));
+      //   } else if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::pricingPromoDetail::FormElement::DataField::product::netLUC::MultiValueField::_mvf").getAggregation("items").length == 0) {
+
+      //     oMM.addMessages(new Message({
+      //       message: "What is the Net Landed Unit Cost (NLUC) of your product?",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/product/netLUC`,
+      //       processor: oModel
+      //     }
+      //     ));
+      //   } else {
+      //     oMM.removeAllMessages();
+      //     oFooter.onPressNavigateTONext(this);
+      //   }
+      // }
+      // else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics") {
+      //   oMM.removeAllMessages();
+      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::alcoholvolume::MultiValueField::_mvf").getAggregation("items").length == 0) {
+
+      //     oMM.addMessages(new Message({
+      //       message: "What is the Alcohol by Volume (ABV) Percentage of your product?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/product/alcoholvolume`,
+      //       processor: oModel
+      //     }
+      //     ));
+      //   }
+      //   else {
+      //     oMM.removeAllMessages();
+      //     oFooter.onPressNavigateTONext(this);
+      //   }
+      // }
+
+      // else {
+       // oMM.removeAllMessages();
+      //  oFooter.onPressNavigateTONext(this);
+     // }
     },
-onPressNavigateTONext : function (oController) {
+    onPressNavigateTONext: function (oController) {
       debugger;
       var that = oController;
       var oView = that._view || (typeof that.getView === "function" && that.getView());
