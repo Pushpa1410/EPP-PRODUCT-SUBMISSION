@@ -81,52 +81,52 @@ hasConsideredStm:       { field: "hasConsideredStm",       entity: "Submissions"
 productDeleteStm:       { field: "productDeleteStm",       entity: "Submissions" },
 
 // Products
-productBrand:      { field: "productBrand",     entity: "Products" },
-category:          { field: "category",         entity: "Products" },
-subCategory:       { field: "subCategory",      entity: "Products" },
-segment:           { field: "segment",          entity: "Products" },
+productBrand:      { field: "productBrand",     entity: "Submissions" },
+category:          { field: "category",         entity: "Submissions" },
+subCategory:       { field: "subCategory",      entity: "Submissions" },
+segment:           { field: "segment",          entity: "Submissions" },
 
-countryOrigin:     { field: "countryOrigin",    entity: "Products" },
-stateOrigin:       { field: "stateOrigin",      entity: "Products" },
+countryOrigin:     { field: "countryOrigin",    entity: "Submissions" },
+stateOrigin:       { field: "stateOrigin",      entity: "Submissions" },
 
-wineVarietal:      { field: "wineVarietal",     entity: "Products" },
-wineRegion:        { field: "wineRegion",       entity: "Products" },
-wineSubRegion:     { field: "wineSubRegion",    entity: "Products" },
-wineVintage:       { field: "wineVintage",      entity: "Products" },
+wineVarietal:      { field: "wineVarietal",     entity: "Submissions" },
+wineRegion:        { field: "wineRegion",       entity: "Submissions" },
+wineSubRegion:     { field: "wineSubRegion",    entity: "Submissions" },
+wineVintage:       { field: "wineVintage",      entity: "Submissions" },
 
-productAge:        { field: "productAge",       entity: "Products" },
-licenseBrewed:     { field: "licenseBrewed",    entity: "Products" },
-hasCiderWet:       { field: "hasCiderWet",      entity: "Products" }, // was hasCiderWET
+productAge:        { field: "productAge",       entity: "Submissions" },
+licenseBrewed:     { field: "licenseBrewed",    entity: "Submissions" },
+// hasCiderWet:       { field: "hasCiderWet",      entity: "Submissions" }, // was hasCiderWET
 
-productDescription:{ field: "productDescription",entity: "Products" },
+productDescription:{ field: "productDescription",entity: "Submissions" },
 
-volume:            { field: "volume",           entity: "Products" },
-volumeUoM:         { field: "volumeUoM",        entity: "Products" },
-alcoholvolume:     { field: "alcoholvolume",    entity: "Products" }, // was alcoholVolume
-stdDrinks:         { field: "stdDrinks",        entity: "Products" },
-containerType:     { field: "containerType",    entity: "Products" },
+volume:            { field: "volume",           entity: "Submissions" },
+volumeUoM:         { field: "volumeUoM",        entity: "Submissions" },
+alcoholvolume:     { field: "alcoholvolume",    entity: "Submissions" }, // was alcoholVolume
+stdDrinks:         { field: "stdDrinks",        entity: "Submissions" },
+containerType:     { field: "containerType",    entity: "Submissions" },
 
-orderUnit:         { field: "orderUnit",        entity: "Products" },
-netLUC:            { field: "netLUC",           entity: "Products" }, // moved from Submissions
-currency:          { field: "currency",         entity: "Products" },
+orderUnit:         { field: "orderUnit",        entity: "Submissions" },
+netLUC:            { field: "netLUC",           entity: "Submissions" }, // moved from Submissions
+currency:          { field: "currency",         entity: "Submissions" },
 
-dsdViability:      { field: "dsdViability",     entity: "Products" },
-supplierRefCode:   { field: "supplierRefCode",  entity: "Products" },
-goodsLocation:     { field: "goodsLocation",    entity: "Products" },
-maxShelfLife:      { field: "maxShelfLife",     entity: "Products" },
-isHazardous:       { field: "isHazardous",      entity: "Products" },
-isDangerous:       { field: "isDangerous",      entity: "Products" },
-packMaterialType:  { field: "packMaterialType", entity: "Products" },
-tiPalletConfig:    { field: "tiPalletConfig",   entity: "Products" },
-hiPalletConfig:    { field: "hiPalletConfig",   entity: "Products" },
+dsdViability:      { field: "dsdViability",     entity: "Submissions" },
+supplierRefCode:   { field: "supplierRefCode",  entity: "Submissions" },
+goodsLocation:     { field: "goodsLocation",    entity: "Submissions" },
+maxShelfLife:      { field: "maxShelfLife",     entity: "Submissions" },
+isHazardous:       { field: "isHazardous",      entity: "Submissions" },
+isDangerous:       { field: "isDangerous",      entity: "Submissions" },
+packMaterialType:  { field: "packMaterialType", entity: "Submissions" },
+tiPalletConfig:    { field: "tiPalletConfig",   entity: "Submissions" },
+hiPalletConfig:    { field: "hiPalletConfig",   entity: "Submissions" },
 
 // (Optional—present in your schema)
-cdsApplicable:     { field: "cdsApplicable",    entity: "Products" },
-cdsCostModel:      { field: "cdsCostModel",     entity: "Products" },
+cdsApplicable:     { field: "cdsApplicable",    entity: "Submissions" },
+cdsCostModel:      { field: "cdsCostModel",     entity: "Submissions" },
 
-// (Optional—promo meta in Products per your schema)
-promoDetails:      { field: "promoDetails",     entity: "Products" },
-promoFreq:         { field: "promoFreq",        entity: "Products" },
+// (Optional—promo meta in Submissions per your schema)
+promoDetails:      { field: "promoDetails",     entity: "Submissions" },
+promoFreq:         { field: "promoFreq",        entity: "Submissions" },
 
   // PackSizes  
   cdsCostModel: { field: "cdsCostModel", entity: "PackSizes" },
@@ -445,16 +445,16 @@ function compoundValidations(entityData) {
 }
 
 const validationSchema = {
-  Suppliers: {
-    supplierNumber: { requiredIf: d => !!d.supplierNumber, type: 'string', regex: /^[0-9]{10}$/, message: 'Supplier Number must be 10 digits' },
-    abn:            { requiredIf: d => !!d.abn,            type: 'string', regex: /^[0-9]{11}$/, message: 'ABN must be 11 digits' },
-    description:    { required: true, type: 'string', minLen: 2, maxLen: 200 }
-  },
-  Contacts: {
-    email:       { required: true, type: 'string', regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Invalid email' },
-    phoneNumber: { required: true, type: 'string', regex: /^[0-9+\-()\s]{7,15}$/, message: 'Phone must be up to 15 digits' },
-    countryCode: { required: true, type: 'string' }
-  },
+  // Suppliers: {
+  //   supplierNumber: { requiredIf: d => !!d.supplierNumber, type: 'string', regex: /^[0-9]{10}$/, message: 'Supplier Number must be 10 digits' },
+  //   abn:            { requiredIf: d => !!d.abn,            type: 'string', regex: /^[0-9]{11}$/, message: 'ABN must be 11 digits' },
+  //   description:    { required: true, type: 'string', minLen: 2, maxLen: 200 }
+  // },
+  // Contacts: {
+  //   email:       { required: true, type: 'string', regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Invalid email' },
+  //   phoneNumber: { required: true, type: 'string', regex: /^[0-9+\-()\s]{7,15}$/, message: 'Phone must be up to 15 digits' },
+  //   countryCode: { required: true, type: 'string' }
+  // },
   Submissions: {
     // submissionDescriptions: { required: true, type: 'string', maxLen: 200 }, // from submissionDescription
 
@@ -470,9 +470,9 @@ const validationSchema = {
     // fbe:                 { required: false, type: 'boolean' },
   },
 
-  Products: {
+  Submissions: {
   // licenseBrewed:    { required: false, type: 'string', inList: LISTS.licenseBrewed },
-  hasCiderWET:      { required: false, type: 'string', inList: LISTS.hasCiderWET },
+  // hasCiderWET:      { required: false, type: 'string', inList: LISTS.hasCiderWET },
   packMaterialType: { required: false, type: 'string', inList: LISTS.packMaterialType },
   category:         { required: true,  type: 'string', inList: LISTS.CategoryList },
   subCategory:      { required: true,  type: 'string', inList: LISTS.SubCategory },
@@ -697,7 +697,7 @@ export default cds.service.impl(async function () {
           Suppliers: {},
           Contacts: {},
           Submissions: {},
-          Products: {},
+          Submissions: {},
           PackSizes: {},
           CostDetails: {},
           Prices: [],
@@ -744,7 +744,7 @@ export default cds.service.impl(async function () {
         // IDs & relationships
         const supplierID   = uuidv4();
         const submissionID = uuidv4();
-        const productID    = uuidv4();
+        
         const contactID    = uuidv4();
         const packSizeID   = uuidv4();
 
@@ -761,14 +761,16 @@ export default cds.service.impl(async function () {
         entityData.Submissions.createdBy = ownerUserId;
 
         entityData.Submissions.supplierID       = supplierID;
-        entityData.Submissions.productID        = productID;
-        entityData.Products.productID           = productID;
+        // entityData.Submissions.productID        = productID;
+        // entityData.Submissions.productID           = productID;
         entityData.Contacts.contactID           = contactID;
         entityData.Contacts.supplierID          = supplierID;
         entityData.Contacts.submissionID        = submissionID;
-        entityData.PackSizes.packSizeID         = packSizeID;
-        entityData.PackSizes.submissionID       = submissionID;
-        entityData.CostDetails.submissionID     = submissionID;
+        
+entityData.PackSizes.submission_submissionID = submissionID;   // FK → Submissions
+entityData.CostDetails.submission_submissionID = submissionID; // FK → Submissions
+ entityData.CDSDetails.submission_submissionID = submissionID;  // FK → Submissions
+
         entityData.CDSDetails.submissionID      = submissionID;
 
         // Ensure rangingBannerID on Prices
@@ -778,8 +780,12 @@ export default cds.service.impl(async function () {
             // Expand one price row into multiple rows per banner ID
             entityData.Prices = bannerIDs.map(bid => ({
               ...entityData.Prices[0],
-              submissionID,
-              rangingBannerID: bid
+            
+ priceID: uuidv4(),                        // key (UUID)
+   submission_submissionID: submissionID,    // FK → Submissions
+   packSize_packSizeID: packSizeID,          // FK → PackSizes
+   rangingBannerID: bid 
+
             }));
           } else {
             const defaultBannerID =
@@ -808,7 +814,7 @@ export default cds.service.impl(async function () {
         let vErrors = []
           .concat(runEntityValidation(validationSchema, 'Suppliers',   entityData.Suppliers,   entityData, skippedFields))
           .concat(runEntityValidation(validationSchema, 'Contacts',    entityData.Contacts,    entityData, skippedFields))
-          .concat(runEntityValidation(validationSchema, 'Products',    entityData.Products,    entityData, skippedFields))
+          .concat(runEntityValidation(validationSchema, 'Submissions',    entityData.Submissions,    entityData, skippedFields))
           .concat(runEntityValidation(validationSchema, 'Submissions', entityData.Submissions, entityData, skippedFields))
           .concat(runEntityValidation(validationSchema, 'PackSizes',   entityData.PackSizes,   entityData, skippedFields))
           .concat(runEntityValidation(validationSchema, 'CDSDetails',  entityData.CDSDetails,  entityData, skippedFields))
@@ -851,7 +857,7 @@ export default cds.service.impl(async function () {
             const mappedFields = []
               .concat(Object.entries(entry.Suppliers).map(([f,v]) => ({ entity: 'Suppliers',   field: f, value: v })))
               .concat(Object.entries(entry.Contacts).map(([f,v]) => ({ entity: 'Contacts',    field: f, value: v })))
-              .concat(Object.entries(entry.Products).map(([f,v]) => ({ entity: 'Products',    field: f, value: v })))
+              .concat(Object.entries(entry.Submissions).map(([f,v]) => ({ entity: 'Submissions',    field: f, value: v })))
               .concat(Object.entries(entry.Submissions).map(([f,v]) => ({ entity: 'Submissions',field: f, value: v })))
               .concat(Object.entries(entry.PackSizes).map(([f,v]) => ({ entity: 'PackSizes',  field: f, value: v })))
               .concat(Object.entries(entry.CostDetails).map(([f,v]) => ({ entity: 'CostDetails',field: f, value: v })))
@@ -872,8 +878,6 @@ export default cds.service.impl(async function () {
             await txRow.run(INSERT.into('esp.productsubmission.Suppliers').entries(entry.Suppliers));
           if (Object.keys(entry.Contacts).length)
             await txRow.run(INSERT.into('esp.productsubmission.Contacts').entries(entry.Contacts));
-          if (Object.keys(entry.Products).length)
-            await txRow.run(INSERT.into('esp.productsubmission.Products').entries(entry.Products));
           if (Object.keys(entry.Submissions).length)
             await txRow.run(INSERT.into('esp.productsubmission.Submissions').entries(entry.Submissions));
           if (Object.keys(entry.PackSizes).length)
@@ -895,7 +899,7 @@ export default cds.service.impl(async function () {
           const mappedFields = []
             .concat(Object.entries(entry.Suppliers).map(([f,v]) => ({ entity: 'Suppliers',   field: f, value: v })))
             .concat(Object.entries(entry.Contacts).map(([f,v]) => ({ entity: 'Contacts',    field: f, value: v })))
-            .concat(Object.entries(entry.Products).map(([f,v]) => ({ entity: 'Products',    field: f, value: v })))
+            .concat(Object.entries(entry.Submissions).map(([f,v]) => ({ entity: 'Submissions',    field: f, value: v })))
             .concat(Object.entries(entry.Submissions).map(([f,v]) => ({ entity: 'Submissions',field: f, value: v })))
             .concat(Object.entries(entry.PackSizes).map(([f,v]) => ({ entity: 'PackSizes',  field: f, value: v })))
             .concat(Object.entries(entry.CostDetails).map(([f,v]) => ({ entity: 'CostDetails',field: f, value: v })))

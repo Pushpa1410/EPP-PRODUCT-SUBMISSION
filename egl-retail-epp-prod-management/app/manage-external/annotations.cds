@@ -596,12 +596,12 @@ annotate service.ProductSubmissions with {
     ValueList : {
       $Type          : 'Common.ValueListType',
       Label          : 'Status',
-      CollectionPath : 'ProductSubmissions',
+      CollectionPath : 'Statuses',
       Parameters     : [
         {
           $Type             : 'Common.ValueListParameterInOut',
           LocalDataProperty : Status,
-          ValueListProperty : 'Status'
+          ValueListProperty : 'status'
         }
       ]
     }
@@ -647,12 +647,12 @@ annotate service.ProductSubmissions with {
     ValueList : {
       $Type          : 'Common.ValueListType',
       Label          : 'Action Required',
-      CollectionPath : 'ProductSubmissions',
+      CollectionPath : 'SubmissionReason',
       Parameters     : [
         {
           $Type             : 'Common.ValueListParameterInOut',
           LocalDataProperty : ActionRequired,
-          ValueListProperty : 'ActionRequired'
+          ValueListProperty : 'submissionReason'
         }
       ]
     }
