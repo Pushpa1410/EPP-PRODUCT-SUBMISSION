@@ -1,12 +1,16 @@
 namespace esp.productsubmission;
+using { managed } from '@sap/cds/common';
 
-type Status : String(20) enum {
-  New        = 'New';
-  Submitted  = 'Submitted';
-  InReview   = 'InReview';
-  Approved   = 'Approved';
-  Rejected   = 'Rejected';
+// type Status : String(20) enum {
+//   New        = 'New';
+//   Submitted  = 'Submitted';
+//   InReview   = 'InReview';
+//   Approved   = 'Approved';
+//   Rejected   = 'Rejected';
   
+// }
+entity Statuses{
+    key status : String(30);  
 }
 
 entity Suppliers {
@@ -15,54 +19,54 @@ entity Suppliers {
         description    : String @mandatory;
         supplierNumber : Integer;
         subRange       : String;
+        //Currently not in use consider for future use
+        // contacts       : Composition of many Contacts
+        //                  on contacts.supplier = $self;
         // 1:N supplier to many contacts
-        contacts       : Composition of many Contacts
-                             on contacts.supplierID = supplierID;
+        // contacts       : Composition of many Contacts
+        //                      on contacts.supplierID = supplierID;
         // 1:1 supllier to one submission
         // submission     : Composition of many Submissions
         //                      on submission.supplierID = supplierID;
-        
-
-
- 
-
 }
 
 entity Contacts {
     key contactID    : UUID;
         //fk for supplier
-        supplierID   : UUID;
-        supplier     : Association to Suppliers
-                           on supplierID = supplier.supplierID;
+        // supplierID   : UUID;
+        // supplier     : Association to Suppliers
+        //                    on supplierID = supplier.supplierID;
         //fk for submission
-        submissionID : UUID;
-        submission   : Association to Submissions
-                           on submissionID = submission.submissionID;
-        countryCode  : String;
-        email        : String;
-        firstName    : String;
-        lastName     : String;
-        phoneNumber  : String;
+        // submissionID : UUID;
+        // submission   : Association to Submissions
+        //                    on submissionID = submission.submissionID;/
+        // supplier      : Association to Suppliers;
+        countryCode  : String @readonly;
+        email        : String @readonly;
+        firstName    : String(40) @readonly;
+        lastName     : String(40) @readonly;
+        phoneNumber  : String @readonly;
 }
 
-entity Submissions {
+entity Submissions:managed{
     key submissionID           : UUID;
         // 1:1 product
-        productID              : UUID;
-        product                : Composition of many Products
-                                     on productID = product.productID;
-        assignedTo             : String;
-        assignedWorkstream     : String;
+        // productID              : UUID;
+        // product                : Composition of many Products
+        //                              on productID = product.productID;
+        assignedTo             : String(255);
+        // assignedWorkstream     : String;
         //1:1 contact
-        contactID              : UUID;
-        contact                : Composition of many Contacts
-                                     on contactID = contact.contactID;
+        // contactID              : UUID;
+        // contact                : Composition of many Contacts
+        //                              on contactID = contact.contactID;
         // 1: 1 supplier
         supplierID             : String;
-        supplier               : Composition of many Suppliers
-                                     on supplierID = supplier.supplierID;
+         supplier         : Association to Suppliers;
+        // supplier               : Composition of many Suppliers
+        //                              on supplierID = supplier.supplierID;
         dateCreated            : Timestamp;
-        createdby              : String;
+       // createdby              : String;
         dateInfoProvided       : Timestamp;
         dateLive               : Timestamp;
         dateMadeSuccessful     : Timestamp;
@@ -70,15 +74,16 @@ entity Submissions {
         fbe                    : Boolean;
         hasConsideredStm       : Boolean;
         productDeleteStm       : String @mandatory;
-        rangingBanner          : String @mandatory;
-        sampleStatus           : String;
+        rangingBanner          : String @mandatory;//Code List
+        sampleStatus           : String;//code list
         stockAvailability      : Date @mandatory;
         submissionDescriptions : String(75) @mandatory;
-        submissionReason       : String;
+        submissionReason       : String;//Code  List
         subrange               : String;
         unitsStoreWeekBWS      : Integer;
         unitsStoreWeekDM       : Integer;
-        status               : Status;  
+        status                 : Association to Statuses; 
+
         // 1:n added
         costDetails            : Composition of many CostDetails
                                      on costDetails.submission = $self;
@@ -91,19 +96,14 @@ entity Submissions {
         submissionNotes        : Composition of many SubmissionNotes
                                      on submissionNotes.submission = $self;
       
-
-}
-
-entity Products {
-    key productID          : UUID;
         alcoholvolume      : Double;
-        category           : String @mandatory;
+        category           : String @mandatory;//Code List
         cdsApplicable      : Boolean;
-        cdsCostModel       : String;
-        containerType      : String  @mandatory;
+        cdsCostModel       : String;//Code List
+        containerType      : String  @mandatory;//Code List
         costQualifier      : Integer;
-        countryOrigin      : String @mandatory;
-        currency           : String @mandatory;
+        countryOrigin      : String @mandatory;//Code List
+        currency           : String @mandatory;//Code List
         dsdViability       : String @mandatory;
         goodsLocation      : String;
         hasCiderWet        : Boolean;
@@ -139,11 +139,12 @@ entity Products {
         wineVintage        : String @mandatory;
 }
 
-entity CostDetails {
+entity CostDetails:managed {
     key stateID              : UUID;
-    key submissionID         : UUID;
-        submission           : Association to Submissions
-                                   on submissionID = submission.submissionID;
+    //key submissionID         : UUID;
+     submission    : Association to Submissions not null;
+        // submission           : Association to Submissions
+        //                            on submissionID = submission.submissionID;
         costState            : String;
         deferredDeal         : Decimal;
         deferredDealPer      : Decimal;
@@ -159,11 +160,12 @@ entity CostDetails {
 
 }
 
-entity CDSDetails {
+entity CDSDetails:managed {
     key stateID          : UUID;
-    key submissionID     : UUID;
-        submission       : Association to Submissions
-                               on submissionID = submission.submissionID;
+     submission    : Association to Submissions not null;
+   // key submissionID     : UUID;
+        // submission       : Association to Submissions
+        //                        on submissionID = submission.submissionID;
         cdsActDsSupplied : Decimal;
         cdsActSalesOrg   : String;
         cdsRegNumber     : String;
@@ -171,11 +173,11 @@ entity CDSDetails {
         cdsState         : String;
 }
 
-entity PackSizes {
+entity PackSizes: managed{
     key packSizeID    : UUID;
-    key submissionID  : UUID;
-        submission    : Association to Submissions
-                            on submissionID = submission.submissionID;
+    // key submissionID  : UUID;
+        submission    : Association to Submissions not null;
+                           
         gtin          : String;
         hasGtin       : Boolean;
         height        : Integer  @mandatory;
@@ -188,11 +190,12 @@ entity PackSizes {
                             on prices.packSize = $self;
 }
 
-entity Prices {
-    key packSizeID      : UUID;
+entity Prices:managed {
+    key priceID      : UUID;
     key rangingBannerID : UUID;
-        packSize        : Association to PackSizes
-                              on packSizeID = packSize.packSizeID;
+      submission    : Association to Submissions not null;
+        packSize        : Association to PackSizes not null;
+                            //   on packSizeID = packSize.packSizeID;
         hasPromoFunding : Boolean;
         proposedPromo   : Decimal(10, 2);
         proposedMargin  : Decimal(5, 2);
@@ -200,19 +203,21 @@ entity Prices {
         promoFreq       : String(40);
 }
 
-entity Attachments {
+entity Attachments:managed {
     key attachmentID : UUID;
-    key submissionID : UUID;
-        submission   : Association to Submissions
-                           on submissionID = submission.submissionID;
+    //key submissionID : UUID;
+     submission    : Association to Submissions not null;
+        // submission   : Association to Submissions
+        //                    on submissionID = submission.submissionID;
         attachment   : LargeString;
 }
 
-entity SubmissionNotes {
+entity SubmissionNotes:managed {
     key noteID       : UUID;
-    key submissionID : UUID;
-        submission   : Association to Submissions
-                           on submissionID = submission.submissionID;
+     submission    : Association to Submissions not null;
+    //key submissionID : UUID;
+        // submission   : Association to Submissions
+        //                    on submissionID = submission.submissionID;
         type         : String enum {
             external;
             internal;
