@@ -933,14 +933,18 @@ annotate service.Submissions @(
         {
             $Type : 'UI.DataField',
             Value : category,
+            Label : 'Category'
         },
         {
             $Type : 'UI.DataField',
             Value : subCategory,
+            Label : 'Sub Category'
+
         },
         {
             $Type : 'UI.DataField',
             Value : status,
+            Label : 'Status'
         },
         {
             $Type : 'UI.DataField',
@@ -1066,7 +1070,7 @@ annotate service.Submissions with {
     ValueList : {
       $Type          : 'Common.ValueListType',
       Label          : 'Status',
-      CollectionPath : 'Stauses',
+      CollectionPath : 'Statuses',
       Parameters     : [
         {
           $Type             : 'Common.ValueListParameterInOut',
@@ -1150,8 +1154,20 @@ annotate service.Submissions with {
 annotate service.Submissions with {
     submissionID @(
         Common.Label : 'Submission ID',
+        );
+        category @(
+        Common.Label : 'Category',
+        );
+         subCategory@(
+        Common.Label : 'Sub Category',
+        );
+         status @(
+        Common.Label : 'Status',
         )
 };
+
+
+/* .....Duplicate values.....
 
 annotate service.Submissions with {
     category @(
@@ -1213,6 +1229,8 @@ annotate service.Submissions with {
         Common.ValueListWithFixedValues : true,
     )
 };
+
+......*/
 
 annotate service.Submissions with {
     dateCreated @(

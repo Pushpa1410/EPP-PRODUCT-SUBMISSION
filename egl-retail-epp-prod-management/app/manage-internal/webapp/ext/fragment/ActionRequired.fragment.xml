@@ -5,9 +5,9 @@
             selectedKey="{path: 'filterValues>', type: 'sap.fe.macros.filter.type.Value', formatOptions: { operator: 'esp.productsubmission.manageinternal.ext.fragment.ActionRequired.filterItems' }}"
         >
             <items>
-                <core:Item id="_IDGenItem1" key="0" text="Item1"/>
+                <!-- <core:Item id="_IDGenItem1" key="0" text="Item1"/>
                 <core:Item id="_IDGenItem2" key="1" text="Item2"/>
-                <core:Item id="_IDGenItem3" key="2" text="Item3"/>
+                <core:Item id="_IDGenItem3" key="2" text="Item3"/> -->
             </items>
         </ComboBox>
 </core:FragmentDefinition>
