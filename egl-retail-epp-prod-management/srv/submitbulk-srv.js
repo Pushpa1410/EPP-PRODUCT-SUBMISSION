@@ -781,7 +781,7 @@ entityData.CostDetails.submission_submissionID = submissionID; // FK → Submiss
             entityData.Prices = bannerIDs.map(bid => ({
               ...entityData.Prices[0],
             
- priceID: uuidv4(),                        // key (UUID)
+//  priceID: uuidv4(),                        // key (UUID)
    submission_submissionID: submissionID,    // FK → Submissions
    packSize_packSizeID: packSizeID,          // FK → PackSizes
    rangingBannerID: bid 
