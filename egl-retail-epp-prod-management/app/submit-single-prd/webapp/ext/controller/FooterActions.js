@@ -74,60 +74,15 @@ sap.ui.define([
       }
 
     },
-    //     onPressNext: function () {
-    //       debugger;
-    //       var oFooter = sap.ui.require("esp/productsubmission/submitsingleprd/ext/controller/FooterActions");
-
-
-    //       // var that = this;
-    //       var oView = this._view || (typeof this.getView === "function" && this.getView());
-    //       const oCtx = oView.getBindingContext();            // root OP context (Submissions)
-    //       const oModel = oCtx?.getModel();
-    //       const sEntityPath = oCtx?.getPath();               // e.g., /Submissions(guid'...')
-    //       const oMM = sap.ui.getCore().getMessageManager();
-    //       var oOP = this._view.getAggregation('content')[0];
-    //       var oAnchorBar = oOP.getAggregation("_anchorBar");
-    //       if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
-    //       var aSections = (oOP.getSections && oOP.getSections()) || [];
-    //       var sCurrentKey = oAnchorBar.getSelectedKey();
-    // var oBinding = oView.getController().currentBinding;
-    // var oBoundContext = oBinding.getBoundContext();
-    // var sPath = oBinding.getPath();
-    // var oModels = oBinding.getModel();
-    // var oContextBinding = oModels.bindContext(sPath+"/supplier");
-    // //oContextBinding.setProperty(sPath + "/productDescription", "siyad")
-
-    //       //***************validation code for each tab 
-    //       //**Product Details Tab Validation */
-    //       if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
-    //         const sValue1 = oCtx.getProperty("product.productDescription"); 
-    //         if (!sValue1 || String(sValue1).trim() === "") {
-    //           oMM.addMessages(new Message({
-    //             message: "What is the Name of your product?”.",
-    //             type: sap.ui.core.MessageType.Error,
-    //             target: `${sPath}/product/product.productDescription`, // service property path
-    //             processor: oModel
-    //           }));
-
-    //         }
-
-    //         else {
-    //           oFooter.onPressNavigateTONext(this);
-    //         }
-    //       } else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection") {
-    //         oFooter.onPressNavigateTONext(this);
-    //       }
-    //       else { oFooter.onPressNavigateTONext(this); }
-    //     }, 
-
+   
     onPressNext: async function () {
-      debugger;
+      
       var oFooter = sap.ui.require("esp/productsubmission/submitsingleprd/ext/controller/FooterActions");
 
 
       // var that = this;
       var oView = this._view || (typeof this.getView === "function" && this.getView());
-      const oCtx = oView.getBindingContext();            // root OP context (Submissions)
+      const oCtx = oView.getBindingContext();   
       const oModel = oCtx?.getModel();
       const sEntityPath = oCtx?.getPath();               // e.g., /Submissions(guid'...')
       const oMM = sap.ui.getCore().getMessageManager();
@@ -139,354 +94,307 @@ sap.ui.define([
       var oBinding = oView.getController().currentBinding;
       var sPath = oBinding.getPath();
       var oModels = oBinding.getModel();
-      var oContextBindingSupplier = oModels.bindContext(sPath + "/supplier?$select=IsActiveEntity,description,supplierID");
-      var oContextBindingProduct = oModels.bindContext(sPath + "/product?$select=IsActiveEntity,productDescription,category");
+
 
       //***************validation code for each tab*****************
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection") {
+        const supplierID = oCtx.getProperty("supplierID");
+        if (!supplierID || String(supplierID).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the name of your business?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/supplierID`,
+            processor: oModel
+          }));
+        } else {
+          oFooter.onPressNavigateTONext(this);
+        }
 
-     if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
-            const sValue1 = oCtx.getProperty("productDescription"); 
-            const sValue2 = oCtx.getProperty("category"); 
-            const sValue3 = oCtx.getProperty("subCategory");
-            
-             const sValue4 = oCtx.getProperty("productBrand"); 
-            const sValue5 = oCtx.getProperty("countryOrigin"); 
-            const sValue6 = oCtx.getProperty("stateOrigin"); 
-             const sValue7 = oCtx.getProperty("wineVarietal"); 
-            const sValue8 = oCtx.getProperty("wineRegion"); 
-            const sValue9 = oCtx.getProperty("wineSubRegion"); 
-             const sValue10 = oCtx.getProperty("wineVintage"); 
-            const sValue11 = oCtx.getProperty("segment"); 
-           
+      }
 
-            if (!sValue1 || String(sValue1).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is the Name of your product?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/productDescription`, // service property path
-                processor: oModel
-              }));
+      else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
+        const sValue1 = oCtx.getProperty("productDescription");
+        const sValue2 = oCtx.getProperty("category");
+        const sValue3 = oCtx.getProperty("subCategory");
 
-            }           
-            else if (!sValue2 || String(sValue2).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is the Category of your product?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/category`, // service property path
-                processor: oModel
-              }));
-            }
-             else if (!sValue3 || String(sValue3).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is the Sub Category of your product?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/subCategory`, // service property path
-                processor: oModel
-              }));
-            }
+        const sValue4 = oCtx.getProperty("productBrand");
+        const sValue5 = oCtx.getProperty("countryOrigin");
+        const sValue6 = oCtx.getProperty("stateOrigin");
+        const sValue7 = oCtx.getProperty("wineVarietal");
+        const sValue8 = oCtx.getProperty("wineRegion");
+        const sValue9 = oCtx.getProperty("wineSubRegion");
+        const sValue10 = oCtx.getProperty("wineVintage");
+        const sValue11 = oCtx.getProperty("segment");
 
 
-             else if (!sValue4 || String(sValue4).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is the Brand of your product?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/productBrand`, // service property path
-                processor: oModel
-              }));
-            } else if (!sValue5 || String(sValue5).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "In which Country is your product produced?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/countryOrigin`, // service property path
-                processor: oModel
-              }));
-            } else if (!sValue6 || String(sValue6).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "In which State is your product produced?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/stateOrigin`, // service property path
-                processor: oModel
-              }));
-            } else if (!sValue7 || String(sValue7).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is your product’s predominant wine varietal classification?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/wineVarietal`, // service property path
-                processor: oModel
-              }));
-            }else if (!sValue8 || String(sValue8).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is your product’s wine region classification?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/wineRegion`, // service property path
-                processor: oModel
-              }));
-            } else if (!sValue9 || String(sValue9).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is your product’s wine sub-region classification?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/wineSubRegion`, // service property path
-                processor: oModel
-              }));
-            } else if (!sValue10 || String(sValue10).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "Does your product have a vintage?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/wineVintage`, // service property path
-                processor: oModel
-              }));
-            } else if (!sValue11 || String(sValue11).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is the Segment of your product?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/segment`, // service property path
-                processor: oModel
-              }));
-            }
+        if (!sValue1 || String(sValue1).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the Name of your product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/productDescription`,
+            processor: oModel
+          }));
 
-            else {
-              oFooter.onPressNavigateTONext(this);
-            }
-          }else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection") {
-              const volume = oCtx.getProperty("volume"); 
-                 const volumeUoM = oCtx.getProperty("volumeUoM"); 
-                    const containerType = oCtx.getProperty("containerType"); 
-               if (!volume || String(volume).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is the Volume of your product’s lowest sellable unit?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/volume`, // service property path
-                processor: oModel
-              }));
-
-            }  else   if (!volumeUoM || String(volumeUoM).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What Unit is your product’s volume measured in?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/volumeUoM`, // service property path
-                processor: oModel
-              }));
-
-            }  else   if (!containerType || String(containerType).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What type of Container does your product come in?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/containerType`, // service property path
-                processor: oModel
-              }));
-
-            }  
-             else{
-               oFooter.onPressNavigateTONext(this);
-          }
-          }else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail") {
-               const orderUnit = oCtx.getProperty("orderUnit"); 
-               const netLUC= oCtx.getProperty("netLUC"); 
-                const currency = oCtx.getProperty("currency"); 
-               const rangingBanner= oCtx.getProperty("rangingBanner"); 
-              if (!orderUnit || String(orderUnit).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "How many units are in the Carton/Case we order from you?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/orderUnit`, // service property path
-                processor: oModel
-              }));
-
-            }  else  if (!rangingBanner || String(rangingBanner).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "Which businesses are you seeking ranging?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/rangingBanner`, // service property path
-                processor: oModel
-              }));
-
-            }  else  if (!currency || String(currency).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is the currency used for Net Landed Unit Cost (NLUC)?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/currency`, // service property path
-                processor: oModel
-              }));
-
-            }  else  if (!netLUC || String(netLUC).trim() === "") {
-              oMM.addMessages(new Message({
-                message: "What is the Net Landed Unit Cost (NLUC) of your product?”.",
-                type: sap.ui.core.MessageType.Error,
-                target: `${sPath}/netLUC`, // service property path
-                processor: oModel
-              }));
-
-            }  
-             else {
-              oFooter.onPressNavigateTONext(this);
-            }
-          }
-
-          else{
-               oFooter.onPressNavigateTONext(this);
-          }
+        }
+        else if (!sValue2 || String(sValue2).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the Category of your product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/category`,
+            processor: oModel
+          }));
+        }
+        else if (!sValue3 || String(sValue3).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the Sub Category of your product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/subCategory`,
+            processor: oModel
+          }));
+        }
 
 
+        else if (!sValue4 || String(sValue4).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the Brand of your product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/productBrand`,
+            processor: oModel
+          }));
+        } else if (!sValue5 || String(sValue5).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "In which Country is your product produced?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/countryOrigin`,
+            processor: oModel
+          }));
+        } else if (!sValue6 || String(sValue6).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "In which State is your product produced?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/stateOrigin`,
+            processor: oModel
+          }));
+        } else if (!sValue7 || String(sValue7).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is your product’s predominant wine varietal classification?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/wineVarietal`,
+            processor: oModel
+          }));
+        } else if (!sValue8 || String(sValue8).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is your product’s wine region classification?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/wineRegion`,
+            processor: oModel
+          }));
+        } else if (!sValue9 || String(sValue9).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is your product’s wine sub-region classification?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/wineSubRegion`,
+            processor: oModel
+          }));
+        } else if (!sValue10 || String(sValue10).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "Does your product have a vintage?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/wineVintage`,
+            processor: oModel
+          }));
+        } else if (!sValue11 || String(sValue11).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the Segment of your product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/segment`,
+            processor: oModel
+          }));
+        }
+
+        else {
+          oFooter.onPressNavigateTONext(this);
+        }
+      } else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection") {
+        const volume = oCtx.getProperty("volume");
+        const volumeUoM = oCtx.getProperty("volumeUoM");
+        const containerType = oCtx.getProperty("containerType");
+        if (!volume || String(volume).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the Volume of your product’s lowest sellable unit?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/volume`,
+            processor: oModel
+          }));
+
+        } else if (!volumeUoM || String(volumeUoM).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What Unit is your product’s volume measured in?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/volumeUoM`,
+            processor: oModel
+          }));
+
+        } else if (!containerType || String(containerType).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What type of Container does your product come in?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/containerType`,
+            processor: oModel
+          }));
+
+        }
+        else {
+          oFooter.onPressNavigateTONext(this);
+        }
+      } else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail") {
+        const orderUnit = oCtx.getProperty("orderUnit");
+        const netLUC = oCtx.getProperty("netLUC");
+        const currency = oCtx.getProperty("currency");
+        const rangingBanner = oCtx.getProperty("rangingBanner");
+        if (!orderUnit || String(orderUnit).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "How many units are in the Carton/Case we order from you?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/orderUnit`,
+            processor: oModel
+          }));
+
+        } else if (!rangingBanner || String(rangingBanner).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "Which businesses are you seeking ranging?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/rangingBanner`,
+            processor: oModel
+          }));
+
+        } else if (!currency || String(currency).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the currency used for Net Landed Unit Cost (NLUC)?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/currency`,
+            processor: oModel
+          }));
+
+        } else if (!netLUC || String(netLUC).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the Net Landed Unit Cost (NLUC) of your product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/netLUC`,
+            processor: oModel
+          }));
+
+        }
+        else {
+          oFooter.onPressNavigateTONext(this);
+        }
+      }
+      else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics") {
+        const orderUnit = oCtx.getProperty("orderUnit");
+        const submissionReason = oCtx.getProperty("submissionReason");
+        const stockAvailability = oCtx.getProperty("stockAvailability");
+        const productDeleteStm = oCtx.getProperty("productDeleteStm");
+        const dsdViability = oCtx.getProperty("dsdViability");
+
+
+        if (!orderUnit || String(orderUnit).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is your proposed Units Per Store Per Week?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/orderUnit`,
+            processor: oModel
+          }));
+        } else if (!submissionReason || String(submissionReason).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/submissionReason`,
+            processor: oModel
+          }));
+        }
+        else if (!stockAvailability || String(stockAvailability).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "When will this product be available for stock delivery within Endeavour?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/stockAvailability`,
+            processor: oModel
+          }));
+        }
+        else if (!dsdViability || String(dsdViability).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "Do you have capability to provide Direct to Store Delivery (DSD) or Fulfilled by Endeavour Direct (fbe) for your product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/dsdViability`,
+            processor: oModel
+          }));
+        }
+        else if (!productDeleteStm || String(productDeleteStm).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the suggested product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/productDeleteStm`,
+            processor: oModel
+          }));
+        }
+        else {
+          oFooter.onPressNavigateTONext(this);
+        }
+      }
+      else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail") {
+        const maxShelfLife = oCtx.getProperty("maxShelfLife");
+        const isHazardous = oCtx.getProperty("isHazardous");
+        const packMaterialType = oCtx.getProperty("packMaterialType");
+        const tiPalletConfig = oCtx.getProperty("tiPalletConfig");
+        const hiPalletConfig = oCtx.getProperty("hiPalletConfig");
+        if (!maxShelfLife || String(maxShelfLife).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the maximum shelf life of your product in days?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/maxShelfLife`,
+            processor: oModel
+          }));
+        } else if (!isHazardous || String(isHazardous).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "Is your submission considered as a hazardous or Dangerous goods?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/isHazardous`,
+            processor: oModel
+          }));
+        } else if (!hiPalletConfig || String(hiPalletConfig).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the number of layers of Cartons/Cases of a pallet(HI)",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/hiPalletConfig`,
+            processor: oModel
+          }));
+        }
+        else if (!packMaterialType || String(packMaterialType).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What material does your product''s lowest sellable unit come in?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/packMaterialType`,
+            processor: oModel
+          }));
+        } else if (!tiPalletConfig || String(tiPalletConfig).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the number of cartons/cases on a layer of a pallet(TI)?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/tiPalletConfig`,
+            processor: oModel
+          }));
+        }
+        else {
+          oFooter.onPressNavigateTONext(this);
+        }
+      }
+      else {
+        oFooter.onPressNavigateTONext(this);
+      }
 
 
 
-      //** Tab--2 Product Details***********/
-      // if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
-      //   oMM.removeAllMessages();
-      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductDetails::FormElement::DataField::product::productDescription::MultiValueField::_mvf").getAggregation("items").length == 0) {
-      //     oMM.addMessages(new Message({
-      //       message: "Please provide some details about your product",
-      //       type: sap.ui.core.MessageType.Error,
-      //       target: `${sPath}/product/productDescription`, // service property path
-      //       processor: oModel
-      //     }
-      //     ));
-      //   } else if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductDetails::FormElement::DataField::product::category::MultiValueField::_mvf").getAggregation("items").length == 0) {
-      //     oMM.addMessages(new Message({
-      //       message: "What is the Category of your product",
-      //       type: sap.ui.core.MessageType.Error,
-      //       target: `${sPath}/product/category`, // service property path
-      //       processor: oModel
-      //     }
-      //     ));
-      //   }
-      //   else {
-      //     oMM.removeAllMessages();
-      //     oFooter.onPressNavigateTONext(this);
-
-      //   }
-
-      //   // oContextBindingProduct.requestObject().then(function (data) {
-      //   //   if (data.value.length==0) {
-      //   //     oMM.addMessages(new Message({
-      //   //       message: "Please provide some details about your product",
-      //   //       type: sap.ui.core.MessageType.Error,
-      //   //       target: `${sPath}/product/productDescription`, // service property path
-      //   //       processor: oModel
-      //   //     }
-      //   //     ));
-      //   //   }
-      //   //   else {
-      //   //     oFooter.onPressNavigateTONext(this);
-      //   //   }
-      //   // })
-
-      // }
-      // //************ Tab--1 Supplier Tab   ***************/
-      // else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::SupplierSection") {
-      //   oMM.removeAllMessages();
-      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::SupplierDetails::FormElement::DataField::supplier::description::MultiValueField::_mvf").getAggregation("items").length == 0) {
-
-      //     oMM.addMessages(new Message({
-      //       message: "What is the Name of your business?”.",
-      //       type: sap.ui.core.MessageType.Error,
-      //       target: `${sPath}/supplier/description`,
-      //       processor: oModel
-      //     }
-      //     ));
-      //   } else {
-      //     oMM.removeAllMessages();
-      //     oFooter.onPressNavigateTONext(this);
-      //   }
-      //   //   oContextBindingSupplier.requestObject().then(function (data) {
-      //   //   if (data.value.length==0) {
-      //   //     oMM.addMessages(new Message({
-      //   //       message: "What is the Name of your business?”.",
-      //   //       type: sap.ui.core.MessageType.Error,
-      //   //       target: `${sPath}/supplier/description`, 
-      //   //       processor: oModel
-      //   //     }
-      //   //     ));
-
-      //   //   }else{oFooter.onPressNavigateTONext(this); }
-      //   // })
-      // }
-      // else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection") {
-      //   oMM.removeAllMessages();
-      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::volume::MultiValueField::_mvf").getAggregation("items").length == 0) {
-
-      //     oMM.addMessages(new Message({
-      //       message: "What is the Volume of your product’s lowest sellable unit”.",
-      //       type: sap.ui.core.MessageType.Error,
-      //       target: `${sPath}/product/volume`,
-      //       processor: oModel
-      //     }
-      //     ));
-      //   }
-      //   else if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::volumeUoM::MultiValueField::_mvf").getAggregation("items").length == 0) {
-
-      //     oMM.addMessages(new Message({
-      //       message: "What Unit is your product’s volume measured in?”.",
-      //       type: sap.ui.core.MessageType.Error,
-      //       target: `${sPath}/product/volumeUoM`,
-      //       processor: oModel
-      //     }
-      //     ));
-      //   } else if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::alcoholvolume::MultiValueField::_mvf").getAggregation("items").length == 0) {
-
-      //     oMM.addMessages(new Message({
-      //       message: "What is the Alcohol by Volume (ABV) Percentage of your product?”.",
-      //       type: sap.ui.core.MessageType.Error,
-      //       target: `${sPath}/product/alcoholvolume`,
-      //       processor: oModel
-      //     }
-      //     ));
-      //   }
-      //   else {
-      //     oMM.removeAllMessages();
-      //     oFooter.onPressNavigateTONext(this);
-      //   }
-      // }
-      // else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail") {
-      //   oMM.removeAllMessages();
-      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::pricingPromoDetail::FormElement::DataField::product::orderUnit::MultiValueField::_mvf").getAggregation("items").length == 0) {
-
-      //     oMM.addMessages(new Message({
-      //       message: "How many units are in the Carton/Case we order from you?",
-      //       type: sap.ui.core.MessageType.Error,
-      //       target: `${sPath}/product/orderUnit`,
-      //       processor: oModel
-      //     }
-      //     ));
-      //   } else if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::pricingPromoDetail::FormElement::DataField::product::netLUC::MultiValueField::_mvf").getAggregation("items").length == 0) {
-
-      //     oMM.addMessages(new Message({
-      //       message: "What is the Net Landed Unit Cost (NLUC) of your product?",
-      //       type: sap.ui.core.MessageType.Error,
-      //       target: `${sPath}/product/netLUC`,
-      //       processor: oModel
-      //     }
-      //     ));
-      //   } else {
-      //     oMM.removeAllMessages();
-      //     oFooter.onPressNavigateTONext(this);
-      //   }
-      // }
-      // else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics") {
-      //   oMM.removeAllMessages();
-      //   if (sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FormContainer::FieldGroup::ProductSpecs::FormElement::DataField::product::alcoholvolume::MultiValueField::_mvf").getAggregation("items").length == 0) {
-
-      //     oMM.addMessages(new Message({
-      //       message: "What is the Alcohol by Volume (ABV) Percentage of your product?”.",
-      //       type: sap.ui.core.MessageType.Error,
-      //       target: `${sPath}/product/alcoholvolume`,
-      //       processor: oModel
-      //     }
-      //     ));
-      //   }
-      //   else {
-      //     oMM.removeAllMessages();
-      //     oFooter.onPressNavigateTONext(this);
-      //   }
-      // }
-
-      // else {
-       // oMM.removeAllMessages();
-      //  oFooter.onPressNavigateTONext(this);
-     // }
     },
     onPressNavigateTONext: function (oController) {
-      debugger;
       var that = oController;
       var oView = that._view || (typeof that.getView === "function" && that.getView());
       var oOP = oView.getAggregation('content')[0];
@@ -591,7 +499,6 @@ sap.ui.define([
     },
 
     _navigateToNextSection: function () {
-      debugger;
       var oOP = this._view.getAggregation('content')[0];
       var oAnchorBar = oOP.getAggregation("_anchorBar");
       if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
@@ -695,7 +602,6 @@ sap.ui.define([
 
     productCancel: function (oEvent) {
       sap.m.MessageToast.show("Cancelled.");
-      debugger;
       var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
       var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
       if (oNextButton) { oNextButton.setVisible(true); }
@@ -906,132 +812,8 @@ sap.ui.define([
     },
 
 
-    // async _saveDocument(skipBindingToView) {
-    //   debugger;
-    //   const oView = this.getView();
-    //   const context = oView.getBindingContext();
-    //   const model = oView.getModel("ui");
-    //   const awaitCreateDocuments = []; // was: Promise<void | ODataListBinding>[] in TS
-
-    //   // indicates if we are creating a new row in the OP
-    //   let executeSideEffectsOnError = false;
-
-    //   // Lock UI during save
-    //   if (typeof BusyLocker?.lock === "function") {
-    //     BusyLocker.lock(model);
-    //   }
-
-    //   try {
-    //     // Collaboration discard dialog flow
-    //     if (this.collaborativeDraft && this.collaborativeDraft.isCollaborationEnabled && this.collaborativeDraft.isCollaborationEnabled()) {
-    //       try {
-    //         const dialogAction = await new CollaborationDiscard(oView, true).getUserAction();
-
-    //         // We cancel the action
-    //         if (dialogAction === "cancel") {
-    //           return;
-    //         }
-
-    //         // We keep the draft and leave for LR
-    //         if (dialogAction === "keepDraft") {
-    //           if (this.collaborativeDraft.disconnect) {
-    //             this.collaborativeDraft.disconnect();
-    //           }
-    //           if (this._routing && this._routing.navigateBackFromContext) {
-    //             await this._routing.navigateBackFromContext(context);
-    //           }
-    //           return;
-    //         }
-    //       } catch (err) {
-    //         // sap/base/Log
-    //         if (typeof Log?.error === "function") {
-    //           Log.error(`Something went wrong with collaboration discard: ${err}`);
-    //         }
-    //       }
-    //     }
-
-    //     // Ensure previous edit tasks completed
-    //     if (this.editFlow && this.editFlow.syncTask) {
-    //       await this.editFlow.syncTask();
-    //     }
-
-    //     // Handle creation rows in tables (create nested documents before main save)
-    //     const tables = (typeof this._findTables === "function" ? this._findTables() : []) || [];
-    //     tables.forEach((table) => {
-    //       if (!table) return;
-
-    //       const creationRow = table.getCreationRow && table.getCreationRow();
-    //       const tableBinding = this._getTableBinding && this._getTableBinding(table);
-
-    //       // Read the creation row context object safely
-    //       const creationCtx = creationRow && creationRow.getBindingContext && creationRow.getBindingContext();
-    //       const creationObj = creationCtx && creationCtx.getObject && creationCtx.getObject();
-    //       const contextKeys = Object.keys(creationObj || {});
-
-    //       // If there are user-entered keys (not UI5 technical ones), we trigger create
-    //       const hasBusinessKeys = contextKeys.some((key) => !String(key).startsWith("@$ui5."));
-    //       if (hasBusinessKeys && this.editFlow && this.editFlow.createDocument) {
-    //         executeSideEffectsOnError = true;
-
-    //         const creationMode = table.data && table.data("creationMode");
-    //         const createAtEndFlag = table.data && table.data("createAtEnd");
-    //         const createAtEnd = String(createAtEndFlag) === "true";
-
-    //         awaitCreateDocuments.push(
-    //           this.editFlow
-    //             .createDocument(tableBinding, {
-    //               creationMode: creationMode,
-    //               creationRow: creationRow,
-    //               createAtEnd: createAtEnd,
-    //               // When saving, we skip side effects to avoid batch redundancy
-    //               skipSideEffects: true
-    //             })
-    //             .then(() => tableBinding)
-    //         );
-    //       }
-    //     });
-
-    //     // Detect if the save was triggered by the standard FE Save command
-    //     const isStandardSave =
-    //       skipBindingToView &&
-    //       typeof skipBindingToView === "object" &&
-    //       typeof skipBindingToView.getSource === "function" &&
-    //       skipBindingToView.getSource() &&
-    //       typeof skipBindingToView.getSource().getCommand === "function" &&
-    //       skipBindingToView.getSource().getCommand() === "Save";
-
-    //     // Wait for all child creates (if any) and collect bindings
-    //     const bindings = await Promise.all(awaitCreateDocuments);
-
-    //     // Main save through editFlow
-    //     try {
-    //       await this.editFlow.saveDocument(context, {
-    //         bExecuteSideEffectsOnError: executeSideEffectsOnError,
-    //         bindings: bindings,               // ODataListBinding[] in TS; plain array in JS
-    //         mergePatchDraft: this.mergePatchDraft,
-    //         skipBindingToView: skipBindingToView,
-    //         isStandardSave: isStandardSave
-    //       });
-    //     } catch (error) {
-    //       // Show message popover unless recommendation dialog allowed continuing
-    //       if (error !== RecommendationDialogDecision?.Continue) {
-    //         if (typeof this._showMessagePopover === "function") {
-    //           this._showMessagePopover(error);
-    //         }
-    //       }
-    //       // Bubble up so dataloss popup logic can decide follow-up action
-    //       throw error;
-    //     }
-    //   } finally {
-    //     // Always unlock UI
-    //     if (typeof BusyLocker?.isLocked === "function" && BusyLocker.isLocked(model) && typeof BusyLocker.unlock === "function") {
-    //       BusyLocker.unlock(model);
-    //     }
-    //   }
-    // },
-
     onPressSave: function () {
-      debugger;
+
       //   this.base.getView().getController()._saveDocument();
       this._controller._saveDocument();
     },

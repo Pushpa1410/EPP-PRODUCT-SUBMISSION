@@ -173,8 +173,8 @@ annotate SubmitSinglesrv.Submissions @(
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'What is the name of your business',               
-                Value: supplier.description
+                Label: 'What is the name of your business?',               
+                Value: supplierID
             },
             {
                 $Type: 'UI.DataField',
@@ -364,7 +364,7 @@ annotate SubmitSinglesrv.Submissions @(
             },
                      {
                 $Type : 'UI.DataField',
-                Value : prices.hasPromoFunding,
+                 Value : packSizes.prices.hasPromoFunding,
                 Label : 'Would you be willing to provide promotional funding support?',
             },
             {
@@ -384,9 +384,9 @@ annotate SubmitSinglesrv.Submissions @(
             },
             {
                 $Type : 'UI.DataField',
-                Value : packSizes.prices.promoFreq,
-                Label : 'What is your proposed promotional frequency?',
-            },
+                Value : promoFreq,
+                Label : 'What is your proposed promotional frequency?'
+            }
 
         ]
     },
@@ -421,7 +421,7 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Do you have a potential deletion in your current portfolio of products ranged to Endeavour Group to facilitate speed to market launch of your new product?',
-                Value: productDeleteStm
+                Value: hasConsideredStm
             },
             {
                 $Type: 'UI.DataField',
@@ -449,8 +449,8 @@ annotate SubmitSinglesrv.Submissions @(
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'What is the name of your business',               
-                Value: supplier.description
+                Label: 'What is the name of your business?',               
+                Value: 'supplierdescription'
             },
             {
                 $Type: 'UI.DataField',
@@ -662,7 +662,7 @@ annotate SubmitSinglesrv.Submissions @(
     },
     UI.FieldGroup #rangingLogisticsReview  : {
         $Type: 'UI.FieldGroupType',
-        Data : [
+         Data : [
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your proposed Units Per Store Per Week?',
@@ -671,7 +671,7 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?',
-                Value: rangingBanner
+                Value: submissionReason
             },
             {
                 $Type: 'UI.DataField',
@@ -691,13 +691,14 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Do you have a potential deletion in your current portfolio of products ranged to Endeavour Group to facilitate speed to market launch of your new product?',
-                Value: productDeleteStm
+                Value: hasConsideredStm
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the suggested product?',
-                Value: submissionReason
-            }
+                Value: productDeleteStm
+            },
+           
 
         ]
     }
@@ -996,9 +997,9 @@ annotate SubmitSinglesrv.PackSizes with @(
     UI.LineItem #DanMurphysPricingTable        :
      [
         {
-            $Type: 'UI.DataField',
-            Value: productDescription,
-            Label: 'Product Type',
+            $Type : 'UI.DataField',
+            Value : submission.productType,
+            Label : 'productType',
         },
         {
             $Type: 'UI.DataField',
@@ -1009,7 +1010,7 @@ annotate SubmitSinglesrv.PackSizes with @(
             $Type: 'UI.DataField',
             Value: prices.packSize.prices.proposedMargin,
             Label: 'Proposed Margin At average Shelf Price',
-        },
+        },        
         {
             $Type: 'UI.DataField',
             Value: prices.packSize.prices.proposedPromo,
@@ -1018,10 +1019,10 @@ annotate SubmitSinglesrv.PackSizes with @(
     ],
     UI.LineItem #BWSPricingTable               :
      [
-        {
-            $Type: 'UI.DataField',
-            Value: productDescription,
-            Label: 'Product',
+      {
+            $Type : 'UI.DataField',
+            Value : submission.productType,
+            Label : 'productType',
         },
         {
             $Type: 'UI.DataField',
@@ -1041,38 +1042,40 @@ annotate SubmitSinglesrv.PackSizes with @(
     ],
     UI.LineItem #ProductMeasurementsTable      : 
     [
+        
         {
-            $Type: 'UI.DataField',
-            Value: productDescription,
-            Label: 'Product Type',
+            $Type : 'UI.DataField',
+            Value : submission.productType,
+            Label : 'Product Type'
         },
         {
             $Type: 'UI.DataField',
             Value: height,
-            Label: 'Height(in millimeters)',
+            Label: 'Height(in millimeters)'
         },
         {
             $Type: 'UI.DataField',
-            Value: prices.packSize.width,
-            Label: 'Width (in millimeters)',
+            Value: width,
+            Label: 'Width (in millimeters)'
         },
         {
             $Type: 'UI.DataField',
-            Value: prices.packSize.length,
-            Label: 'Length (in millimeters)',
+            Value: length,
+            Label: 'Length (in millimeters)'
         },
         {
             $Type: 'UI.DataField',
-            Value: prices.packSize.weight,
-            Label: 'Weight (in millimeters)',
+            Value: weight,
+            Label: 'Weight (in kilograms)'
         }
+       
     ],
     UI.LineItem #DanMurphysPricingTableReview  : 
     [
-        {
-            $Type: 'UI.DataField',
-            Value: productDescription,
-            Label: 'Product Type',
+         {
+            $Type : 'UI.DataField',
+            Value : submission.productType,
+            Label : 'Product Type',
         },
         {
             $Type: 'UI.DataField',
@@ -1094,7 +1097,7 @@ annotate SubmitSinglesrv.PackSizes with @(
     [
         {
             $Type: 'UI.DataField',
-            Value: productDescription,
+            Value: productType,
             Label: 'Product',
         },
         {
@@ -1117,7 +1120,7 @@ annotate SubmitSinglesrv.PackSizes with @(
       [
         {
             $Type: 'UI.DataField',
-            Value: productDescription,
+            Value: productType,
             Label: 'Product Type',
         },
         {
@@ -1127,17 +1130,17 @@ annotate SubmitSinglesrv.PackSizes with @(
         },
         {
             $Type: 'UI.DataField',
-            Value: prices.packSize.width,
+            Value: width,
             Label: 'Width (in millimeters)',
         },
         {
             $Type: 'UI.DataField',
-            Value: prices.packSize.length,
+            Value: length,
             Label: 'Length (in millimeters)',
         },
         {
             $Type: 'UI.DataField',
-            Value: prices.packSize.weight,
+            Value: weight,
             Label: 'Weight (in millimeters)',
         }
     ],
@@ -1480,16 +1483,16 @@ annotate SubmitSinglesrv.Vintage with {
     vintageCode @Common.Text : vintageDescription
 };
 
-annotate SubmitSinglesrv.Submissions with {
-    promoDetails @(
-        UI.MultiLineText : true,
-        Common.FieldControl : #Mandatory,
-        )
-};
+// annotate SubmitSinglesrv.Submissions with {
+//     promoDetails @(
+//         UI.MultiLineText : true,
+//         Common.FieldControl : #Mandatory,
+//         )
+// };
 
-annotate SubmitSinglesrv.Submissions with {
-    submissionDescriptions @Common.FieldControl : #Mandatory
-};
+// annotate SubmitSinglesrv.Submissions with {
+//     submissionDescriptions @Common.FieldControl : #Mandatory
+// };
 
 annotate SubmitSinglesrv.Submissions with {
     productBrand @Common.FieldControl : #Mandatory;
@@ -1516,7 +1519,22 @@ annotate SubmitSinglesrv.Submissions with {
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    wineRegion @Common.FieldControl : #Mandatory
+    wineRegion @(
+        Common.FieldControl : #Mandatory,
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'WineRegion',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : wineRegion,
+                    ValueListProperty : 'wineRegion',
+                },
+            ],
+            Label : 'Wine Region',
+        },
+        Common.ValueListWithFixedValues : true,
+    )
 };
 
 annotate SubmitSinglesrv.Suppliers with {
@@ -1687,20 +1705,35 @@ annotate SubmitSinglesrv.Submissions with {
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    packMaterialType @Common.FieldControl : #Mandatory
+    packMaterialType @(
+        Common.FieldControl : #Mandatory,
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'ContainerPack',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : packMaterialType,
+                    ValueListProperty : 'containerPackCode',
+                },
+            ],
+            Label : 'material',
+        },
+        Common.ValueListWithFixedValues : true,
+    )
 };
 
 annotate SubmitSinglesrv.Submissions with {
     hiPalletConfig @Common.FieldControl : #Mandatory
 };
 
-annotate SubmitSinglesrv.Submissions with {
-    hasStateCost @Common.FieldControl : #Mandatory
-};
+// annotate SubmitSinglesrv.Submissions with {
+//     hasStateCost @Common.FieldControl : #Mandatory
+// };
 
-annotate SubmitSinglesrv.Submissions with {
-    cdsApplicable @Common.FieldControl : #Mandatory
-};
+// annotate SubmitSinglesrv.Submissions with {
+//     cdsApplicable @Common.FieldControl : #Mandatory
+// };
 
 annotate SubmitSinglesrv.cdsDetails with {
     cdsRegNumber @Common.FieldControl : #Mandatory
@@ -1729,13 +1762,55 @@ annotate SubmitSinglesrv.Submissions with {
     )
 };
 
+
+
+
+
+// annotate SubmitSinglesrv.PackSizes with {
+//     hasGtin @Common.FieldControl : #Mandatory
+// };
+
 annotate SubmitSinglesrv.Submissions with {
-    fbe @Common.FieldControl : #Mandatory
+    wineSubRegion @(
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'WineSubRegion',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : wineSubRegion,
+                    ValueListProperty : 'wineSubRegion',
+                },
+            ],
+            Label : 'Wine Sub Region',
+        },
+        Common.ValueListWithFixedValues : true,
+)};
+
+annotate SubmitSinglesrv.Submissions with {
+    supplierID @Common.FieldControl : #Mandatory
 };
 
+annotate SubmitSinglesrv.Submissions with {
+    productType @(
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'ProductComponent',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : productType,
+                    ValueListProperty : 'productComponentCode',
+                },
+            ],
+            Label : 'Product Type',
+        },
+        Common.ValueListWithFixedValues : true,
+)};
 
-
-annotate SubmitSinglesrv.PackSizes with {
-    hasGtin @Common.FieldControl : #Mandatory
-};
+annotate SubmitSinglesrv.ProductComponent with {
+    productComponentCode @(
+        Common.Text : productComponentDesc,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+)};
 

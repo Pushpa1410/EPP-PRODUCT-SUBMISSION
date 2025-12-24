@@ -24,4 +24,6 @@ service SubmitSinglesrv  {
    entity Currency as projection on esp.Currency;
    entity Business as projection on esp.Business;
    entity SubmissionReason as projection on esp.SubmissionReason;
+   entity WineRegion  as projection on esp.WineRegion;
+   entity WineSubRegion  as projection on esp.WineSubRegion;
 }

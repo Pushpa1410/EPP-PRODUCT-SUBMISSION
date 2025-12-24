@@ -190,9 +190,10 @@ entity PackSizes: managed{
                             on prices.packSize = $self;
 }
 
-entity Prices{
-      key submission    : Association to Submissions not null;
-      key rangingBannerID : String;
+entity Prices:managed {
+    key priceID      : UUID;
+    key rangingBannerID : UUID;
+      submission    : Association to Submissions not null;
         packSize        : Association to PackSizes not null;
                             //   on packSizeID = packSize.packSizeID;
         hasPromoFunding : Boolean;
@@ -289,4 +290,11 @@ entity  SubmissionReason{
 } 
 entity ActionsRequired{
   key actions : String;
+}
+entity WineRegion {
+        key wineRegion : String;
+}
+
+entity WineSubRegion {
+        key wineSubRegion : String;       
 }

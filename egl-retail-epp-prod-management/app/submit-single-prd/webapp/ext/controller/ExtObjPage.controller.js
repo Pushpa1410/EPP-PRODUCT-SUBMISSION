@@ -12,9 +12,9 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 
 			onInit: function () {
 
-				var _this = this;
+			
 
-				debugger;
+		
 
 
 
@@ -67,26 +67,8 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 			},
 
 			onAfterRendering: function () {
-				debugger
-			// var oFooter =	this.base.getFooter();
-			// var oFooterAction= oFooter.actions;
-			// oFooterAction[4].setVisible(false);
-	// var oView = this.base.getView().[4].setVisible(false);
-	
-	// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
-	// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
-				// 	if (sap.ushell?.Container?.getUser) {
-				// 	const oUser = sap.ushell.Container.getUser();
-				// 	const sFullName = oUser.getFullName();
-				// 	const sEmail = oUser.getEmail();
-
-				// 	var oViews = this._view || (typeof this.getView === "function" && this.getView());
-				// 	const oCtx = oViews.getBindingContext();            // root OP context (Submissions)				
-				// 	if (!oCtx) return;
-				// 	// set value
-				// 	oCtx.setProperty("contact.email", sEmail);
-				// 	oCtx.setProperty("contact.firstName", sFullName);
-				// }
+			
+		
 			},
 			
 
