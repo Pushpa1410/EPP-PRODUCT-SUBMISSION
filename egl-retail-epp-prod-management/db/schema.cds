@@ -10,7 +10,7 @@ using { managed } from '@sap/cds/common';
   
 // }
 entity Statuses{
-    key status : String(30);  
+    key status : String(100);  
 }
 
 entity Suppliers {
