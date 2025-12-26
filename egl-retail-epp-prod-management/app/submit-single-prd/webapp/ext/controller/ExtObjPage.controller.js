@@ -45,15 +45,18 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 					//oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
 					//oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
 				}.bind(this), 300)
-				// setTimeout(function () {
-				// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
-				// 	oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
-				// }.bind(this), 3000)
+				
 
 			},
 			onPageReady: async function () {
 				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save").setVisible(false);
-                this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Cancel").setVisible(false);
+                this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Cancel").setText("Cancel");
+				  var oView = this._view || (typeof this.getView === "function" && this.getView());
+      var oProgress = oView.getModel("progressModel");
+	     if (oProgress) {
+     
+        oProgress.setProperty("/labels", "Step 1- Supplier Details");
+      }
 				if(sap.ushell.Container){var oUserFirstname = sap.ushell.Container.getService("UserInfo").getUser().getFirstName();
 				var oUserEmail=sap.ushell.Container.getService("UserInfo").getUser().getEmail();
 				var oUserLastName=sap.ushell.Container.getService("UserInfo").getUser().getLastName();

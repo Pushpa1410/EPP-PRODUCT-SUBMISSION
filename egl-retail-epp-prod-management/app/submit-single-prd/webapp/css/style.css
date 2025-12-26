@@ -1,0 +1,17 @@
+/* Make progress bar full width in Object Page header */
+.opHeaderProgressContainer {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+ 
+.opHeaderProgressFull {
+    width: 100% !important;
+    border-radius: 0;
+}
+ 
+/* Remove Object Page header content margins */
+.sapUxAPObjectPageHeaderContent {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}

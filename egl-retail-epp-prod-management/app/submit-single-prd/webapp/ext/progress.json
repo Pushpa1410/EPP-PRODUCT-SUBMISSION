@@ -3,15 +3,6 @@
   "totalTabs": 8,
   "currentIndex": 0,
    "percent": 0,
-   "labels": [
-        "Step 1 — Supplier",
-        "Step 2 — Product Details",
-        "Step 3 — Product Specifications",
-        "Step 4 — Pricing & Promotions",
-        "Step 5 — Ranging & Logistics",
-        "Step 6 — Additional Product Detail",
-        "Step 7 — Cost Details",
-        "Step 8 — Container Deposit Scheme"
-      ]
+   "labels": ""
 
 }

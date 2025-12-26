@@ -362,11 +362,11 @@ annotate SubmitSinglesrv.Submissions @(
                 Label: 'What is the Net Landed Unit Cost (NLUC) of your product?',
                 Value: netLUC
             },
-                     {
-                $Type : 'UI.DataField',
-                 Value : packSizes.prices.hasPromoFunding,
-                Label : 'Would you be willing to provide promotional funding support?',
-            },
+                  //   {
+            //     $Type : 'UI.DataField',
+            //      Value : packSizes.prices.hasPromoFunding,
+            //     Label : 'Would you be willing to provide promotional funding support?',
+            // },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the currency used for Net Landed Unit Cost (NLUC)?',
@@ -396,7 +396,7 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your proposed Units Per Store Per Week?',
-                Value: orderUnit
+                Value: unitsStoreWeekBWS
             },
             {
                 $Type: 'UI.DataField',
@@ -632,11 +632,11 @@ annotate SubmitSinglesrv.Submissions @(
                 Label: 'What is the Net Landed Unit Cost (NLUC) of your product?',
                 Value: netLUC
             },
-                     {
-                $Type : 'UI.DataField',
-                Value : packSizes.prices.hasPromoFunding,
-                Label : 'Would you be willing to provide promotional funding support?',
-            },
+            //          {
+            //     $Type : 'UI.DataField',
+            //     Value : packSizes.prices.hasPromoFunding,
+            //     Label : 'Would you be willing to provide promotional funding support?',
+            // },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the currency used for Net Landed Unit Cost (NLUC)?',
@@ -666,7 +666,7 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your proposed Units Per Store Per Week?',
-                Value: orderUnit
+                Value: unitsStoreWeekBWS
             },
             {
                 $Type: 'UI.DataField',
@@ -1791,22 +1791,22 @@ annotate SubmitSinglesrv.Submissions with {
     supplierID @Common.FieldControl : #Mandatory
 };
 
-annotate SubmitSinglesrv.Submissions with {
-    productType @(
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'ProductComponent',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : productType,
-                    ValueListProperty : 'productComponentCode',
-                },
-            ],
-            Label : 'Product Type',
-        },
-        Common.ValueListWithFixedValues : true,
-)};
+// annotate SubmitSinglesrv.Submissions with {
+//     productType @(
+//         Common.ValueList : {
+//             $Type : 'Common.ValueListType',
+//             CollectionPath : 'ProductComponent',
+//             Parameters : [
+//                 {
+//                     $Type : 'Common.ValueListParameterInOut',
+//                     LocalDataProperty : productType,
+//                     ValueListProperty : 'productComponentCode',
+//                 },
+//             ],
+//             Label : 'Product Type',
+//         },
+//         Common.ValueListWithFixedValues : true,
+// )};
 
 annotate SubmitSinglesrv.ProductComponent with {
     productComponentCode @(
