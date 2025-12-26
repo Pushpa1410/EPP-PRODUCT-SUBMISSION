@@ -1,5 +1,6 @@
 using from '../../srv/submitsingle-srv';
 
+
 annotate SubmitSinglesrv.Submissions with @UI.CreateHidden: true;
 
 annotate SubmitSinglesrv.Submissions with @(
@@ -8,13 +9,13 @@ annotate SubmitSinglesrv.Submissions with @(
            Header Info
                   ----------------------- */
     UI.HeaderInfo                                : {
-        TypeName      : 'Product',
-        TypeNamePlural: 'Products',
-        Title         : {Value: 'Submit New Product'} ,
-        CreateActionLabel: 'Add New Submission'// Dynamic title
-  
+        TypeName         : 'Product',
+        TypeNamePlural   : 'Products',
+        Title            : {Value: 'Submit New Product'},
+        CreateActionLabel: 'Add New Submission' // Dynamic title
+
     },
-    
+
 
     /* -----------------------
        Header KPIs
@@ -79,7 +80,7 @@ annotate SubmitSinglesrv.Submissions with @(
             Label: 'Do you have any state specific cost price deals or charges for your product?',
         }, ],
     },
-    UI.FieldGroup #CostDetailsReview                  : {
+    UI.FieldGroup #CostDetailsReview             : {
         $Type: 'UI.FieldGroupType',
         Data : [{
             $Type: 'UI.DataField',
@@ -139,7 +140,7 @@ annotate SubmitSinglesrv.Submissions with @(
             Label: 'Is your Product Container Deposit Scheme(CDS) applicable?',
         }, ],
     },
-      UI.FieldGroup #StateSpecificCostsReview           : {
+    UI.FieldGroup #StateSpecificCostsReview      : {
         $Type: 'UI.FieldGroupType',
         Data : [{
             $Type: 'UI.DataField',
@@ -150,12 +151,9 @@ annotate SubmitSinglesrv.Submissions with @(
 );
 
 
-
-
 // annotate SubmitSinglesrv.Suppliers with {
 //   supplierNumber @Common.FieldControl : #ReadOnly;   // ← UI uses this
 // };
-
 
 
 /* -----------------------
@@ -164,50 +162,50 @@ annotate SubmitSinglesrv.Submissions with @(
 annotate SubmitSinglesrv.Submissions @(
     UI.FieldGroup #SupplierDetails   : {
         $Type: 'UI.FieldGroupType',
-      Data : [
+        Data : [
             {
                 $Type: 'UI.DataField',
-                Label: 'Endeavour Group Supplier Number', 
-                Value:'99012908'             
-              //  Value: supplier.supplierNumber
+                Label: 'Endeavour Group Supplier Number',
+                Value: '99012908'
+            //  Value: supplier.supplierNumber
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'What is the name of your business?',               
+                Label: 'What is the name of your business?',
                 Value: supplierID
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Contact First Name',            
+                Label: 'Contact First Name',
                 Value: contact.firstName
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Contact Last Name',    
+                Label: 'Contact Last Name',
                 Value: contact.lastName
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Contact Email',              
+                Label: 'Contact Email',
                 Value: contact.email
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Number Country Code',
                 Value: '61'
-              //  Value: contact.countryCode
+            //  Value: contact.countryCode
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'If applicable, please input your Vendor Sub Range(VSR) number',
                 Value: '123456789'
-              //  Value: supplier.subRange
+            //  Value: supplier.subRange
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Number',
                 Value: '4821234546'
-                //Value: contact.phoneNumber
+            //Value: contact.phoneNumber
             }
         ]
 
@@ -215,11 +213,11 @@ annotate SubmitSinglesrv.Submissions @(
     UI.FieldGroup #ProductDetails    : {
         $Type: 'UI.FieldGroupType',
         Data : [
-            
-             {
+
+            {
                 $Type: 'UI.DataField',
                 Label: 'What is the Name of your product?',
-                Value: productDescription        
+                Value: productDescription
             },
             {
                 $Type: 'UI.DataField',
@@ -267,9 +265,9 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: wineVintage
             },
             {
-                $Type : 'UI.DataField',
-                Value : segment,
-                Label : 'What is the Segment of your product?',
+                $Type: 'UI.DataField',
+                Value: segment,
+                Label: 'What is the Segment of your product?',
             },
             {
                 $Type: 'UI.DataField',
@@ -334,11 +332,11 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: packSizes.size
             },
             {
-                $Type : 'UI.DataField',
-                Value : packSizes.hasGtin,
-                Label : 'Does your product have a GTIN (Barcode)?',
+                $Type: 'UI.DataField',
+                Value: packSizes.hasGtin,
+                Label: 'Does your product have a GTIN (Barcode)?',
             },
-   
+
 
             // GTIN inputs for each pack type
             {
@@ -362,11 +360,11 @@ annotate SubmitSinglesrv.Submissions @(
                 Label: 'What is the Net Landed Unit Cost (NLUC) of your product?',
                 Value: netLUC
             },
-                  //   {
-            //     $Type : 'UI.DataField',
-            //      Value : packSizes.prices.hasPromoFunding,
-            //     Label : 'Would you be willing to provide promotional funding support?',
-            // },
+            {
+                $Type: 'UI.DataField',
+                Value: promoDetails,
+                Label: 'Would you be willing to provide promotional funding support?',
+            },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the currency used for Net Landed Unit Cost (NLUC)?',
@@ -383,9 +381,9 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: rangingBanner
             },
             {
-                $Type : 'UI.DataField',
-                Value : promoFreq,
-                Label : 'What is your proposed promotional frequency?'
+                $Type: 'UI.DataField',
+                Value: promoFreq,
+                Label: 'What is your proposed promotional frequency?'
             }
 
         ]
@@ -428,7 +426,7 @@ annotate SubmitSinglesrv.Submissions @(
                 Label: 'What is the suggested product?',
                 Value: productDeleteStm
             },
-           
+
 
         ]
     }
@@ -440,61 +438,64 @@ annotate SubmitSinglesrv.Submissions @(
 annotate SubmitSinglesrv.Submissions @(
     UI.FieldGroup #SupplierDetailsReview   : {
         $Type: 'UI.FieldGroupType',
-       Data : [
+        Data : [
             {
                 $Type: 'UI.DataField',
-                Label: 'Endeavour Group Supplier Number', 
-                Value:'99012908'             
-              //  Value: supplier.supplierNumber
+                Label: 'Endeavour Group Supplier Number',
+                Value: '99012908'
+            //  Value: supplier.supplierNumber
+            },
+            { 
+                $Type: 'UI.DataField',
+                @UI.ReadOnly : true,
+                
+                Label: 'What is the name of your business?',
+                Value: supplierID
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'What is the name of your business?',               
-                Value: 'supplierdescription'
-            },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Contact First Name',            
+                Label: 'Contact First Name',
+                @UI.EditHidden : true,
                 Value: contact.firstName
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Contact Last Name',    
+                Label: 'Contact Last Name',
                 Value: contact.lastName
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Contact Email',              
+                Label: 'Contact Email',
                 Value: contact.email
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Number Country Code',
                 Value: '61'
-              //  Value: contact.countryCode
+            //  Value: contact.countryCode
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'If applicable, please input your Vendor Sub Range(VSR) number',
                 Value: '123456789'
-              //  Value: supplier.subRange
+            //  Value: supplier.subRange
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Number',
                 Value: '4821234546'
-                //Value: contact.phoneNumber
+            //Value: contact.phoneNumber
             }
         ]
 
     },
     UI.FieldGroup #ProductDetailsReview    : {
         $Type: 'UI.FieldGroupType',
-           Data : [
+        Data : [
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Name of your product?',
-                Value: productDescription        
+                Value: productDescription
             },
             {
                 $Type: 'UI.DataField',
@@ -542,9 +543,9 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: wineVintage
             },
             {
-                $Type : 'UI.DataField',
-                Value : segment,
-                Label : 'What is the Segment of your product?',
+                $Type: 'UI.DataField',
+                Value: segment,
+                Label: 'What is the Segment of your product?',
             },
             {
                 $Type: 'UI.DataField',
@@ -555,7 +556,7 @@ annotate SubmitSinglesrv.Submissions @(
     },
     UI.FieldGroup #ProductSpecsReview      : {
         $Type: 'UI.FieldGroupType',
-              Data : [
+        Data : [
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the Volume of your product’s lowest sellable unit?',
@@ -577,7 +578,7 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: containerType
             },
 
-           
+
             {
                 $Type: 'UI.DataField',
                 Label: 'Multipack Size',
@@ -605,9 +606,9 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: packSizes.size
             },
             {
-                $Type : 'UI.DataField',
-                Value : packSizes.hasGtin,
-                Label : 'Does your product have a GTIN (Barcode)?',
+                $Type: 'UI.DataField',
+                Value: packSizes.hasGtin,
+                Label: 'Does your product have a GTIN (Barcode)?',
             },
 
             // GTIN inputs for each pack type
@@ -621,7 +622,7 @@ annotate SubmitSinglesrv.Submissions @(
     },
     UI.FieldGroup #pricingPromoDetailReview: {
         $Type: 'UI.FieldGroupType',
-       Data : [
+        Data : [
             {
                 $Type: 'UI.DataField',
                 Label: 'How many units are in the Carton/Case we order from you?',
@@ -632,11 +633,12 @@ annotate SubmitSinglesrv.Submissions @(
                 Label: 'What is the Net Landed Unit Cost (NLUC) of your product?',
                 Value: netLUC
             },
-            //          {
-            //     $Type : 'UI.DataField',
-            //     Value : packSizes.prices.hasPromoFunding,
-            //     Label : 'Would you be willing to provide promotional funding support?',
-            // },
+            {
+                $Type: 'UI.DataField',
+                Value: promoDetails,
+                //Value : packSizes.prices.hasPromoFunding,
+                Label: 'Would you be willing to provide promotional funding support?',
+            },
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the currency used for Net Landed Unit Cost (NLUC)?',
@@ -653,16 +655,16 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: rangingBanner
             },
             {
-                $Type : 'UI.DataField',
-                Value : packSizes.prices.promoFreq,
-                Label : 'What is your proposed promotional frequency?',
+                $Type: 'UI.DataField',
+                Value: packSizes.prices.promoFreq,
+                Label: 'What is your proposed promotional frequency?',
             },
 
         ]
     },
     UI.FieldGroup #rangingLogisticsReview  : {
         $Type: 'UI.FieldGroupType',
-         Data : [
+        Data : [
             {
                 $Type: 'UI.DataField',
                 Label: 'What is your proposed Units Per Store Per Week?',
@@ -698,7 +700,7 @@ annotate SubmitSinglesrv.Submissions @(
                 Label: 'What is the suggested product?',
                 Value: productDeleteStm
             },
-           
+
 
         ]
     }
@@ -840,7 +842,7 @@ annotate SubmitSinglesrv.Submissions @(UI.Facets: [
         Label : 'Review Product Submission',
         ID    : 'i18nReviewProductSubmission',
         Facets: [
-           
+
             // 1) Supplier Details
             {
                 $Type : 'UI.CollectionFacet',
@@ -955,51 +957,54 @@ annotate SubmitSinglesrv.Submissions @(UI.Facets: [
                 $Type : 'UI.CollectionFacet',
                 Label : 'State Specific Costs',
                 ID    : 'CostDetailsr',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : 'State Specific Costs',
-                    Target: '@UI.FieldGroup#CostDetailsReview'
-                },
-                {
-                $Type : 'UI.ReferenceFacet',
-                Label : 'Please fill out the table below with your product cost details, ensuring all amounts are entered in Australian Dollars(AUD) for the Doller Values. National First Cost Prices is Mandatory.',
-                ID    : 'CostDetailsTblre',
-                Target: 'costDetails/@UI.LineItem#CostDetailsTblReview',
-            }]
-            
-            },   {
-        $Type : 'UI.CollectionFacet',
-        Label : 'Container Deposit Scheme',
-        ID    : 'ContainerDepositSchemeReview',
-        Facets: [
-            {
-                $Type : 'UI.ReferenceFacet',
-                Label : 'Container Deposit Scheme',
-                ID    : 'StateSpecificCostsr',
-                Target: '@UI.FieldGroup#StateSpecificCostsReview',
-            },
-            {
-                $Type : 'UI.ReferenceFacet',
-                Label : 'Please fill out the table below with your product cost details, ensuring all the amount are entered in Australian Dollers(AUD) for the Doller values.',
-                ID    : 'cdstbler',
-                Target: 'cdsDetails/@UI.LineItem#cdstbleReview',
-            },
+                Facets: [
+                    {
+                        $Type : 'UI.ReferenceFacet',
+                        Label : 'State Specific Costs',
+                        Target: '@UI.FieldGroup#CostDetailsReview'
+                    },
+                    {
+                        $Type : 'UI.ReferenceFacet',
+                        Label : 'Please fill out the table below with your product cost details, ensuring all amounts are entered in Australian Dollars(AUD) for the Doller Values. National First Cost Prices is Mandatory.',
+                        ID    : 'CostDetailsTblre',
+                        Target: 'costDetails/@UI.LineItem#CostDetailsTblReview',
+                    }
+                ]
 
-        ],
-    }]
-    
-          
+            },
+            {
+                $Type : 'UI.CollectionFacet',
+                Label : 'Container Deposit Scheme',
+                ID    : 'ContainerDepositSchemeReview',
+                Facets: [
+                    {
+                        $Type : 'UI.ReferenceFacet',
+                        Label : 'Container Deposit Scheme',
+                        ID    : 'StateSpecificCostsr',
+                        Target: '@UI.FieldGroup#StateSpecificCostsReview',
+                    },
+                    {
+                        $Type : 'UI.ReferenceFacet',
+                        Label : 'Please fill out the table below with your product cost details, ensuring all the amount are entered in Australian Dollers(AUD) for the Doller values.',
+                        ID    : 'cdstbler',
+                        Target: 'cdsDetails/@UI.LineItem#cdstbleReview',
+                    },
+
+                ],
+            }
+        ]
+
+
     }
 ]);
 
 
 annotate SubmitSinglesrv.PackSizes with @(
-    UI.LineItem #DanMurphysPricingTable        :
-     [
+    UI.LineItem #DanMurphysPricingTable        : [
         {
-            $Type : 'UI.DataField',
-            Value : submission.productType,
-            Label : 'productType',
+            $Type: 'UI.DataField',
+            Value: submission.productType,
+            Label: 'productType',
         },
         {
             $Type: 'UI.DataField',
@@ -1010,19 +1015,18 @@ annotate SubmitSinglesrv.PackSizes with @(
             $Type: 'UI.DataField',
             Value: prices.packSize.prices.proposedMargin,
             Label: 'Proposed Margin At average Shelf Price',
-        },        
+        },
         {
             $Type: 'UI.DataField',
             Value: prices.packSize.prices.proposedPromo,
             Label: 'Proposed Promotional Price',
         },
     ],
-    UI.LineItem #BWSPricingTable               :
-     [
-      {
-            $Type : 'UI.DataField',
-            Value : submission.productType,
-            Label : 'productType',
+    UI.LineItem #BWSPricingTable               : [
+        {
+            $Type: 'UI.DataField',
+            Value: submission.productType,
+            Label: 'productType',
         },
         {
             $Type: 'UI.DataField',
@@ -1040,13 +1044,12 @@ annotate SubmitSinglesrv.PackSizes with @(
             Label: 'Proposed Promotional Price',
         },
     ],
-    UI.LineItem #ProductMeasurementsTable      : 
-    [
-        
+    UI.LineItem #ProductMeasurementsTable      : [
+
         {
-            $Type : 'UI.DataField',
-            Value : submission.productType,
-            Label : 'Product Type'
+            $Type: 'UI.DataField',
+            Value: submission.productType,
+            Label: 'Product Type'
         },
         {
             $Type: 'UI.DataField',
@@ -1068,14 +1071,13 @@ annotate SubmitSinglesrv.PackSizes with @(
             Value: weight,
             Label: 'Weight (in kilograms)'
         }
-       
+
     ],
-    UI.LineItem #DanMurphysPricingTableReview  : 
-    [
-         {
-            $Type : 'UI.DataField',
-            Value : submission.productType,
-            Label : 'Product Type',
+    UI.LineItem #DanMurphysPricingTableReview  : [
+        {
+            $Type: 'UI.DataField',
+            Value: submission.productType,
+            Label: 'Product Type',
         },
         {
             $Type: 'UI.DataField',
@@ -1093,8 +1095,7 @@ annotate SubmitSinglesrv.PackSizes with @(
             Label: 'Proposed Promotional Price',
         },
     ],
-    UI.LineItem #BWSPricingTableReview         : 
-    [
+    UI.LineItem #BWSPricingTableReview         : [
         {
             $Type: 'UI.DataField',
             Value: productType,
@@ -1116,8 +1117,7 @@ annotate SubmitSinglesrv.PackSizes with @(
             Label: 'Proposed Promotional Price',
         },
     ],
-    UI.LineItem #ProductMeasurementsTableReview: 
-      [
+    UI.LineItem #ProductMeasurementsTableReview: [
         {
             $Type: 'UI.DataField',
             Value: productType,
@@ -1141,10 +1141,10 @@ annotate SubmitSinglesrv.PackSizes with @(
         {
             $Type: 'UI.DataField',
             Value: weight,
-            Label: 'Weight (in millimeters)',
+            Label: 'Weight (in kilograms)'
         }
     ],
-    
+
 );
 
 annotate SubmitSinglesrv.costDetails with @(
@@ -1215,7 +1215,7 @@ annotate SubmitSinglesrv.costDetails with @(
             Label: 'Deferred % Deal}',
         },
     ],
-    UI.LineItem #CostDetailsTblReview      : [
+    UI.LineItem #CostDetailsTblReview: [
         {
             $Type: 'UI.DataField',
             Value: stateID,
@@ -1330,157 +1330,152 @@ annotate SubmitSinglesrv.cdsDetails with @(
         },
     ]
 );
+
 annotate SubmitSinglesrv.Submissions with {
     subCategory @(
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'SubCategories',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : subCategory,
-                    ValueListProperty : 'subCategoryDescription',
-                },
-               
-            ],
-            Label : 'Sub Category',
-            PresentationVariantQualifier : 'vh_Product_subCategory',
-        },
-        Common.ValueListWithFixedValues : true,
-        Common.FieldControl : #Mandatory,
-)};
-
-annotate SubmitSinglesrv.SubCategories with @(
-    UI.PresentationVariant #vh_Product_subCategory : {
-        $Type : 'UI.PresentationVariantType',
-        SortOrder : [
-            {
-                $Type : 'Common.SortOrderType',
-                Property : subCategoryCode,
-                Descending : false,
+        Common.ValueList               : {
+            $Type                       : 'Common.ValueListType',
+            CollectionPath              : 'SubCategories',
+            Parameters                  : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: subCategory,
+                ValueListProperty: 'subCategoryDescription',
             },
-        ],
-    }
-);
+
+            ],
+            Label                       : 'Sub Category',
+            PresentationVariantQualifier: 'vh_Product_subCategory',
+        },
+        Common.ValueListWithFixedValues: true,
+        Common.FieldControl            : #Mandatory,
+    )
+};
+
+annotate SubmitSinglesrv.SubCategories with @(UI.PresentationVariant #vh_Product_subCategory: {
+    $Type    : 'UI.PresentationVariantType',
+    SortOrder: [{
+        $Type     : 'Common.SortOrderType',
+        Property  : subCategoryCode,
+        Descending: false,
+    }, ],
+});
 
 annotate SubmitSinglesrv.SubCategories with {
     subCategoryCode @(
-        Common.Text : subCategoryDescription,
-        Common.Text.@UI.TextArrangement : #TextOnly,
-)};
+        Common.Text                    : subCategoryDescription,
+        Common.Text.@UI.TextArrangement: #TextOnly,
+    )
+};
 
 annotate SubmitSinglesrv.Submissions with {
     category @(
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'Categories',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : category,
-                    ValueListProperty : 'categoryDescription',
-                },
-            ],
-            Label : 'Category',
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'Categories',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: category,
+                ValueListProperty: 'categoryDescription',
+            }, ],
+            Label         : 'Category',
         },
-        Common.ValueListWithFixedValues : true,
-        Common.FieldControl : #Mandatory,
-)};
+        Common.ValueListWithFixedValues: true,
+        Common.FieldControl            : #Mandatory,
+    )
+};
 
 annotate SubmitSinglesrv.Categories with {
     categoryCode @(
-        Common.Text : categoryDescription,
-        Common.Text.@UI.TextArrangement : #TextOnly,
-)};
+        Common.Text                    : categoryDescription,
+        Common.Text.@UI.TextArrangement: #TextOnly,
+    )
+};
 
 annotate SubmitSinglesrv.Submissions with {
     countryOrigin @(
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'Country',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : countryOrigin,
-                    ValueListProperty : 'countryCode',
-                },
-            ],
-            Label : 'Country',
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'Country',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: countryOrigin,
+                ValueListProperty: 'countryCode',
+            }, ],
+            Label         : 'Country',
         },
-        Common.ValueListWithFixedValues : true,
-        Common.FieldControl : #Mandatory,
-)};
+        Common.ValueListWithFixedValues: true,
+        Common.FieldControl            : #Mandatory,
+    )
+};
 
 annotate SubmitSinglesrv.Country with {
     countryCode @(
-        Common.Text : countryDescription,
-        Common.Text.@UI.TextArrangement : #TextOnly,
-)};
+        Common.Text                    : countryDescription,
+        Common.Text.@UI.TextArrangement: #TextOnly,
+    )
+};
 
 annotate SubmitSinglesrv.Submissions with {
     stateOrigin @(
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'State',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : stateOrigin,
-                    ValueListProperty : 'stateCode',
-                },
-            ],
-            Label : 'State',
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'State',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: stateOrigin,
+                ValueListProperty: 'stateCode',
+            }, ],
+            Label         : 'State',
         },
-        Common.ValueListWithFixedValues : true,
-        Common.FieldControl : #Mandatory,
-)};
+        Common.ValueListWithFixedValues: true,
+        Common.FieldControl            : #Mandatory,
+    )
+};
 
 annotate SubmitSinglesrv.State with {
-    stateCode @Common.Text : stateDescription
+    stateCode @Common.Text: stateDescription
 };
 
 annotate SubmitSinglesrv.Submissions with {
     segment @(
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'Segment',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : segment,
-                    ValueListProperty : 'segmentCode',
-                },
-            ],
-            Label : 'Segment',
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'Segment',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: segment,
+                ValueListProperty: 'segmentCode',
+            }, ],
+            Label         : 'Segment',
         },
-        Common.ValueListWithFixedValues : true,
-        Common.FieldControl : #Mandatory,
-)};
+        Common.ValueListWithFixedValues: true,
+        Common.FieldControl            : #Mandatory,
+    )
+};
 
 annotate SubmitSinglesrv.Segment with {
-    segmentCode @Common.Text : segmentDescription
+    segmentCode @Common.Text: segmentDescription
 };
 
 annotate SubmitSinglesrv.Submissions with {
     wineVintage @(
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'Vintage',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : wineVintage,
-                    ValueListProperty : 'vintageCode',
-                },
-            ],
-            Label : 'Vintage',
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'Vintage',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: wineVintage,
+                ValueListProperty: 'vintageCode',
+            }, ],
+            Label         : 'Vintage',
         },
-        Common.ValueListWithFixedValues : true,
-        Common.FieldControl : #Mandatory,
-)};
+        Common.ValueListWithFixedValues: true,
+        Common.FieldControl            : #Mandatory,
+    )
+};
 
 annotate SubmitSinglesrv.Vintage with {
-    vintageCode @Common.Text : vintageDescription
+    vintageCode @Common.Text: vintageDescription
 };
 
 // annotate SubmitSinglesrv.Submissions with {
@@ -1495,236 +1490,223 @@ annotate SubmitSinglesrv.Vintage with {
 // };
 
 annotate SubmitSinglesrv.Submissions with {
-    productBrand @Common.FieldControl : #Mandatory;
-    productDescription @Common.FieldControl : #Mandatory
+    productBrand       @Common.FieldControl: #Mandatory;
+    productDescription @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
     wineVarietal @(
-        Common.FieldControl : #Mandatory,
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'WineVarietal',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : wineVarietal,
-                    ValueListProperty : 'wineVarietalCode',
-                },
-            ],
-            Label : 'Wine Varietal',
+        Common.FieldControl            : #Mandatory,
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'WineVarietal',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: wineVarietal,
+                ValueListProperty: 'wineVarietalCode',
+            }, ],
+            Label         : 'Wine Varietal',
         },
-        Common.ValueListWithFixedValues : true,
+        Common.ValueListWithFixedValues: true,
     )
 };
 
 annotate SubmitSinglesrv.Submissions with {
     wineRegion @(
-        Common.FieldControl : #Mandatory,
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'WineRegion',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : wineRegion,
-                    ValueListProperty : 'wineRegion',
-                },
-            ],
-            Label : 'Wine Region',
+        Common.FieldControl            : #Mandatory,
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'WineRegion',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: wineRegion,
+                ValueListProperty: 'wineRegion',
+            }, ],
+            Label         : 'Wine Region',
         },
-        Common.ValueListWithFixedValues : true,
+        Common.ValueListWithFixedValues: true,
     )
 };
 
 annotate SubmitSinglesrv.Suppliers with {
-    description @Common.FieldControl : #Mandatory
+    description @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Contacts with {
-    firstName @Common.FieldControl : #ReadOnly
+    firstName @Common.FieldControl: #ReadOnly
 };
 
 annotate SubmitSinglesrv.Contacts with {
-    lastName @Common.FieldControl : #Optional
+    lastName @Common.FieldControl: #Optional
 };
 
 annotate SubmitSinglesrv.Contacts with {
-    email @Common.FieldControl : #ReadOnly
+    email @Common.FieldControl: #ReadOnly
 };
 
 annotate SubmitSinglesrv.Contacts with {
-    countryCode @Common.FieldControl : #Mandatory
+    countryCode @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Contacts with {
-    phoneNumber @Common.FieldControl : #Mandatory
+    phoneNumber @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.WineVarietal with {
-    wineVarietalCode @Common.Text : wineVarietalDescription
+    wineVarietalCode @Common.Text: wineVarietalDescription
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    volume @Common.FieldControl : #Mandatory
+    volume @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
     volumeUoM @(
-        Common.FieldControl : #Mandatory,
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'VolumeUOM',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : volumeUoM,
-                    ValueListProperty : 'volumeUOMDescription',
-                },
-            ],
-            Label : 'Volume UOM',
+        Common.FieldControl            : #Mandatory,
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'VolumeUOM',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: volumeUoM,
+                ValueListProperty: 'volumeUOMDescription',
+            }, ],
+            Label         : 'Volume UOM',
         },
-        Common.ValueListWithFixedValues : true,
+        Common.ValueListWithFixedValues: true,
     )
 };
 
 annotate SubmitSinglesrv.VolumeUOM with {
     volumeUOMDescription @(
-        Common.Text : volumeUOMCode,
-        Common.Text.@UI.TextArrangement : #TextOnly,
-)};
+        Common.Text                    : volumeUOMCode,
+        Common.Text.@UI.TextArrangement: #TextOnly,
+    )
+};
 
 annotate SubmitSinglesrv.Submissions with {
     containerType @(
-        Common.FieldControl : #Mandatory,
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'ContainerPack',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : containerType,
-                    ValueListProperty : 'containerPackCode',
-                },
-            ],
-            Label : 'Container Pack',
+        Common.FieldControl            : #Mandatory,
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'ContainerPack',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: containerType,
+                ValueListProperty: 'containerPackCode',
+            }, ],
+            Label         : 'Container Pack',
         },
-        Common.ValueListWithFixedValues : true,
+        Common.ValueListWithFixedValues: true,
     )
 };
 
 annotate SubmitSinglesrv.ContainerPack with {
     containerPackDescription @(
-        Common.Text : containerPackCode,
-        Common.Text.@UI.TextArrangement : #TextOnly,
-)};
+        Common.Text                    : containerPackCode,
+        Common.Text.@UI.TextArrangement: #TextOnly,
+    )
+};
 
 
 annotate SubmitSinglesrv.ContainerPack with {
-    containerPackCode @Common.Text : containerPackDescription
+    containerPackCode @Common.Text: containerPackDescription
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    orderUnit @Common.FieldControl : #Mandatory
+    orderUnit @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    netLUC @Common.FieldControl : #Mandatory
+    netLUC @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Prices with {
-    hasPromoFunding @Common.FieldControl : #Mandatory
+    hasPromoFunding @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    promoFreq @(
-        UI.MultiLineText : true,
-        )
+    promoFreq @(UI.MultiLineText: true,
+    )
 };
 
 annotate SubmitSinglesrv.Submissions with {
     currency @(
-        Common.FieldControl : #Mandatory,
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'Currency',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : currency,
-                    ValueListProperty : 'currencyCode',
-                },
-            ],
-            Label : 'Currency',
+        Common.FieldControl            : #Mandatory,
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'Currency',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: currency,
+                ValueListProperty: 'currencyCode',
+            }, ],
+            Label         : 'Currency',
         },
-        Common.ValueListWithFixedValues : true,
+        Common.ValueListWithFixedValues: true,
     )
 };
 
 annotate SubmitSinglesrv.Currency with {
-    currencyCode @Common.Text : currencyDesc
+    currencyCode @Common.Text: currencyDesc
 };
 
 annotate SubmitSinglesrv.Submissions with {
     rangingBanner @(
-        Common.FieldControl : #Mandatory,
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'Business',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : rangingBanner,
-                    ValueListProperty : 'businessCode',
-                },
-            ],
-            Label : 'Business',
+        Common.FieldControl            : #Mandatory,
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'Business',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: rangingBanner,
+                ValueListProperty: 'businessCode',
+            }, ],
+            Label         : 'Business',
         },
-        Common.ValueListWithFixedValues : true,
+        Common.ValueListWithFixedValues: true,
     )
 };
 
 annotate SubmitSinglesrv.Business with {
-    businessCode @Common.Text : businessDesc
+    businessCode @Common.Text: businessDesc
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    dsdViability @Common.FieldControl : #Mandatory
+    dsdViability @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    maxShelfLife @Common.FieldControl : #Mandatory
+    maxShelfLife @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    tiPalletConfig @Common.FieldControl : #Mandatory
+    tiPalletConfig @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    isHazardous @Common.FieldControl : #Mandatory
+    isHazardous @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
     packMaterialType @(
-        Common.FieldControl : #Mandatory,
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'ContainerPack',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : packMaterialType,
-                    ValueListProperty : 'containerPackCode',
-                },
-            ],
-            Label : 'material',
+        Common.FieldControl            : #Mandatory,
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'ContainerPack',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: packMaterialType,
+                ValueListProperty: 'containerPackCode',
+            }, ],
+            Label         : 'material',
         },
-        Common.ValueListWithFixedValues : true,
+        Common.ValueListWithFixedValues: true,
     )
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    hiPalletConfig @Common.FieldControl : #Mandatory
+    hiPalletConfig @Common.FieldControl: #Mandatory
 };
 
 // annotate SubmitSinglesrv.Submissions with {
@@ -1736,34 +1718,29 @@ annotate SubmitSinglesrv.Submissions with {
 // };
 
 annotate SubmitSinglesrv.cdsDetails with {
-    cdsRegNumber @Common.FieldControl : #Mandatory
+    cdsRegNumber @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
-    productDeleteStm @Common.FieldControl : #Mandatory
+    productDeleteStm @Common.FieldControl: #Mandatory
 };
 
 annotate SubmitSinglesrv.Submissions with {
     submissionReason @(
-        Common.FieldControl : #Mandatory,
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'SubmissionReason',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : submissionReason,
-                    ValueListProperty : 'submissionReason',
-                },
-            ],
-            Label : 'Submission Reason',
+        Common.FieldControl            : #Mandatory,
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'SubmissionReason',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: submissionReason,
+                ValueListProperty: 'submissionReason',
+            }, ],
+            Label         : 'Submission Reason',
         },
-        Common.ValueListWithFixedValues : true,
+        Common.ValueListWithFixedValues: true,
     )
 };
-
-
-
 
 
 // annotate SubmitSinglesrv.PackSizes with {
@@ -1772,23 +1749,22 @@ annotate SubmitSinglesrv.Submissions with {
 
 annotate SubmitSinglesrv.Submissions with {
     wineSubRegion @(
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'WineSubRegion',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : wineSubRegion,
-                    ValueListProperty : 'wineSubRegion',
-                },
-            ],
-            Label : 'Wine Sub Region',
+        Common.ValueList               : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'WineSubRegion',
+            Parameters    : [{
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: wineSubRegion,
+                ValueListProperty: 'wineSubRegion',
+            }, ],
+            Label         : 'Wine Sub Region',
         },
-        Common.ValueListWithFixedValues : true,
-)};
+        Common.ValueListWithFixedValues: true,
+    )
+};
 
 annotate SubmitSinglesrv.Submissions with {
-    supplierID @Common.FieldControl : #Mandatory
+    supplierID @Common.FieldControl: #Mandatory
 };
 
 // annotate SubmitSinglesrv.Submissions with {
@@ -1810,7 +1786,9 @@ annotate SubmitSinglesrv.Submissions with {
 
 annotate SubmitSinglesrv.ProductComponent with {
     productComponentCode @(
-        Common.Text : productComponentDesc,
-        Common.Text.@UI.TextArrangement : #TextOnly,
-)};
+        Common.Text                    : productComponentDesc,
+        Common.Text.@UI.TextArrangement: #TextOnly,
+    )
+};
+
 
