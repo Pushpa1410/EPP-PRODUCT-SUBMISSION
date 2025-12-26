@@ -707,7 +707,12 @@ sap.ui.define([
           // User chose NO → do nothing
           return;
         }
-
+         const oView = this._view || (typeof this.getView === "function" && this.getView());
+ var oProgress = oView.getModel("progressModel");
+	     if (oProgress) {
+     
+        oProgress.setProperty("/labels", "Step 1- Supplier Details");
+      }
         // 2) Proceed with original cancel UI behavior
         var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
         var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
@@ -1053,6 +1058,7 @@ var lbl = "Step 7 — Cost Details";
           }
         );
       });
+   
 
       if (!bConfirmed) {
         // User chose NO → do nothing
@@ -1133,6 +1139,7 @@ var lbl = "Step 7 — Cost Details";
      * Helper: Navigate Object Page to the first tab (first section/subsection).
      */
     _navigateToFirstTab: function () {
+      
       try {
         const oView = this._view || (typeof this.getView === "function" && this.getView());
         const oOP = oView && oView.getAggregation && oView.getAggregation('content')[0];

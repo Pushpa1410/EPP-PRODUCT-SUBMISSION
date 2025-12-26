@@ -50,7 +50,7 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 			},
 			onPageReady: async function () {
 				this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Save").setVisible(false);
-                this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Cancel").setText("Cancel");
+                this.getView().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::StandardAction::Cancel").setVisible(false);
 				  var oView = this._view || (typeof this.getView === "function" && this.getView());
       var oProgress = oView.getModel("progressModel");
 	     if (oProgress) {

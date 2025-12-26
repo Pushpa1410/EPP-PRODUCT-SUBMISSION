@@ -164,7 +164,12 @@
                       "requiresSelection": false,
                       "text": "Next"
                     },
-                  
+                  "productCancel": {
+                      "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.productCancel",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Cancel"
+                    },
                     "SubmitId": {
                       "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressSubmit",
                       "visible": false,
