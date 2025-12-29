@@ -13,7 +13,7 @@ module.exports = cds.service.impl(async (srv) => {
 
   // Helper to set defaults using projection alias names
   const setDefaults = (req) => {
-    req.data.Status = 'SUBMITTED';
+    req.data.Status = 'Submitted';
     req.data.SubmitDate = new Date().toISOString();
     req.data.Workstream = 'Placeholder'
     // ISO UTC, valid for CDS Timestamp

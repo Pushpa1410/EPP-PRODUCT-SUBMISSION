@@ -61,10 +61,10 @@ annotate service.ProductSubmissions with @(
   UI.HeaderInfo : {
     TypeName       : 'Product Submission',
     TypeNamePlural : 'Product Submissions',
-    // Title : {
-    //   $Type : 'UI.DataField',
-    //   Value : ProductName
-    // },
+    Title : {
+      $Type : 'UI.DataField',
+      Value : ProductName
+    },
     Description : {
       $Type : 'UI.DataField'
       // We are not showing SubmissionID here anymore
@@ -132,7 +132,7 @@ annotate service.ProductSubmissions with @(
     Category,
     SubCategory,
     Status,
-    ActionRequired,
+   ActionRequired, 
     SubmitDate,
     Workstream
   ],

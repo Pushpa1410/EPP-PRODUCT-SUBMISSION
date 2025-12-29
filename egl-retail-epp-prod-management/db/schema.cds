@@ -82,7 +82,7 @@ entity Submissions:managed{
         subrange               : String;
         unitsStoreWeekBWS      : Integer;
         unitsStoreWeekDM       : Integer;
-        status                 : String;
+        status : String(100);
         actionRequired: String;
         // 1:n added
         costDetails            : Composition of many CostDetails
