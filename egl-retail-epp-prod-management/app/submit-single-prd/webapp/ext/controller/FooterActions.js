@@ -629,7 +629,6 @@ sap.ui.define([
 
 
     productCancel: function (oEvent) {
-      // 1) Ask for confirmation first
       new Promise(function (resolve) {
         sap.m.MessageBox.confirm(
           "Do you want to cancel?",
@@ -646,15 +645,20 @@ sap.ui.define([
         if (!bConfirmed) {
           return;
         }
-     this._controller._cancelDocument();
-        const oView = this._view || (typeof this.getView === "function" && this.getView());
+           const oView = this._view || (typeof this.getView === "function" && this.getView());
+          var oContext = oView.getBindingContext();
+    oContext.delete("$direct").then(function () {
+      
+    }).catch(function (oError) {
+       HTMLFormControlsCollection.log(oError);
+    });
+    window.top.location.replace("#Shell-home");
         var oProgress = oView.getModel("progressModel");
        
         if (oProgress) {
 
           oProgress.setProperty("/labels", "Step 1- Supplier Details");
         }
-        // 2) Proceed with original cancel UI behavior
         var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
         var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
         if (oNextButton) { oNextButton.setVisible(true); }
@@ -662,70 +666,6 @@ sap.ui.define([
 
         var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
         if (oSaveBtn) { oSaveBtn.setVisible(false); }
-
-        try {
-          const oView = this._view || (typeof this.getView === "function" && this.getView());
-          const oOP = oView && oView.getAggregation && oView.getAggregation('content')[0];
-          const oAnchorBar = oOP && oOP.getAggregation && oOP.getAggregation("_anchorBar");
-
-          if (!oOP || !oAnchorBar || typeof oOP.getSections !== "function") {
-            return;
-          }
-
-          const aSections = oOP.getSections() || [];
-          const aTargets = [];
-          aSections.forEach(function (oSection) {
-            const aSubs = oSection.getSubSections && oSection.getSubSections();
-            if (aSubs && aSubs.length) {
-              aSubs.forEach(function (oSub) { aTargets.push(oSub); });
-            } else {
-              aTargets.push(oSection);
-            }
-          });
-
-          if (!aTargets.length) {
-            return;
-          }
-
-          const sFirstId = aTargets[0].getId && aTargets[0].getId();
-          if (!sFirstId) {
-            return;
-          }
-
-          // Select in AnchorBar and scroll
-          if (typeof oAnchorBar.setSelectedKey === "function") {
-            oAnchorBar.setSelectedKey(sFirstId);
-          }
-          if (typeof oOP.setSelectedSection === "function") {
-            oOP.setSelectedSection(aTargets[0]);
-          }
-          if (typeof oOP.scrollToSection === "function") {
-            oOP.scrollToSection(sFirstId, 0);
-          }
-
-          // 3) (Optional) Sync progress bar back to first tab
-          // If you maintain a progress model, update it here
-
-
-          var oProgress = this.getView && this.getView().getModel && this.getView().getModel("progressModel");
-          if (oProgress) {
-            var total = 8;                       // keep consistent with your forward/back logic
-            var step = 100 / total;
-            var pct = Number((1 * step).toFixed(2));   // first tab = index 0 → (0+1)*step
-
-            oProgress.setProperty("/totalTabs", total);
-            oProgress.setProperty("/currentIndex", 0);
-            oProgress.setProperty("/percent", pct);
-
-          }
-
-          // If you have a helper:
-          // if (typeof this._syncProgressWithSectionIndex === "function") {
-          //   this._syncProgressWithSectionIndex(aTargets, 0);
-          // }
-        } catch (navErr) {
-          // console.warn("Navigation to first tab failed.", navErr);
-        }
       }.bind(this)); // bind 'this' so inside then() you can access controller instance
     },
 

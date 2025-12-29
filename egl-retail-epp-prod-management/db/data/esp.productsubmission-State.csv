@@ -1,12 +1,10 @@
 stateCode,stateDescription
+ACT,Australian Capital Territory
 NSW,New South Wales
-VIC,Victoria
+NT,Northern Territory
 QLD,Queensland
-WA,Western Australia
 SA,South Australia
 TAS,Tasmania
-NT,Northern Territory
-ACT,Australian Capital Territory
-KL,Kerala
-TN,Tamil Nadu
-MH,Maharashtra
+VIC,Victoria
+WA,Western Australia
+OTR, Other
