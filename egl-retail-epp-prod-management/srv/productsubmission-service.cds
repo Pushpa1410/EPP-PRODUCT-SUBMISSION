@@ -7,7 +7,7 @@ service ProductSubmissionService {
   @Capabilities.DeleteRestrictions.Deletable : true
 
 //  entity ProductSubmissions as projection on db.Submissions;
- entity Suppliers    as projection on db.Suppliers;
+   entity Suppliers    as projection on db.Suppliers;
    entity Contacts     as projection on db.Contacts;
    entity costDetails as projection on db.CostDetails;
    entity cdsDetails as projection on db.CDSDetails;
@@ -49,6 +49,7 @@ service ProductSubmissionService {
       fbe as fbe,
       supplier.abn as abn,
       supplier.description    as description,
+      supplierID as supplierID,
       supplier.supplierNumber as supplierNumber,
       supplier.subRange as subRange,
       // countryCode as countryCode,
@@ -139,6 +140,6 @@ service ProductSubmissionService {
     returns ProductSubmissions;
 
   @Common.Label : 'Submit'
-  action submit(SubmissionID : UUID)
+  action submit()
     returns ProductSubmissions;
 }

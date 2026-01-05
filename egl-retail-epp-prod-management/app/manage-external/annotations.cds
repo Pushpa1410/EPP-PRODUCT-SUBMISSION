@@ -271,7 +271,7 @@ annotate service.ProductSubmissions with @(
             },
             {
                 $Type : 'UI.DataField',
-                Value : description,
+                Value : supplierID,
                 Label : 'What is the name of your business',
             },
             {
@@ -693,10 +693,15 @@ annotate service.ProductSubmissions with @(
       Label  : 'Withdraw'
     },
     {
-      $Type  : 'UI.DataFieldForAction',
-      Action : 'ProductSubmissionService.submit',
-      Label  : 'Submit'
-    }
+        $Type : 'UI.DataFieldForAction',
+        Action : 'ProductSubmissionService.EntityContainer/submit',
+        Label : 'Submit',
+    },
+    // {
+    //   $Type  : 'UI.DataFieldForAction',
+    //   Action : 'ProductSubmissionService.submit',
+    //   Label  : 'Submit'
+    // }
   ]
 );
 
@@ -1537,4 +1542,8 @@ annotate service.ProductSubmissions with {
         },
         Common.ValueListWithFixedValues : true,
 )};
+
+annotate service.ProductSubmissions with {
+    supplierID @Common.FieldControl : #Mandatory
+};
 
