@@ -184,7 +184,7 @@
                       "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressSave",
                       "visible": false,
                       "enabled": true,
-                      "text": "Save",
+                      "text": "Submit",
                       "position": {
                         "placement": "After",
                         "anchor": "productCancel"

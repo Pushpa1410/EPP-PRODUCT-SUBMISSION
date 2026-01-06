@@ -48,108 +48,108 @@ sap.ui.define([
       var sCurrentKey = oAnchorBar.getSelectedKey();
       var oBinding = oView.getController().currentBinding;
       var sPath = oBinding.getPath();
-      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics") {
-        oMM.removeAllMessages();
-        const orderUnit = oCtx.getProperty("orderUnit");
-        const submissionReason = oCtx.getProperty("submissionReason");
-        const stockAvailability = oCtx.getProperty("stockAvailability");
-        const productDeleteStm = oCtx.getProperty("productDeleteStm");
-        const dsdViability = oCtx.getProperty("dsdViability");
+      // if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics") {
+      //   oMM.removeAllMessages();
+      //   const orderUnit = oCtx.getProperty("orderUnit");
+      //   const submissionReason = oCtx.getProperty("submissionReason");
+      //   const stockAvailability = oCtx.getProperty("stockAvailability");
+      //   const productDeleteStm = oCtx.getProperty("productDeleteStm");
+      //   const dsdViability = oCtx.getProperty("dsdViability");
 
 
-        if (!orderUnit || String(orderUnit).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "What is your proposed Units Per Store Per Week?”.",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/orderUnit`,
-            processor: oModel
-          }));
-        } else if (!submissionReason || String(submissionReason).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?”.",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/submissionReason`,
-            processor: oModel
-          }));
-        }
-        else if (!stockAvailability || String(stockAvailability).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "When will this product be available for stock delivery within Endeavour?”.",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/stockAvailability`,
-            processor: oModel
-          }));
-        }
-        else if (!dsdViability || String(dsdViability).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "Do you have capability to provide Direct to Store Delivery (DSD) or Fulfilled by Endeavour Direct (fbe) for your product?”.",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/dsdViability`,
-            processor: oModel
-          }));
-        }
-        else if (!productDeleteStm || String(productDeleteStm).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "What is the suggested product?”.",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/productDeleteStm`,
-            processor: oModel
-          }));
-        }
-        else {
-          oFooter.onPressNavigateTOSubmit(this);
-        }
-      } else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail") {
-        oMM.removeAllMessages();
-        const maxShelfLife = oCtx.getProperty("maxShelfLife");
-        const isHazardous = oCtx.getProperty("isHazardous");
-        const packMaterialType = oCtx.getProperty("packMaterialType");
-        const tiPalletConfig = oCtx.getProperty("tiPalletConfig");
-        const hiPalletConfig = oCtx.getProperty("hiPalletConfig");
-        if (!maxShelfLife || String(maxShelfLife).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "What is the maximum shelf life of your product in days?”.",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/maxShelfLife`,
-            processor: oModel
-          }));
-        } else if (!isHazardous || String(isHazardous).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "Is your submission considered as a hazardous or Dangerous goods?”.",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/isHazardous`,
-            processor: oModel
-          }));
-        } else if (!hiPalletConfig || String(hiPalletConfig).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "What is the number of layers of Cartons/Cases of a pallet(HI)",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/hiPalletConfig`,
-            processor: oModel
-          }));
-        }
-        else if (!packMaterialType || String(packMaterialType).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "What material does your product''s lowest sellable unit come in?”.",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/packMaterialType`,
-            processor: oModel
-          }));
-        } else if (!tiPalletConfig || String(tiPalletConfig).trim() === "") {
-          oMM.addMessages(new Message({
-            message: "What is the number of cartons/cases on a layer of a pallet(TI)?”.",
-            type: sap.ui.core.MessageType.Error,
-            target: `${sPath}/tiPalletConfig`,
-            processor: oModel
-          }));
-        }
-        else {
-          oFooter.onPressNavigateTOSubmit(this);
-        }
-      }
-      else {
+      //   if (!orderUnit || String(orderUnit).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "What is your proposed Units Per Store Per Week?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/orderUnit`,
+      //       processor: oModel
+      //     }));
+      //   } else if (!submissionReason || String(submissionReason).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/submissionReason`,
+      //       processor: oModel
+      //     }));
+      //   }
+      //   else if (!stockAvailability || String(stockAvailability).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "When will this product be available for stock delivery within Endeavour?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/stockAvailability`,
+      //       processor: oModel
+      //     }));
+      //   }
+      //   else if (!dsdViability || String(dsdViability).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "Do you have capability to provide Direct to Store Delivery (DSD) or Fulfilled by Endeavour Direct (fbe) for your product?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/dsdViability`,
+      //       processor: oModel
+      //     }));
+      //   }
+      //   else if (!productDeleteStm || String(productDeleteStm).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "What is the suggested product?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/productDeleteStm`,
+      //       processor: oModel
+      //     }));
+      //   }
+      //   else {
+      //     oFooter.onPressNavigateTOSubmit(this);
+      //   }
+      // } else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail") {
+      //   oMM.removeAllMessages();
+      //   const maxShelfLife = oCtx.getProperty("maxShelfLife");
+      //   const isHazardous = oCtx.getProperty("isHazardous");
+      //   const packMaterialType = oCtx.getProperty("packMaterialType");
+      //   const tiPalletConfig = oCtx.getProperty("tiPalletConfig");
+      //   const hiPalletConfig = oCtx.getProperty("hiPalletConfig");
+      //   if (!maxShelfLife || String(maxShelfLife).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "What is the maximum shelf life of your product in days?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/maxShelfLife`,
+      //       processor: oModel
+      //     }));
+      //   } else if (!isHazardous || String(isHazardous).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "Is your submission considered as a hazardous or Dangerous goods?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/isHazardous`,
+      //       processor: oModel
+      //     }));
+      //   } else if (!hiPalletConfig || String(hiPalletConfig).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "What is the number of layers of Cartons/Cases of a pallet(HI)",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/hiPalletConfig`,
+      //       processor: oModel
+      //     }));
+      //   }
+      //   else if (!packMaterialType || String(packMaterialType).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "What material does your product''s lowest sellable unit come in?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/packMaterialType`,
+      //       processor: oModel
+      //     }));
+      //   } else if (!tiPalletConfig || String(tiPalletConfig).trim() === "") {
+      //     oMM.addMessages(new Message({
+      //       message: "What is the number of cartons/cases on a layer of a pallet(TI)?”.",
+      //       type: sap.ui.core.MessageType.Error,
+      //       target: `${sPath}/tiPalletConfig`,
+      //       processor: oModel
+      //     }));
+      //   }
+      //   else {
+      //     oFooter.onPressNavigateTOSubmit(this);
+      //   }
+      // }
+      // else {
         oFooter.onPressNavigateTOSubmit(this);
-      }
+      //}
     },
     onPressNavigateTOSubmit: function (oController) {
       var that = oController;
@@ -648,8 +648,8 @@ sap.ui.define([
       // ****Submit button visibility
       var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
       var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
-      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
-
+     // if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
+       if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
         oSubmitButton.setVisible(true);  // Show button
       }
       else {

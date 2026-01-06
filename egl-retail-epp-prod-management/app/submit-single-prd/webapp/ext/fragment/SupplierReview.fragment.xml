@@ -646,7 +646,7 @@
 				</f:label>
 				<f:fields>
 				<!-- If you intended human-readable state/postcode, consider binding to {cdsDetails/cdsState} -->
-				<Input id="cdsDetailsStateInput" value="{cdsDetails/stateID}" width="100%" editable="false"/>
+				<Input id="cdsDetailsStateInput" value="{goodsLocation}" width="100%" editable="false"/>
 				</f:fields>
 			</f:FormElement>
 

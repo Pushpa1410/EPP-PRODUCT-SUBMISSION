@@ -57,7 +57,7 @@ annotate SubmitSinglesrv.Submissions with @(
             },
             {
                 $Type: 'UI.DataField',
-                Value: cdsDetails.stateID,
+                Value: goodsLocation,
                 Label: 'What is the post code(s)where to your product''s furnished goods are located?',
             },
             {
