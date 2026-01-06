@@ -1,10 +1,44 @@
-stateCode,stateDescription
-ACT,Australian Capital Territory
-NSW,New South Wales
-NT,Northern Territory
-QLD,Queensland
-SA,South Australia
-TAS,Tasmania
-VIC,Victoria
-WA,Western Australia
-OTR, Other
+stateCode,stateDescription,countryCode
+ACT,Australian Capital Territory,AUS
+NSW,New South Wales,AUS
+NT,Northern Territory,AUS
+QLD,Queensland,AUS
+SA,South Australia,AUS
+TAS,Tasmania,AUS
+VIC,Victoria,AUS
+WA,Western Australia,AUS
+OTR_AFG,Other,AFG
+OTR_ALB,Other,ALB
+OTR_DZA,Other,DZA
+OTR_ASM,Other,ASM
+OTR_AND,Other,AND
+OTR_AGO,Other,AGO
+OTR_AIA,Other,AIA
+OTR_ATA,Other,ATA
+OTR_ATG,Other,ATG
+OTR_ARG,Other,ARG
+OTR_ARM,Other,ARM
+OTR_ABW,Other,ABW
+OTR_AUT,Other,AUT
+OTR_BHS,Other,BHS
+OTR_BHR,Other,BHR
+OTR_BGD,Other,BGD
+OTR_BRB,Other,BRB
+OTR_BDI,Other,BDI
+OTR_BLR,Other,BLR
+OTR_BEL,Other,BEL
+OTR_BLZ,Other,BLZ
+OTR_BEN,Other,BEN
+OTR_BMU,Other,BMU
+OTR_BTN,Other,BTN
+OTR_BOL,Other,BOL
+OTR_BIH,Other,BIH
+OTR_BWA,Other,BWA
+OTR_BVT,Other,BVT
+OTR_BRA,Other,BRA
+OTR_IOT,Other,IOT
+OTR_VGB,Other,VGB
+OTR_BRN,Other,BRN
+OTR_BGR,Other,BGR
+OTR_BFA,Other,BFA
+OTR_MMR,Other,MMR

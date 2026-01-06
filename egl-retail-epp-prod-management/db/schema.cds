@@ -137,6 +137,8 @@ entity Submissions:managed{
         wineSubRegion      : String;
         wineVarietal       : String @mandatory;
         wineVintage        : String @mandatory;
+        stateFieldControl  : Integer;
+        Progress           : Integer;
 }
 
 entity CostDetails:managed {
@@ -193,7 +195,7 @@ entity PackSizes: managed{
 entity Prices:managed {
     key priceID      : UUID;
     key rangingBannerID : UUID;
-      submission    : Association to Submissions not null;
+      //submission    : Association to Submissions not null;
         packSize        : Association to PackSizes not null;
                             //   on packSizeID = packSize.packSizeID;
         hasPromoFunding : Boolean;
@@ -243,7 +245,7 @@ entity SubCategories {
 entity Country {
     key ID : String(5);
     countryCode        : String(5);
-        countryDescription : String(100);
+    countryDescription : String(100);
         
 
 }
@@ -251,7 +253,7 @@ entity Country {
 entity State {
        key stateCode        : String(5);
         stateDescription : String(100);
-        country          : Association to Country;
+        countryCode        : String(5);
 }
 entity Segment {
       key  segmentCode        : String(10);

@@ -41,7 +41,7 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 							oItem.setEnabled(false);
 						}
 
-					});
+					}); 
 					//oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[4].setVisible(false);
 					//oView.mAggregations.content[0].mAggregations.footer.mAggregations.content.mAggregations.content[10].setVisible(false);
 				}.bind(this), 300)

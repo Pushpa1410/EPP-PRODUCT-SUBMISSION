@@ -166,7 +166,7 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Endeavour Group Supplier Number',
-                Value: '99012908'
+                Value: ' '
             //  Value: supplier.supplierNumber
             },
             {
@@ -191,20 +191,19 @@ annotate SubmitSinglesrv.Submissions @(
             },
             {
                 $Type: 'UI.DataField',
-                Label: 'Contact Number Country Code',
-                Value: '61'
-            //  Value: contact.countryCode
+                Label: 'Contact Number Country Code',            
+                Value: contact.countryCode
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'If applicable, please input your Vendor Sub Range(VSR) number',
-                Value: '123456789'
+                Value: ''
             //  Value: supplier.subRange
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Contact Number',
-                Value: '4821234546'
+                Value: '-'
             //Value: contact.phoneNumber
             }
         ]
@@ -445,18 +444,18 @@ annotate SubmitSinglesrv.Submissions @(
                 Value: '99012908'
             //  Value: supplier.supplierNumber
             },
-            { 
-                $Type: 'UI.DataField',
-                @UI.ReadOnly : true,
-                
-                Label: 'What is the name of your business?',
-                Value: supplierID
+            {
+                $Type       : 'UI.DataField',
+                @UI.ReadOnly: true,
+
+                Label       : 'What is the name of your business?',
+                Value       : supplierID
             },
             {
-                $Type: 'UI.DataField',
-                Label: 'Contact First Name',
-                @UI.EditHidden : true,
-                Value: contact.firstName
+                $Type         : 'UI.DataField',
+                Label         : 'Contact First Name',
+                @UI.EditHidden: true,
+                Value         : contact.firstName
             },
             {
                 $Type: 'UI.DataField',
@@ -837,165 +836,164 @@ annotate SubmitSinglesrv.Submissions @(UI.Facets: [
         ],
     },
     //Review Facet
-    {
-        $Type : 'UI.CollectionFacet',
-        Label : 'Review Product Submission',
-        ID    : 'i18nReviewProductSubmission',
-        Facets: [
+    // {
+    //     $Type : 'UI.CollectionFacet',
+    //     Label : 'Review Product Submission',
+    //     ID    : 'i18nReviewProductSubmission',
+    //     Facets: [
+    //         // 1) Supplier Details
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : 'Review Products Submission',
+    //             ID    : 'ReviewProductSubmission_Supplier',
+    //             Facets: [{
+    //                 $Type : 'UI.ReferenceFacet',
+    //                 Label : 'Supplier Details',
+    //                 ID    : 'SupplierDetails',
+    //                 Target: '@UI.FieldGroup#SupplierDetailsReview'
+    //             }]
+    //         },
 
-            // 1) Supplier Details
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : 'Review Products Submission',
-                ID    : 'ReviewProductSubmission_Supplier',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : 'Supplier Details',
-                    ID    : 'SupplierDetails',
-                    Target: '@UI.FieldGroup#SupplierDetailsReview'
-                }]
-            },
+    //         // 2) Product Information
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : 'Product Information',
+    //             ID    : 'i18nReviewProductSubmission_ProductInfo',
+    //             Facets: [{
+    //                 $Type : 'UI.ReferenceFacet',
+    //                 Label : 'Product Information',
+    //                 Target: '@UI.FieldGroup#ProductDetailsReview'
+    //             }]
+    //         },
 
-            // 2) Product Information
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : 'Product Information',
-                ID    : 'i18nReviewProductSubmission_ProductInfo',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : 'Product Information',
-                    Target: '@UI.FieldGroup#ProductDetailsReview'
-                }]
-            },
+    //         // 3) Product Specification
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : 'Product Specification',
+    //             ID    : 'i18nReviewProductSubmission_ProductSpecs',
+    //             Facets: [{
+    //                 $Type : 'UI.ReferenceFacet',
+    //                 Label : 'Product Specification',
+    //                 Target: '@UI.FieldGroup#ProductSpecsReview'
+    //             }]
+    //         },
 
-            // 3) Product Specification
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : 'Product Specification',
-                ID    : 'i18nReviewProductSubmission_ProductSpecs',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : 'Product Specification',
-                    Target: '@UI.FieldGroup#ProductSpecsReview'
-                }]
-            },
+    //         // 4) Pricing & Promotional Details
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : 'Pricing & Promotional Details',
+    //             ID    : 'i18nReviewProductSubmission_Pricing',
+    //             Facets: [{
+    //                 $Type : 'UI.ReferenceFacet',
+    //                 Label : 'Pricing & Promotional Details',
+    //                 Target: '@UI.FieldGroup#pricingPromoDetailReview'
+    //             }]
+    //         },
 
-            // 4) Pricing & Promotional Details
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : 'Pricing & Promotional Details',
-                ID    : 'i18nReviewProductSubmission_Pricing',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : 'Pricing & Promotional Details',
-                    Target: '@UI.FieldGroup#pricingPromoDetailReview'
-                }]
-            },
+    //         // 5) Dan Murphy’s Pricing Table
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : '{i18n>DanMurphysPricingTable}',
+    //             ID    : 'DanMurphysPricingTabler',
+    //             Facets: [{
+    //                 $Type : 'UI.ReferenceFacet',
+    //                 Label : '{i18n>DanMurphysPricingTable}',
+    //                 Target: 'packSizes/@UI.LineItem#DanMurphysPricingTableReview'
+    //             }]
+    //         },
 
-            // 5) Dan Murphy’s Pricing Table
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : '{i18n>DanMurphysPricingTable}',
-                ID    : 'DanMurphysPricingTabler',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : '{i18n>DanMurphysPricingTable}',
-                    Target: 'packSizes/@UI.LineItem#DanMurphysPricingTableReview'
-                }]
-            },
+    //         // 6) BWS Pricing Table
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : '{i18n>BwsPricingTable}',
+    //             ID    : 'BWSPricingTabler',
+    //             Facets: [{
+    //                 $Type : 'UI.ReferenceFacet',
+    //                 Label : '{i18n>BwsPricingTable}',
+    //                 Target: 'packSizes/@UI.LineItem#BWSPricingTableReview'
+    //             }]
+    //         },
 
-            // 6) BWS Pricing Table
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : '{i18n>BwsPricingTable}',
-                ID    : 'BWSPricingTabler',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : '{i18n>BwsPricingTable}',
-                    Target: 'packSizes/@UI.LineItem#BWSPricingTableReview'
-                }]
-            },
+    //         // 7) Ranging Information
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : 'Ranging Information',
+    //             ID    : 'i18nReviewProductSubmission_Ranging',
+    //             Facets: [{
+    //                 $Type : 'UI.ReferenceFacet',
+    //                 Label : 'Ranging Information',
+    //                 Target: '@UI.FieldGroup#rangingLogisticsReview'
+    //             }]
+    //         },
 
-            // 7) Ranging Information
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : 'Ranging Information',
-                ID    : 'i18nReviewProductSubmission_Ranging',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : 'Ranging Information',
-                    Target: '@UI.FieldGroup#rangingLogisticsReview'
-                }]
-            },
+    //         // 8) Additional Product Details
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : 'Additional Product Details',
+    //             ID    : 'AdditionalProductDetails1r',
+    //             Facets: [{
+    //                 $Type : 'UI.ReferenceFacet',
+    //                 Label : 'Additional Product Details',
+    //                 Target: '@UI.FieldGroup#AdditionalProductDetailsReview'
+    //             }]
+    //         },
 
-            // 8) Additional Product Details
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : 'Additional Product Details',
-                ID    : 'AdditionalProductDetails1r',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : 'Additional Product Details',
-                    Target: '@UI.FieldGroup#AdditionalProductDetailsReview'
-                }]
-            },
+    //         // 9) Product Measurements Table
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : 'Product Measurements Table',
+    //             ID    : 'ProductMeasurementsTabler',
+    //             Facets: [{
+    //                 $Type : 'UI.ReferenceFacet',
+    //                 Label : 'Product Measurements Table',
+    //                 Target: 'packSizes/@UI.LineItem#ProductMeasurementsTableReview'
+    //             }]
+    //         },
 
-            // 9) Product Measurements Table
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : 'Product Measurements Table',
-                ID    : 'ProductMeasurementsTabler',
-                Facets: [{
-                    $Type : 'UI.ReferenceFacet',
-                    Label : 'Product Measurements Table',
-                    Target: 'packSizes/@UI.LineItem#ProductMeasurementsTableReview'
-                }]
-            },
+    //         // 10) State Specific Costs (FieldGroup)
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : 'State Specific Costs',
+    //             ID    : 'CostDetailsr',
+    //             Facets: [
+    //                 {
+    //                     $Type : 'UI.ReferenceFacet',
+    //                     Label : 'State Specific Costs',
+    //                     Target: '@UI.FieldGroup#CostDetailsReview'
+    //                 },
+    //                 {
+    //                     $Type : 'UI.ReferenceFacet',
+    //                     Label : 'Please fill out the table below with your product cost details, ensuring all amounts are entered in Australian Dollars(AUD) for the Doller Values. National First Cost Prices is Mandatory.',
+    //                     ID    : 'CostDetailsTblre',
+    //                     Target: 'costDetails/@UI.LineItem#CostDetailsTblReview',
+    //                 }
+    //             ]
 
-            // 10) State Specific Costs (FieldGroup)
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : 'State Specific Costs',
-                ID    : 'CostDetailsr',
-                Facets: [
-                    {
-                        $Type : 'UI.ReferenceFacet',
-                        Label : 'State Specific Costs',
-                        Target: '@UI.FieldGroup#CostDetailsReview'
-                    },
-                    {
-                        $Type : 'UI.ReferenceFacet',
-                        Label : 'Please fill out the table below with your product cost details, ensuring all amounts are entered in Australian Dollars(AUD) for the Doller Values. National First Cost Prices is Mandatory.',
-                        ID    : 'CostDetailsTblre',
-                        Target: 'costDetails/@UI.LineItem#CostDetailsTblReview',
-                    }
-                ]
+    //         },
+    //         {
+    //             $Type : 'UI.CollectionFacet',
+    //             Label : 'Container Deposit Scheme',
+    //             ID    : 'ContainerDepositSchemeReview',
+    //             Facets: [
+    //                 {
+    //                     $Type : 'UI.ReferenceFacet',
+    //                     Label : 'Container Deposit Scheme',
+    //                     ID    : 'StateSpecificCostsr',
+    //                     Target: '@UI.FieldGroup#StateSpecificCostsReview',
+    //                 },
+    //                 {
+    //                     $Type : 'UI.ReferenceFacet',
+    //                     Label : 'Please fill out the table below with your product cost details, ensuring all the amount are entered in Australian Dollers(AUD) for the Doller values.',
+    //                     ID    : 'cdstbler',
+    //                     Target: 'cdsDetails/@UI.LineItem#cdstbleReview',
+    //                 },
 
-            },
-            {
-                $Type : 'UI.CollectionFacet',
-                Label : 'Container Deposit Scheme',
-                ID    : 'ContainerDepositSchemeReview',
-                Facets: [
-                    {
-                        $Type : 'UI.ReferenceFacet',
-                        Label : 'Container Deposit Scheme',
-                        ID    : 'StateSpecificCostsr',
-                        Target: '@UI.FieldGroup#StateSpecificCostsReview',
-                    },
-                    {
-                        $Type : 'UI.ReferenceFacet',
-                        Label : 'Please fill out the table below with your product cost details, ensuring all the amount are entered in Australian Dollers(AUD) for the Doller values.',
-                        ID    : 'cdstbler',
-                        Target: 'cdsDetails/@UI.LineItem#cdstbleReview',
-                    },
-
-                ],
-            }
-        ]
+    //             ],
+    //         }
+    //     ]
 
 
-    }
+    // }
 ]);
 
 
@@ -1004,7 +1002,7 @@ annotate SubmitSinglesrv.PackSizes with @(
         {
             $Type: 'UI.DataField',
             Value: submission.productType,
-            Label: 'productType',
+            Label: 'product Type',
         },
         {
             $Type: 'UI.DataField',
@@ -1026,7 +1024,7 @@ annotate SubmitSinglesrv.PackSizes with @(
         {
             $Type: 'UI.DataField',
             Value: submission.productType,
-            Label: 'productType',
+            Label: 'Product Type',
         },
         {
             $Type: 'UI.DataField',
@@ -1304,7 +1302,7 @@ annotate SubmitSinglesrv.cdsDetails with @(
         {
             $Type: 'UI.DataField',
             Value: cdsRegNumber,
-            Label: 'Beverages Regnumber',
+            Label: 'Beverages Registeration Number',
         },
     ],
     UI.LineItem #cdstbleReview: [
@@ -1326,10 +1324,17 @@ annotate SubmitSinglesrv.cdsDetails with @(
         {
             $Type: 'UI.DataField',
             Value: cdsRegNumber,
-            Label: 'Beverages Regnumber',
+            Label: 'Beverages Registeration Number',
         },
     ]
 );
+
+annotate SubmitSinglesrv.Submissions with {
+    countryOrigin @Common.SideEffects: {TargetProperties: [
+        'stateOrigin',
+        'stateFieldControl'
+    ]};
+};
 
 annotate SubmitSinglesrv.Submissions with {
     subCategory @(
@@ -1408,6 +1413,7 @@ annotate SubmitSinglesrv.Submissions with {
     )
 };
 
+
 annotate SubmitSinglesrv.Country with {
     countryCode @(
         Common.Text                    : countryDescription,
@@ -1420,12 +1426,25 @@ annotate SubmitSinglesrv.Submissions with {
         Common.ValueList               : {
             $Type         : 'Common.ValueListType',
             CollectionPath: 'State',
-            Parameters    : [{
-                $Type            : 'Common.ValueListParameterInOut',
-                LocalDataProperty: stateOrigin,
-                ValueListProperty: 'stateCode',
-            }, ],
+            Parameters    : [
+                 {
+                    $Type            : 'Common.ValueListParameterIn',
+                    LocalDataProperty: countryOrigin,
+                    ValueListProperty: 'countryCode'
+                },
+                {
+                    $Type            : 'Common.ValueListParameterInOut',
+                    LocalDataProperty: stateOrigin,
+                    ValueListProperty: 'stateDescription',
+                },
+               
+                 { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : stateDescription }
+            ],
             Label         : 'State',
+        },
+        Common.SideEffects             : {
+            SourceProperties: ['countryOrigin'],
+            TargetProperties: ['stateOrigin']
         },
         Common.ValueListWithFixedValues: true,
         Common.FieldControl            : #Mandatory,
@@ -1790,5 +1809,3 @@ annotate SubmitSinglesrv.ProductComponent with {
         Common.Text.@UI.TextArrangement: #TextOnly,
     )
 };
-
-

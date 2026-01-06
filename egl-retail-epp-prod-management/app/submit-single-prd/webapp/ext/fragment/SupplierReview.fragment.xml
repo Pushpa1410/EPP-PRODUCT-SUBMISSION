@@ -1,0 +1,967 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	  <VBox id="_IDGenVBox1" >
+		
+
+<!-- Tab1 -->
+    <f:Form id="SupplierDetailsForm" editable="false" width="100%">
+      <f:title>
+        <core:Title id="_IDGenTitle" text="Supplier Details"/>
+      </f:title>
+
+      <!-- Two columns across sizes -->
+      <f:layout>
+        <f:ColumnLayout id="_IDGenColumnLayout1" columnsM="2" columnsL="2" columnsXL="2"/>
+      </f:layout>
+
+      <f:formContainers>
+        <!-- One large group -->
+        <f:FormContainer id="SupplierDetailsContainer">
+          <f:formElements>
+
+            <!-- Endeavour Group Supplier Number -->
+            <f:FormElement id="fgSupplierNumber">
+              <f:label><Label id="_IDGenLabel" text="Endeavour Group Supplier Number"/></f:label>
+              <f:fields>
+                <!-- literal constant as per CDS; or bind value="{supplier/supplierNumber}" -->
+                <Input id="supplierNumberInput" value="-" editable="false" width="100%"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- What is the name of your business? -->
+            <f:FormElement id="fgBusinessName">
+              <f:label><Label id="_IDGenLabel1" text="What is the name of your business?"/></f:label>
+              <f:fields>
+                <Input id="businessNameInput" value="{supplierID}" editable="false" width="100%"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Contact First Name -->
+            <f:FormElement id="fgContactFirstName">
+              <f:label><Label id="_IDGenLabel2" text="Contact First Name"/></f:label>
+              <f:fields>
+                <Input id="contactFirstNameInput" value="{contact/firstName}" editable="false" width="100%"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Contact Last Name -->
+            <f:FormElement id="fgContactLastName">
+              <f:label><Label id="_IDGenLabel3" text="Contact Last Name"/></f:label>
+              <f:fields>
+                <Input id="contactLastNameInput" value="{contact/lastName}" editable="false" width="100%"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Contact Email -->
+            <f:FormElement id="fgContactEmail">
+              <f:label><Label id="_IDGenLabel4" text="Contact Email"/></f:label>
+              <f:fields>
+                <Input id="contactEmailInput" value="{contact/email}" editable="false" width="100%"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Contact Number Country Code -->
+            <f:FormElement id="fgCountryCode">
+              <f:label><Label id="_IDGenLabel5" text="Contact Number Country Code"/></f:label>
+              <f:fields>
+                <!-- literal '+61' per your CDS; or bind: value="{contact/countryCode}" -->
+                <Input id="countryCodeInput" value="-" editable="false" width="100%"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Vendor Sub Range (VSR) -->
+            <f:FormElement id="fgVSR">
+              <f:label><Label id="_IDGenLabel6" text="If applicable, please input your Vendor Sub Range(VSR) number"/></f:label>
+              <f:fields>
+                <!-- literal constant; or bind: value="{supplier/subRange}" -->
+                <Input id="vsrInput" value="-" editable="false" width="100%"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Contact Number -->
+            <f:FormElement id="fgContactNumber">
+              <f:label><Label id="_IDGenLabel7" text="Contact Number"/></f:label>
+              <f:fields>
+                <!-- literal constant; or bind: value="{contact/phoneNumber}" -->
+                <Input id="contactNumberInput" value="-" editable="false" width="100%"/>
+              </f:fields>
+            </f:FormElement>
+
+          </f:formElements>
+        </f:FormContainer>
+      </f:formContainers>
+    </f:Form>
+
+<!-- Tab2 -->
+    <f:Form id="ProductInformationForm" editable="false" width="100%">
+      <f:title>
+        <core:Title id="_IDGenTitle1" text="Product Information"/>
+      </f:title>
+
+      <!-- Two columns across sizes to mirror the screenshot pairing -->
+     <f:layout>
+        <f:ColumnLayout id="_IDGenColumnLayout"  columnsM="2" columnsL="2" columnsXL="2"/>
+      </f:layout>
+
+      <f:formContainers>
+        <!-- Single large group -->
+        <f:FormContainer id="ProductInformationContainer">
+          <f:formElements>
+
+            <!-- Row 1: Name (left) | Category (right) -->
+            <f:FormElement id="_IDGenFormElement">
+              <f:label><Label id="_IDGenLabel8" text="What is the Name of your product?" /></f:label>
+              <f:fields>
+                <Input id="productDescriptionInput" value="{productDescription}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <f:FormElement id="_IDGenFormElement1">
+              <f:label><Label id="_IDGenLabel9" text="What is the Category of your product?" /></f:label>
+              <f:fields>
+                <Input id="categoryInput" value="{category}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Row 2: Sub Category (left) | Segment (right) -->
+            <f:FormElement id="_IDGenFormElement2">
+              <f:label><Label id="_IDGenLabel10" text="What is the Sub Category of your product?" /></f:label>
+              <f:fields>
+                <Input id="subCategoryInput" value="{subCategory}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <f:FormElement id="_IDGenFormElement3">
+              <f:label><Label id="_IDGenLabel11" text="What is the Segment of your product?" /></f:label>
+              <f:fields>
+                <Input id="segmentInput" value="{segment}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Row 3: Brand (left) | State (right) -->
+            <f:FormElement id="_IDGenFormElement4">
+              <f:label><Label id="_IDGenLabel12" text="What is the Brand of your product?" /></f:label>
+              <f:fields>
+                <Input id="productBrandInput" value="{productBrand}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <f:FormElement id="_IDGenFormElement5">
+              <f:label><Label id="_IDGenLabel13" text="In which State is your product produced?" /></f:label>
+              <f:fields>
+                <Input id="stateOriginInput" value="{stateOrigin}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Row 4: Country (left) | Wine varietal (right) -->
+            <f:FormElement id="_IDGenFormElement6">
+              <f:label><Label id="_IDGenLabel14" text="In which Country is your product produced?" /></f:label>
+              <f:fields>
+                <Input id="countryOriginInput" value="{countryOrigin}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <f:FormElement id="_IDGenFormElement7">
+              <f:label><Label id="_IDGenLabel15" text="What is your product’s predominant wine varietal classification?" /></f:label>
+              <f:fields>
+                <Input id="wineVarietalInput" value="{wineVarietal}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Row 5: Wine region (left) | Wine sub-region (right) -->
+            <f:FormElement id="_IDGenFormElement8">
+              <f:label><Label id="_IDGenLabel16" text="What is your product’s wine region classification?" /></f:label>
+              <f:fields>
+                <Input id="wineRegionInput" value="{wineRegion}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <f:FormElement id="_IDGenFormElement9">
+              <f:label><Label id="_IDGenLabel17" text="What is your product’s wine sub-region classification?" /></f:label>
+              <f:fields>
+                <Input id="wineSubRegionInput" value="{wineSubRegion}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Row 6: Vintage (left) | Age statement (right) -->
+            <f:FormElement id="_IDGenFormElement10">
+              <f:label><Label id="_IDGenLabel18" text="Does your product have a vintage?" /></f:label>
+              <f:fields>
+                <Input id="wineVintageInput" value="{wineVintage}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <f:FormElement id="_IDGenFormElement11">
+              <f:label><Label id="_IDGenLabel19" text="What is your product’s age statement?" /></f:label>
+              <f:fields>
+                <Input id="productAgeInput" value="{productAge}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+
+            <!-- Optional: description spanning two columns (if you add it later) -->
+            <!--
+            <f:FormElement>
+              <f:label><Label text="Please provide some details about your product." /></f:label>
+              <f:layoutData><f:ColumnElementData hCells="2"/></f:layoutData>
+              <f:fields>
+                <Input id="productLongDescInput" value="{productLongDescription}" width="100%" editable="false"/>
+              </f:fields>
+            </f:FormElement>
+            -->
+
+          </f:formElements>
+        </f:FormContainer>
+      </f:formContainers>
+    </f:Form>
+<!-- Tab 3 -->
+
+
+
+<f:Form id="ProductSpecificationsForm" editable="false" width="100%">
+  <f:title>
+    <core:Title id="_IDGenTitle3" text="Product Specifications"/>
+  </f:title>
+
+  <!-- Two columns across sizes -->
+  <f:layout>
+    <f:ColumnLayout id="_IDGenColumnLayoutSpecs" columnsM="2" columnsL="2" columnsXL="2"/>
+  </f:layout>
+
+  <f:formContainers>
+    <f:FormContainer id="ProductSpecificationsContainer">
+      <f:formElements>
+
+        <!-- Row 1: Volume | Volume UoM -->
+        <f:FormElement id="_IDGenFormElement_Volume">
+          <f:label><Label id="_IDGenLabel_Volume" text="What is the Volume of your product’s lowest sellable unit?" /></f:label>
+          <f:fields>
+            <Input id="_IDGenInput_Volume" value="{volume}" width="100%" editable="false"/>
+          </f:fields>
+        </f:FormElement>
+
+        <f:FormElement id="_IDGenFormElement_VolumeUoM">
+          <f:label><Label id="_IDGenLabel_VolumeUoM" text="What Unit is your product’s volume measured in?" /></f:label>
+          <f:fields>
+            <Input id="_IDGenInput_VolumeUoM" value="{volumeUoM}" width="100%" editable="false"/>
+          </f:fields>
+        </f:FormElement>
+
+        <!-- Row 2: ABV | Container Type -->
+        <f:FormElement id="_IDGenFormElement_ABV">
+          <f:label><Label id="_IDGenLabel_ABV" text="What is the Alcohol by Volume (ABV) Percentage of your product?" /></f:label>
+          <f:fields>
+            <Input id="_IDGenInput_ABV" value="{alcoholvolume}" width="100%" editable="false"/>
+          </f:fields>
+        </f:FormElement>
+
+        <f:FormElement id="_IDGenFormElement_ContainerType">
+          <f:label><Label id="_IDGenLabel_ContainerType" text="What type of Container does your product come in?" /></f:label>
+          <f:fields>
+            <Input id="_IDGenInput_ContainerType" value="{containerType}" width="100%" editable="false"/>
+          </f:fields>
+        </f:FormElement>
+
+        <!-- Row 3: Standard Drinks | Applicable Pack Sizes -->
+        <f:FormElement id="_IDGenFormElement_StdDrinks">
+          <f:label><Label id="_IDGenLabel_StdDrinks" text="Standard Drinks" /></f:label>
+          <f:fields>
+            <Input id="_IDGenInput_StdDrinks" value="{stdDrinks}" width="100%" editable="false"/>
+          </f:fields>
+        </f:FormElement>
+
+        <f:FormElement id="_IDGenFormElement_PackSizes">
+          <f:label><Label id="_IDGenLabel_PackSizes" text="Select the applicable pack sizes that your product can be sold as" /></f:label>
+          <f:fields>
+            <Input id="_IDGenInput_PackSizes" value="{packSizes/size}" width="100%" editable="false"/>
+          </f:fields>
+        </f:FormElement>
+
+        <!-- Row 4: Carton / Case Size | Has GTIN -->
+        <f:FormElement id="_IDGenFormElement_CartonSize">
+          <f:label><Label id="_IDGenLabel_CartonSize" text="Carton / Case Size" /></f:label>
+          <f:fields>
+            <Input id="_IDGenInput_CartonSize" value="{packSizes/size}" width="100%" editable="false"/>
+          </f:fields>
+        </f:FormElement>
+
+        <f:FormElement id="_IDGenFormElement_HasGTIN">
+          <f:label><Label id="_IDGenLabel_HasGTIN" text="Does your product have a GTIN (Barcode)?" /></f:label>
+          <f:fields>
+            <Switch id="_IDGenSwitch_HasGTIN" state="{packSizes/hasGtin}" enabled="false"/>
+          </f:fields>
+        </f:FormElement>
+
+        <!-- Row 5: GTIN (spans 2 columns) -->
+        <f:FormElement id="_IDGenFormElement_GTIN">
+          <f:label><Label id="_IDGenLabel_GTIN" text="Please provide the GTIN (Barcode)" /></f:label>
+          <!-- span entire row (two columns) -->
+          <f:layoutData><f:ColumnElementData id="_IDGenColumnElementData"/></f:layoutData>
+          <f:fields>
+            <Input id="_IDGenInput_GTIN" value="{packSizes/gtin}" width="100%" editable="false"/>
+          </f:fields>
+        </f:FormElement>
+
+      </f:formElements>
+    </f:FormContainer>
+  </f:formContainers>
+</f:Form>
+
+
+<!-- Tab 4 -->
+
+       
+  <f:Form id="PricingPromoDetailForm" editable="false" width="100%">
+    <f:title>
+      <core:Title id="_IDGenTitlePricing" text="Pricing &amp; Promotional Details"/>
+    </f:title>
+
+    <!-- Two columns across sizes -->
+    <f:layout>
+      <f:ColumnLayout id="_IDGenColumnLayoutPricing" columnsM="2" columnsL="2" columnsXL="2"/>
+    </f:layout>
+
+    <f:formContainers>
+      <f:FormContainer id="PricingPromoDetailContainer">
+        <f:formElements>
+
+          <!-- Row 1: Order Unit | NLUC -->
+          <f:FormElement id="_IDGenFormElement_OrderUnit">
+            <f:label><Label id="_IDGenLabel_OrderUnit" text="How many units are in the Carton/Case we order from you?" /></f:label>
+            <f:fields>
+              <Input id="_IDGenInput_OrderUnit" value="{orderUnit}" width="100%" editable="false"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement id="_IDGenFormElement_NLUC">
+            <f:label><Label id="_IDGenLabel_NLUC" text="What is the Net Landed Unit Cost (NLUC) of your product?" /></f:label>
+            <f:fields>
+              <Input id="_IDGenInput_NLUC" value="{netLUC}" width="100%" editable="false"/>
+            </f:fields>
+          </f:FormElement>
+
+          <!-- Row 2: Currency | Promo willingness -->
+          <f:FormElement id="_IDGenFormElement_Currency">
+            <f:label><Label id="_IDGenLabel_Currency" text="What is the currency used for Net Landed Unit Cost (NLUC)?" /></f:label>
+            <f:fields>
+              <Input id="_IDGenInput_Currency" value="{currency}" width="100%" editable="false"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement id="_IDGenFormElement_PromoDetails">
+            <f:label><Label id="_IDGenLabel_PromoDetails" text="Would you be willing to provide promotional funding support?" /></f:label>
+            <f:fields>
+              <Input id="_IDGenInput_PromoDetails" value="{promoDetails}" width="100%" editable="false"/>
+            </f:fields>
+          </f:FormElement>
+
+          <!-- Row 3: Promo type details | Proposed promo frequency -->
+          <f:FormElement id="_IDGenFormElement_PromoTypeDetails">
+            <f:label><Label id="_IDGenLabel_PromoTypeDetails" text="Please provide details to the type of promotional funding support" /></f:label>
+            <f:fields>
+              <Input id="_IDGenInput_PromoTypeDetails" value="{promoFreq}" width="100%" editable="false"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement id="_IDGenFormElement_PromoFreq">
+            <f:label><Label id="_IDGenLabel_PromoFreq" text="What is your proposed promotional frequency?" /></f:label>
+            <f:fields>
+              <Input id="_IDGenInput_PromoFreq" value="{promoFreq}" width="100%" editable="false"/>
+            </f:fields>
+          </f:FormElement>
+
+          <!-- Row 4: Ranging banners (span 2 columns) -->
+          <f:FormElement id="_IDGenFormElement_RangingBanner">
+            <f:label><Label id="_IDGenLabel_RangingBanner" text="Which businesses are you seeking ranging?" /></f:label>
+            <!-- span entire row (two columns) -->
+            <f:layoutData><f:ColumnElementData id="_IDGenColumnElementData1" hCells="2"/></f:layoutData>
+            <f:fields>
+              <Input id="_IDGenInput_RangingBanner" value="{rangingBanner}" width="100%" editable="false"/>
+            </f:fields>
+          </f:FormElement>
+
+        </f:formElements>
+      </f:FormContainer>
+    </f:formContainers>
+  </f:Form>
+<!-- Tables -->
+  <f:Form id="DanMurphysPricingForm" editable="false" width="100%">
+    <f:title>
+      <core:Title id="_IDGenTitle4" text="Dan Murphy&#39;s Pricing"/>
+    </f:title>
+    <f:layout>
+      <f:ColumnLayout id="DanMurphysPricingLayout" columnsM="2" columnsL="2" columnsXL="2"/>
+    </f:layout>
+    <f:formContainers>
+      <f:FormContainer id="_IDGenFormContainer">
+        <f:formElements>
+
+          <!-- Example valid form fields -->
+          <f:FormElement id="_IDGenFormElement12">
+            <f:label><Label id="_IDGenLabel20" text="Section note"/></f:label>
+            <f:fields>
+              <Text id="_IDGenText" text="Prices are shown below" />
+            </f:fields>
+          </f:FormElement>
+
+        </f:formElements>
+      </f:FormContainer>
+    </f:formContainers>
+  </f:Form>
+  <!-- Table OUTSIDE the Form (read-only) -->
+  <Table id="DanMurphysPricingTable"
+         width="80%"
+         inset="false"
+         mode="None"
+         sticky="ColumnHeaders"
+         growing="true"
+         growingScrollToLoad="true"
+         items="{ path: 'prices' }">
+
+    <columns>
+      <Column id="_IDGenColumn" width="12rem"><header><Label id="_IDGenLabel21" text="Product Type"/></header></Column>
+      <Column id="_IDGenColumn1" width="10rem" hAlign="End"><header><Label id="_IDGenLabel22" text="Retail Price"/></header></Column>
+      <Column id="_IDGenColumn2" width="18rem" hAlign="End"><header><Label id="_IDGenLabel23" text="Proposed Margin At average Shelf Price"/></header></Column>
+      <Column id="_IDGenColumn3" width="14rem" hAlign="End"><header><Label id="_IDGenLabel24" text="Proposed Promotional Price"/></header></Column>
+    </columns>
+
+    <items>
+      <ColumnListItem id="_IDGenColumnListItem" type="Inactive">
+        <cells>
+          <!-- Your schema does not have submission.productType; use a suitable field -->
+          <Text id="_IDGenText1" text="{submission/category}" />
+          <Text id="_IDGenText2" text="{retailPrice}" />
+          <Text id="_IDGenText3" text="{proposedMargin}" />
+          <Text id="_IDGenText4" text="{proposedPromo}" />
+        </cells>
+      </ColumnListItem>
+    </items>
+  </Table>
+
+  <Toolbar id="_IDGenToolbar" design="Transparent">
+    <Title id="_IDGenTitle2" text="BWS Pricing Table"/>
+    <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+  </Toolbar>
+
+  <!-- Table OUTSIDE any f:Form to avoid ColumnLayout renderer error -->
+  <Table id="BWSPricingTable"
+         width="100%"
+         inset="false"
+         mode="None"
+         sticky="ColumnHeaders"
+         growing="true"
+         growingScrollToLoad="true"
+         items="{ path: 'prices' }">
+
+    <!-- Columns -->
+    <columns>
+      <!-- productType (mapped to submission/category; adjust as needed) -->
+      <Column id="_IDGenColumn5" width="12rem">
+        <header><Label id="_IDGenLabel25" text="Product Type"/></header>
+      </Column>
+
+      <!-- Retail Price -->
+      <Column id="_IDGenColumn6" width="10rem" hAlign="End">
+        <header><Label id="_IDGenLabel26" text="Retail Price"/></header>
+      </Column>
+
+      <!-- Proposed Margin At Average Shelf Price -->
+      <Column id="_IDGenColumn7" width="18rem" hAlign="End">
+        <header><Label id="_IDGenLabel27" text="Proposed Margin At Average Shelf Price"/></header>
+      </Column>
+
+      <!-- Proposed Promotional Price -->
+      <Column id="_IDGenColumn8" width="14rem" hAlign="End">
+        <header><Label id="_IDGenLabel28" text="Proposed Promotional Price"/></header>
+      </Column>
+    </columns>
+
+    <!-- Row template -->
+    <items>
+      <ColumnListItem id="_IDGenColumnListItem1" type="Inactive">
+        <cells>
+          <!-- Your CDS lacks submission.productType; using submission/category here -->
+          <Text id="_IDGenText5" text="{submission/category}" />
+
+          <Text id="_IDGenText6" text="{retailPrice}" />
+          <Text id="_IDGenText7" text="{proposedMargin}" />
+          <Text id="_IDGenText8" text="{proposedPromo}" />
+        </cells>
+      </ColumnListItem>
+    </items>
+
+  </Table>
+
+<!-- Tab 5 -->
+
+		<f:Form id="RangingLogisticsForm" editable="false" width="100%">
+			<f:title>
+			<core:Title id="_IDGenTitle6" text="Ranging &amp; Logistics"/>
+			</f:title>
+
+			<!-- Two columns across sizes -->
+			<f:layout>
+			<f:ColumnLayout id="RangingLogisticsLayout" columnsM="2" columnsL="2" columnsXL="2"/>
+			</f:layout>
+
+			<f:formContainers>
+			<f:FormContainer id="RangingLogisticsContainer">
+				<f:formElements>
+
+				<!-- Row 1: Units Per Store Per Week | Submission Reason -->
+				<f:FormElement id="feUnitsStoreWeekBWS">
+					<f:label>
+					<Label id="_IDGenLabel29" text="What is your proposed Units Per Store Per Week?" />
+					</f:label>
+					<f:fields>
+					<Input id="unitsStoreWeekBWSInput" value="{unitsStoreWeekBWS}" width="100%" editable="false"/>
+					</f:fields>
+				</f:FormElement>
+
+				<f:FormElement id="feSubmissionReason">
+					<f:label>
+					<Label id="_IDGenLabel30" text="Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?" />
+					</f:label>
+					<f:fields>
+					<Input id="submissionReasonInput" value="{submissionReason}" width="100%" editable="false"/>
+					</f:fields>
+				</f:FormElement>
+
+				<!-- Row 2: Stock Availability | FBE (boolean) -->
+				<f:FormElement id="feStockAvailability">
+					<f:label>
+					<Label id="_IDGenLabel31" text="When will this product be available for stock delivery within Endeavour?" />
+					</f:label>
+					<f:fields>
+					<Input id="stockAvailabilityInput" value="{stockAvailability}" width="100%" editable="false"/>
+					</f:fields>
+				</f:FormElement>
+
+				<f:FormElement id="feFbe">
+					<f:label>
+					<Label id="_IDGenLabel32" text="Would you like to learn more about Fulfilled By Endeavour (fbe) options?" />
+					</f:label>
+					<f:fields>
+					<Switch id="fbeSwitch" state="{fbe}" enabled="false"/>
+					</f:fields>
+				</f:FormElement>
+
+				<!-- Row 3: DSD Viability | Has Considered STM (boolean) -->
+				<f:FormElement id="feDsdViability">
+					<f:label>
+					<Label id="_IDGenLabel33" text="Do you have capability to provide Direct to Store Delivery (DSD) or Fulfilled by Endeavour Direct (fbe) for your product?" />
+					</f:label>
+					<f:fields>
+					<Input id="dsdViabilityInput" value="{dsdViability}" width="100%" editable="false"/>
+					</f:fields>
+				</f:FormElement>
+
+				<f:FormElement id="feHasConsideredStm">
+					<f:label>
+					<Label id="_IDGenLabel34" text="Do you have a potential deletion in your current portfolio of products ranged to Endeavour Group to facilitate speed to market launch of your new product?" />
+					</f:label>
+					<f:fields>
+					<Switch id="hasConsideredStmSwitch" state="{hasConsideredStm}" enabled="false"/>
+					</f:fields>
+				</f:FormElement>
+
+				<!-- Row 4: Product Deletion Statement (span 2 columns) -->
+				<f:FormElement id="feProductDeleteStm">
+					<f:label>
+					<Label id="_IDGenLabel35" text="What is the suggested product?" />
+					</f:label>
+					<!-- Span both columns -->
+					<f:layoutData>
+					<f:ColumnElementData id="_IDGenColumnElementData2"/>
+					</f:layoutData>
+					<f:fields>
+					<Input id="productDeleteStmInput" value="{productDeleteStm}" width="100%" editable="false"/>
+					</f:fields>
+				</f:FormElement>
+
+				</f:formElements>
+			</f:FormContainer>
+			</f:formContainers>
+		</f:Form>
+<!-- Tab 6 -->
+		
+	<f:Form id="AdditionalProductDetailsForm" editable="false" width="100%">
+		<f:title>
+		<core:Title id="_IDGenTitle7" text="Additional Product Details"/>
+		</f:title>
+
+		<!-- Two columns across sizes -->
+		<f:layout>
+		<f:ColumnLayout id="AdditionalProductDetailsLayout" columnsM="2" columnsL="2" columnsXL="2"/>
+		</f:layout>
+
+		<f:formContainers>
+		<f:FormContainer id="AdditionalProductDetailsContainer">
+			<f:formElements>
+
+			<!-- Row 1: Supplier Reference Code | Max Shelf Life -->
+			<f:FormElement id="feSupplierRefCode">
+				<f:label>
+				<Label id="_IDGenLabel36" text="What is your reference code for your product with in your business?" />
+				</f:label>
+				<f:fields>
+				<Input id="supplierRefCodeInput" value="{supplierRefCode}" width="100%" editable="false"/>
+				</f:fields>
+			</f:FormElement>
+
+			<f:FormElement id="feMaxShelfLife">
+				<f:label>
+				<Label id="_IDGenLabel37" text="What is the maximum shelf life of your product in days?" />
+				</f:label>
+				<f:fields>
+				<Input id="maxShelfLifeInput" value="{maxShelfLife}" width="100%" editable="false"/>
+				</f:fields>
+			</f:FormElement>
+
+			<!-- Row 2: TI Pallet Config | Is Hazardous (boolean) -->
+			<f:FormElement id="feTiPalletConfig">
+				<f:label>
+				<Label id="_IDGenLabel38" text="What is the number of cartons/cases on a layer of a pallet(TI)?" />
+				</f:label>
+				<f:fields>
+				<Input id="tiPalletConfigInput" value="{tiPalletConfig}" width="100%" editable="false"/>
+				</f:fields>
+			</f:FormElement>
+
+			<f:FormElement id="feIsHazardous">
+				<f:label>
+				<Label id="_IDGenLabel39" text="Is your submission considered as a hazardous or Dangerous goods?" />
+				</f:label>
+				<f:fields>
+				<Switch id="isHazardousSwitch" state="{isHazardous}" enabled="false"/>
+				</f:fields>
+			</f:FormElement>
+
+			<!-- Row 3: CDS Details (stateID) | Pack Material Type -->
+			<f:FormElement id="feCdsDetailsState">
+				<f:label>
+				<Label id="_IDGenLabel40" text="What is the post code(s)where to your product's furnished goods are located?" />
+				</f:label>
+				<f:fields>
+				<!-- If you intended human-readable state/postcode, consider binding to {cdsDetails/cdsState} -->
+				<Input id="cdsDetailsStateInput" value="{cdsDetails/stateID}" width="100%" editable="false"/>
+				</f:fields>
+			</f:FormElement>
+
+			<f:FormElement id="fePackMaterialType">
+				<f:label>
+				<Label id="_IDGenLabel41" text="What material does your product's lowest sellable unit come in?" />
+				</f:label>
+				<f:fields>
+				<Input id="packMaterialTypeInput" value="{packMaterialType}" width="100%" editable="false"/>
+				</f:fields>
+			</f:FormElement>
+
+			<!-- Row 4: HI Pallet Config (span 2 columns) -->
+			<f:FormElement id="feHiPalletConfig">
+				<f:label>
+				<Label id="_IDGenLabel42" text="What is the number of layers of Cartons/Cases of a pallet(HI)" />
+				</f:label>
+				<!-- Span both columns -->
+				<f:layoutData>
+				<f:ColumnElementData id="_IDGenColumnElementData3"/>
+				</f:layoutData>
+				<f:fields>
+				<Input id="hiPalletConfigInput" value="{hiPalletConfig}" width="100%" editable="false"/>
+				</f:fields>
+			</f:FormElement>
+
+			</f:formElements>
+		</f:FormContainer>
+		</f:formContainers>
+	</f:Form>
+		<!-- Table -->	
+	<Table id="ProductMeasurementsTable"
+			width="100%"
+			inset="false"
+			mode="None"
+			sticky="ColumnHeaders"
+			growing="false"
+			items="{ path: '.' }">
+
+		<!-- Columns -->
+		<columns>
+		<!-- Product Type -->
+		<Column id="_IDGenColumn9" width="14rem">
+			<header><Label id="_IDGenLabel43" text="Product Type"/></header>
+		</Column>
+
+		<!-- Height (mm) -->
+		<Column id="_IDGenColumn10" width="12rem" hAlign="End">
+			<header><Label id="_IDGenLabel44" required="true" text="Height (in millimeters)"/></header>
+		</Column>
+
+		<!-- Width (mm) -->
+		<Column id="_IDGenColumn11" width="12rem" hAlign="End">
+			<header><Label id="_IDGenLabel45" required="true" text="Width (in millimeters)"/></header>
+		</Column>
+
+		<!-- Length (mm) -->
+		<Column id="_IDGenColumn12" width="12rem" hAlign="End">
+			<header><Label id="_IDGenLabel46" required="true" text="Length (in millimeters)"/></header>
+		</Column>
+
+		<!-- Weight (kg) -->
+		<Column id="_IDGenColumn13" width="12rem" hAlign="End">
+			<header><Label id="_IDGenLabel47" required="true" text="Weight (in kilograms)"/></header>
+		</Column>
+		</columns>
+
+		<!-- Row template (read-only cells) -->
+		<items>
+		<ColumnListItem id="_IDGenColumnListItem2" type="Inactive">
+			<cells>
+			<!-- Change to {submission/productType} if you add that property -->
+			<Text id="_IDGenText9" text="{submission/category}" />
+
+			<!-- Measurements from PackSizes -->
+			<Text id="_IDGenText10" text="{height}" />
+			<Text id="_IDGenText11" text="{width}" />
+			<Text id="_IDGenText12" text="{length}" />
+			<Text id="_IDGenText13" text="{weight}" />
+			</cells>
+		</ColumnListItem>
+		</items>
+	</Table>
+<!-- Tab 7 -->	
+		<f:Form id="CostDetailsForm" editable="false" width="100%">
+			<f:title>
+			<core:Title id="_IDGenTitle8" text="Cost Details"/>
+			</f:title>
+
+			<!-- Two columns across sizes -->
+			<f:layout>
+			<f:ColumnLayout id="CostDetailsLayout" columnsM="2" columnsL="2" columnsXL="2"/>
+			</f:layout>
+
+			<f:formContainers>
+			<f:FormContainer id="CostDetailsContainer">
+				<f:formElements>
+
+				<!-- Single field: Has State Cost -->
+				<f:FormElement id="feHasStateCost">
+					<f:label>
+					<Label id="_IDGenLabel48" text="Do you have any state specific cost price deals or charges for your product?" />
+					</f:label>
+					<f:fields>
+					<!-- Boolean displayed as Switch -->
+					<Switch id="hasStateCostSwitch" state="{hasStateCost}" enabled="false"/>
+					</f:fields>
+				</f:FormElement>
+
+				</f:formElements>
+			</f:FormContainer>
+			</f:formContainers>
+		</f:Form>
+<!-- Table -->
+		
+
+		<Toolbar id="_IDGenToolbar1" design="Transparent">
+			<Title id="_IDGenTitle5" />
+			<ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+		</Toolbar>
+
+		<!-- Bind rows either to the submission's costDetails or to the entity set -->
+		<!-- Option 1 (inside a Submission OP): items="{ path: 'costDetails' }" -->
+		<!-- Option 2 (List Report / standalone): items="{ path: '/costDetails' }" -->
+		<Table id="CostDetailsTbl"
+				width="100%"
+				inset="false"
+				mode="None"
+				sticky="ColumnHeaders"
+				growing="true"
+				growingScrollToLoad="true"
+				items="{ path: 'costDetails' }">
+
+			<!-- Columns -->
+			<columns>
+			<Column id="_IDGenColumn14" width="12rem">
+				<header><Label id="_IDGenLabel49" text="State"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn15" width="16rem">
+				<header><Label id="_IDGenLabel50" text="Are State Specific Cost Applicable"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn16" width="12rem" hAlign="End">
+				<header><Label id="_IDGenLabel51" text="First Cost Price"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn17" width="14rem" hAlign="End">
+				<header><Label id="_IDGenLabel52" text="Off Invoice $ Deal Value"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn18" width="14rem" hAlign="End">
+				<header><Label id="_IDGenLabel53" text="Off Invoice % Deal Value"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn19" width="12rem" hAlign="End">
+				<header><Label id="_IDGenLabel54" text="Misc $ Deal Value"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn20" width="14rem" hAlign="End">
+				<header><Label id="_IDGenLabel55" text="Misc Deal % Value"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn21" width="12rem" hAlign="End">
+				<header><Label id="_IDGenLabel56" text="Freight $ Value"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn22" width="12rem" hAlign="End">
+				<header><Label id="_IDGenLabel57" text="Freight % Value"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn23" width="14rem" hAlign="End">
+				<header><Label id="_IDGenLabel58" text="Misc $ Change Value"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn24" width="14rem" hAlign="End">
+				<header><Label id="_IDGenLabel59" text="Misc % Change Value"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn25" width="12rem" hAlign="End">
+				<header><Label id="_IDGenLabel60" text="Deferred $ Deal"/></header>
+			</Column>
+
+			<Column id="_IDGenColumn26" width="12rem" hAlign="End">
+				<header><Label id="_IDGenLabel61" text="Deferred % Deal"/></header>
+			</Column>
+			</columns>
+
+			<!-- Row template (read-only) -->
+			<items>
+			<ColumnListItem id="_IDGenColumnListItem3" type="Inactive">
+				<cells>
+				<!-- Your schema shows stateID; if you have a human-readable state name, bind it instead -->
+				<Text id="_IDGenText14" text="{stateID}" />
+
+				<!-- Submission-level flag (association exists on CostDetails) -->
+				<Text id="_IDGenText15" text="{submission/hasStateCost}" />
+
+				<Text id="_IDGenText16" text="{firstCostPrice}" />
+				<Text id="_IDGenText17" text="{offInvoiceDealVal}" />
+				<Text id="_IDGenText18" text="{offInvoiceDealValPer}" />
+				<Text id="_IDGenText19" text="{miscDealVal}" />
+				<Text id="_IDGenText20" text="{miscDealValPer}" />
+				<Text id="_IDGenText21" text="{freightValue}" />
+				<Text id="_IDGenText22" text="{freightValuePer}" />
+				<Text id="_IDGenText23" text="{miscChangeValue}" />
+				<Text id="_IDGenText24" text="{miscChargeValuePer}" />
+				<Text id="_IDGenText25" text="{deferredDeal}" />
+				<Text id="_IDGenText26" text="{deferredDealPer}" />
+				</cells>
+			</ColumnListItem>
+			</items>
+
+		</Table>
+<!-- Tab 8 -->
+  <f:Form id="StateSpecificCostsForm" editable="false" width="100%">
+    <f:title>
+      <core:Title id="_IDGenTitle10" text="Container Deposit Scheme"/>
+    </f:title>
+
+    <!-- Two columns across sizes -->
+    <f:layout>
+      <f:ColumnLayout id="StateSpecificCostsLayout" columnsM="2" columnsL="2" columnsXL="2"/>
+    </f:layout>
+
+    <f:formContainers>
+      <f:FormContainer id="StateSpecificCostsContainer">
+        <f:formElements>
+
+          <!-- CDS Applicable: RadioButtonGroup Yes/No (read-only) -->
+          <f:FormElement id="feCdsApplicable">
+            <f:label>
+              <Label id="_IDGenLabel62" text="Is your Product Container Deposit Scheme (CDS) applicable?" />
+            </f:label>
+            <f:fields>
+              <Switch id="_IDcdsApplicable" state="{cdsApplicable}" enabled="false"/>          
+            </f:fields>
+          </f:FormElement>
+
+        </f:formElements>
+      </f:FormContainer>
+    </f:formContainers>
+  </f:Form>
+<!-- Table -->
+
+  <f:SimpleForm
+      id="cdsDetailsSimpleForm"
+      editable="false"
+      layout="ResponsiveGridLayout"
+      labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+      adjustLabelSpan="false"
+      columnsXL="2" columnsL="2" columnsM="2" 
+      width="100%">
+
+    <Title id="_IDGenTitle11" text="CDS Details"/>
+
+    <!-- Empty label to keep grid alignment -->
+    <Label id="_IDGenLabel63" text=""/>
+
+    <!-- Same read-only table -->
+ 
+
+
+
+  </f:SimpleForm>
+
+<Table id="cdsDetailsTable"
+       width="100%"
+       inset="false"
+       mode="None"
+       sticky="ColumnHeaders"
+       growing="true"
+       growingScrollToLoad="true"
+       busyIndicatorDelay="0"
+       class="sapUiSizeCondensed sapUiResponsiveMargin"
+       items="{ path: 'cdsDetails' }">
+
+  <columns>
+    <Column id="colValueType" width="12rem" hAlign="Begin">
+      <header><Label id="_IDGenLabel65" text="Value Type" /></header>
+    </Column>
+
+    <Column id="colApplicable" width="10rem" hAlign="Begin">
+      <header><Label id="_IDGenLabel66" text="Cds Applicable" /></header>
+    </Column>
+
+    <Column id="colServiceCost" width="18rem" hAlign="End">
+      <header><Label id="_IDGenLabel67" text="CDSService Cost per carton" /></header>
+    </Column>
+
+    <Column id="colRegNo" width="14rem" hAlign="Begin">
+      <header><Label id="_IDGenLabel68" text="Beverages Register Number" /></header>
+    </Column>
+  </columns>
+
+  <items>
+    <ColumnListItem id="_IDGenColumnListItem4" type="Inactive">
+      <cells>
+        <!-- Value Type: choose the correct CDSDetails field name (cdsState or valueType) -->
+        <Text id="_IDGenText27" text="{cdsDetails/cdsState}" />  <!-- or use {valueType} if that's your actual property -->
+
+        <!-- Cds Applicable comes from the parent Submissions entity via association -->
+        <Text id="_IDGenText28" text="{= ${submission/cdsApplicable} ? 'Yes' : 'No' }" />
+
+        <!-- CDSService Cost per carton -->
+        <Text id="_IDGenText29" text="{cdsDetails/cdsServiceCost}" />
+
+        <!-- Beverages Register Number -->
+        <Text id="_IDGenText30" text="{cdsDetails/cdsRegNumber}" />
+      </cells>
+    </ColumnListItem>
+  </items>
+</Table>
+
+
+	</VBox>
+	
+</core:FragmentDefinition>

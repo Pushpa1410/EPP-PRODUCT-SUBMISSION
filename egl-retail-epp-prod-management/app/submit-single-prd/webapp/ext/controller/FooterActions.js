@@ -24,55 +24,213 @@ sap.ui.define([
 
     },
 
+
+
+    onCountryChanged: function () {
+      const oAPI = this.base.getExtensionAPI();
+      const ctx = oAPI.getBindingContext();
+      // 1) Clear state when country changes
+      ctx.setProperty("stateOrigin", null);
+      // (FE will re-filter the State value help because you already defined SideEffects)
+    },
+
     onPressSubmit: function () {
+      var oFooter = sap.ui.require("esp/productsubmission/submitsingleprd/ext/controller/FooterActions");
+      var oView = this._view || (typeof this.getView === "function" && this.getView());
+      const oCtx = oView.getBindingContext();
+      const oModel = oCtx?.getModel();
+
+      const oMM = sap.ui.getCore().getMessageManager();
+      var oOP = this._view.getAggregation('content')[0];
+      var oAnchorBar = oOP.getAggregation("_anchorBar");
+      if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
+
+      var sCurrentKey = oAnchorBar.getSelectedKey();
+      var oBinding = oView.getController().currentBinding;
+      var sPath = oBinding.getPath();
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics") {
+        oMM.removeAllMessages();
+        const orderUnit = oCtx.getProperty("orderUnit");
+        const submissionReason = oCtx.getProperty("submissionReason");
+        const stockAvailability = oCtx.getProperty("stockAvailability");
+        const productDeleteStm = oCtx.getProperty("productDeleteStm");
+        const dsdViability = oCtx.getProperty("dsdViability");
+
+
+        if (!orderUnit || String(orderUnit).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is your proposed Units Per Store Per Week?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/orderUnit`,
+            processor: oModel
+          }));
+        } else if (!submissionReason || String(submissionReason).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "Are you submitting for Local Ranging, Seasonal / Job Buy, or the next available Range Review?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/submissionReason`,
+            processor: oModel
+          }));
+        }
+        else if (!stockAvailability || String(stockAvailability).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "When will this product be available for stock delivery within Endeavour?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/stockAvailability`,
+            processor: oModel
+          }));
+        }
+        else if (!dsdViability || String(dsdViability).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "Do you have capability to provide Direct to Store Delivery (DSD) or Fulfilled by Endeavour Direct (fbe) for your product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/dsdViability`,
+            processor: oModel
+          }));
+        }
+        else if (!productDeleteStm || String(productDeleteStm).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the suggested product?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/productDeleteStm`,
+            processor: oModel
+          }));
+        }
+        else {
+          oFooter.onPressNavigateTOSubmit(this);
+        }
+      } else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail") {
+        oMM.removeAllMessages();
+        const maxShelfLife = oCtx.getProperty("maxShelfLife");
+        const isHazardous = oCtx.getProperty("isHazardous");
+        const packMaterialType = oCtx.getProperty("packMaterialType");
+        const tiPalletConfig = oCtx.getProperty("tiPalletConfig");
+        const hiPalletConfig = oCtx.getProperty("hiPalletConfig");
+        if (!maxShelfLife || String(maxShelfLife).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the maximum shelf life of your product in days?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/maxShelfLife`,
+            processor: oModel
+          }));
+        } else if (!isHazardous || String(isHazardous).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "Is your submission considered as a hazardous or Dangerous goods?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/isHazardous`,
+            processor: oModel
+          }));
+        } else if (!hiPalletConfig || String(hiPalletConfig).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the number of layers of Cartons/Cases of a pallet(HI)",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/hiPalletConfig`,
+            processor: oModel
+          }));
+        }
+        else if (!packMaterialType || String(packMaterialType).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What material does your product''s lowest sellable unit come in?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/packMaterialType`,
+            processor: oModel
+          }));
+        } else if (!tiPalletConfig || String(tiPalletConfig).trim() === "") {
+          oMM.addMessages(new Message({
+            message: "What is the number of cartons/cases on a layer of a pallet(TI)?”.",
+            type: sap.ui.core.MessageType.Error,
+            target: `${sPath}/tiPalletConfig`,
+            processor: oModel
+          }));
+        }
+        else {
+          oFooter.onPressNavigateTOSubmit(this);
+        }
+      }
+      else {
+        oFooter.onPressNavigateTOSubmit(this);
+      }
+    },
+    onPressNavigateTOSubmit: function (oController) {
+      var that = oController;
+
+      // Resolve all footer buttons once (we'll toggle visibility depending on user choice)
       var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
       var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
       var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
       var oConfirmBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::Confirm");
       var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
-      if (oSubmitButton) { oSubmitButton.setVisible(false); }
-      if (oBackButton) { oBackButton.setVisible(false); }
-      if (oNextButton) { oNextButton.setVisible(false); }
-      if (oConfirmBtn) { oConfirmBtn.setVisible(true); }
-      if (oSaveBtn) { oSaveBtn.setVisible(true); }
+      sap.m.MessageBox.confirm("Do you want to Submit?", {
+        title: "Confirm",
+        actions: [sap.m.MessageBox.Action.OK, sap.m.MessageBox.Action.CANCEL],
+        emphasizedAction: sap.m.MessageBox.Action.OK,
+        onClose: function (sAction) {
+          if (sAction === sap.m.MessageBox.Action.OK) {
+            var oView = that._view || (typeof that.getView === "function" && that.getView());
+            const oProgress = oView.getModel("progressModel");
+            if (oProgress) {
+              oProgress.setProperty("/labels", "Step 9- Review");
+            }
 
-      var oOP = this._view.getAggregation('content')[0];
-      var oAnchorBar = oOP.getAggregation("_anchorBar");
-      if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
+            if (oSubmitButton) { oSubmitButton.setVisible(false); }
+            if (oBackButton) { oBackButton.setVisible(false); }
+            if (oNextButton) { oNextButton.setVisible(false); }
+            if (oConfirmBtn) { oConfirmBtn.setVisible(true); }
+            if (oSaveBtn) { oSaveBtn.setVisible(true); }
 
-      // Collect all navigation targets (sections or subsections)
-      var aSections = (oOP.getSections && oOP.getSections()) || [];
-      var sCurrentKey = oAnchorBar.getSelectedKey();
-      var aTargets = [];
-      aSections.forEach(function (oSection) {
-        var aSubs = oSection.getSubSections && oSection.getSubSections();
-        if (aSubs && aSubs.length) {
-          aSubs.forEach(function (oSub) { aTargets.push(oSub); });
-        } else {
-          aTargets.push(oSection);
+            var oOP = that._view.getAggregation('content')[0];
+            var oAnchorBar = oOP.getAggregation("_anchorBar");
+            if (!oAnchorBar || typeof oAnchorBar.attachSelect !== "function") { return; }
+
+            // Collect all navigation targets (sections or subsections)
+            var aSections = (oOP.getSections && oOP.getSections()) || [];
+            var aTargets = [];
+            aSections.forEach(function (oSection) {
+              var aSubs = oSection.getSubSections && oSection.getSubSections();
+              if (aSubs && aSubs.length) {
+                aSubs.forEach(function (oSub) { aTargets.push(oSub); });
+              } else {
+                aTargets.push(oSection);
+              }
+            });
+
+            if (!aTargets.length) {
+              sap.m.MessageToast.show("No sections available.");
+              return;
+            }
+
+            // Pick the last target (you were using index 19; keep that if intentional)
+            var oLastTarget = aTargets[19] || aTargets[aTargets.length - 1];
+            var sLastId = oLastTarget && oLastTarget.getId && oLastTarget.getId();
+
+            // Update the AnchorBar selection to last
+            if (oAnchorBar && typeof oAnchorBar.setSelectedKey === "function" && sLastId) {
+              oAnchorBar.setSelectedKey(sLastId);
+            }
+
+            // Scroll the ObjectPage to the last section
+            if (typeof oOP.scrollToSection === "function" && sLastId) {
+              oOP.scrollToSection(sLastId, 0);
+
+              oOP.setSelectedSection(oLastTarget);
+              oOP.getAggregation("_anchorBar").getItems().forEach(function (oItem) {
+                if (oItem.getText() === oLastTarget.getTitle()) {
+                  oItem.setEnabled(true);
+                } else {
+                  oItem.setEnabled(false);
+                }
+              });
+            }
+          } else {
+            // User cancelled: restore original footer visibility (optional)
+            if (oSubmitButton) { oSubmitButton.setVisible(true); }
+            if (oBackButton) { oBackButton.setVisible(true); }
+            if (oNextButton) { oNextButton.setVisible(true); }
+            if (oConfirmBtn) { oConfirmBtn.setVisible(false); }
+            if (oSaveBtn) { oSaveBtn.setVisible(false); }
+          }
         }
       });
-
-      if (!aTargets.length) {
-        sap.m.MessageToast.show("No sections available.");
-        return;
-      }
-
-      // Pick the last target
-      var oLastTarget = aTargets[8];
-      // var oLastTarget = aSections[aSections.length - 1];
-      var sLastId = oLastTarget.getId && oLastTarget.getId();
-
-      // Update the AnchorBar selection to last
-      if (oAnchorBar && typeof oAnchorBar.setSelectedKey === "function" && sLastId) {
-        oAnchorBar.setSelectedKey(sLastId);
-      }
-
-      // Scroll the ObjectPage to the last section
-      if (typeof oOP.scrollToSection === "function" && sLastId) {
-        oOP.scrollToSection(sLastId, 0);
-      }
-
     },
 
     onPressNext: async function () {
@@ -470,8 +628,10 @@ sap.ui.define([
         var lbl = "Step 8 — Container Deposit Scheme";
       }
 
+      const oCtx = oView.getBindingContext();
+
       if (oProgress) {
-        //var total = aTargets.length;
+
         var total = 8;
         var step = 100 / total;
         var pct = Number(((iNext + 1) * step).toFixed(2));  // 12.5, 25, 37.5, ..., 100
@@ -480,6 +640,7 @@ sap.ui.define([
         oProgress.setProperty("/currentIndex", iNext);
         oProgress.setProperty("/percent", pct);
         oProgress.setProperty("/labels", lbl);
+        oCtx.setProperty("Progress", pct);
       }
 
 
@@ -626,12 +787,53 @@ sap.ui.define([
       return p;
     },
 
+    //original
+    // onPressCancel: function (oEvent) {
+    //   new Promise(function (resolve) {
+    //     sap.m.MessageBox.confirm(
+    //       "You are closing the submission form. Do you want to save a draft and continue later?",
+    //       {
+    //         icon: sap.m.MessageBox.Icon.WARNING,
+    //         title: "Confirm Cancel",
+    //         actions: [sap.m.MessageBox.Action.YES, sap.m.MessageBox.Action.NO],
+    //         onClose: function (sAction) {
+    //           resolve(sAction === sap.m.MessageBox.Action.YES);
+    //         }
+    //       }
+    //     );
+    //   }).then(function (bConfirmed) {
+    //     if (!bConfirmed) {
+    //       return;
+    //     }
+    //     const oView = this._view || (typeof this.getView === "function" && this.getView());
+    //     var oContext = oView.getBindingContext();
+    //     oContext.delete("$direct").then(function () {
 
+    //     }).catch(function (oError) {
+    //       HTMLFormControlsCollection.log(oError);
+    //     });
+    //     window.top.location.replace("#Shell-home");
+    //     var oProgress = oView.getModel("progressModel");
 
-    productCancel: function (oEvent) {
+    //     if (oProgress) {
+
+    //       oProgress.setProperty("/labels", "Step 1- Supplier Details");
+    //     }
+    //     var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
+    //     var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
+    //     if (oNextButton) { oNextButton.setVisible(true); }
+    //     if (oBackButton) { oBackButton.setVisible(false); }
+
+    //     var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
+    //     if (oSaveBtn) { oSaveBtn.setVisible(false); }
+    //   }.bind(this)); // bind 'this' so inside then() you can access controller instance
+    // },
+
+    onPressCancel: function (oEvent) {
+      var oFooter = sap.ui.require("esp/productsubmission/submitsingleprd/ext/controller/FooterActions");
       new Promise(function (resolve) {
         sap.m.MessageBox.confirm(
-          "Do you want to cancel?",
+          "You are closing the submission form. Do you want to save a draft and continue later?",
           {
             icon: sap.m.MessageBox.Icon.WARNING,
             title: "Confirm Cancel",
@@ -643,28 +845,40 @@ sap.ui.define([
         );
       }).then(function (bConfirmed) {
         if (!bConfirmed) {
-          return;
+          // 👉 User clicked NO → call your method
+          oFooter._navigateToFirstTab(this);
+          return; // exit after calling test()
         }
-           const oView = this._view || (typeof this.getView === "function" && this.getView());
-          var oContext = oView.getBindingContext();
-    oContext.delete("$direct").then(function () {
-      
-    }).catch(function (oError) {
-       HTMLFormControlsCollection.log(oError);
-    });
-    window.top.location.replace("#Shell-home");
-        var oProgress = oView.getModel("progressModel");
-       
-        if (oProgress) {
 
+        // 👉 User clicked YES → proceed with your existing YES flow
+        const oView = this._view || (typeof this.getView === "function" && this.getView());
+        const oContext = oView.getBindingContext();
+
+        // If this is intended to discard the current draft, keep it; otherwise remove this block.
+        oContext.delete("$direct").then(function () {
+          // Successfully deleted (discarded) context/draft
+        }).catch(function (oError) {
+          // Use a valid logger
+          console.error(oError);
+          sap.m.MessageBox.error(oError.message || "Failed to discard draft/context");
+        });
+
+        // Navigate back to FLP home
+        window.top.location.replace("#Shell-home");
+
+        // Update progress model label (optional UI reset)
+        const oProgress = oView.getModel("progressModel");
+        if (oProgress) {
           oProgress.setProperty("/labels", "Step 1- Supplier Details");
         }
-        var oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
-        var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
+
+        // Footer buttons visibility reset
+        const oNextButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::ExtObjectPage");
+        const oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
         if (oNextButton) { oNextButton.setVisible(true); }
         if (oBackButton) { oBackButton.setVisible(false); }
 
-        var oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
+        const oSaveBtn = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::savebtn");
         if (oSaveBtn) { oSaveBtn.setVisible(false); }
       }.bind(this)); // bind 'this' so inside then() you can access controller instance
     },
@@ -733,7 +947,7 @@ sap.ui.define([
       if (typeof oOP.scrollToSection === "function" && sNextId) {
         oOP.scrollToSection(sNextId, 0); // 0 ms or provide a duration
       }
-   
+
       /* ************ Progress bar (decrease) ************ */
       var oView = this._view || (typeof this.getView === "function" && this.getView());
       var oProgress = oView.getModel("progressModel");
@@ -791,6 +1005,9 @@ sap.ui.define([
       if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::ContainerDepositScheme" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::rangingLogistics" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::pricingPromoDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::prodSpecsSection") {
         oNextButton.setVisible(true);
       } else { oNextButton.setVisible(false); }
+      if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::CustomSection::SupplierReview") {
+        oNextButton.setVisible(false);
+      }
       //Progressbar
 
       this._syncProgressWithSectionIndex(aTargets, iPrev);
@@ -802,29 +1019,71 @@ sap.ui.define([
     //   //   this.base.getView().getController()._saveDocument();
     //   this._controller._saveDocument();
     // },
-    
-onPressSave: function () {
-  sap.m.MessageBox.confirm(
-    "Do you want to submit the changes?", // Confirmation text
-    {
-      title: "Confirm Submit",            // Dialog title
-      actions: [sap.m.MessageBox.Action.OK, sap.m.MessageBox.Action.CANCEL],
-      emphasizedAction: sap.m.MessageBox.Action.OK,
-      onClose: function (oAction) {
-        if (oAction === sap.m.MessageBox.Action.OK) {
-          // Proceed with save
-          this._controller._saveDocument();
+
+    // onPressSave: function () {
+    //   sap.m.MessageBox.confirm(
+    //     "Do you want to submit the changes?", // Confirmation text
+    //     {
+    //       title: "Confirm Submit",            // Dialog title
+    //       actions: [sap.m.MessageBox.Action.OK, sap.m.MessageBox.Action.CANCEL],
+    //       emphasizedAction: sap.m.MessageBox.Action.OK,
+    //       onClose: function (oAction) {
+    //         if (oAction === sap.m.MessageBox.Action.OK) {
+    //           // Proceed with save
+    //         }
+    //       }.bind(this) // Ensure 'this' refers to your controller extension
+    //     }
+    //   );
+    // },
+
+
+
+    onPressSave: function () {
+
+
+      sap.m.MessageBox.confirm(
+        "Do you want to submit the changes?",
+        {
+          title: "Confirm Submit",
+          actions: [sap.m.MessageBox.Action.OK, sap.m.MessageBox.Action.CANCEL],
+          emphasizedAction: sap.m.MessageBox.Action.OK,
+          onClose: async function (oAction) {
+            if (oAction === sap.m.MessageBox.Action.OK) {
+              var oView = this._view || (typeof this.getView === "function" && this.getView());      // FE controller extension
+              const oCtx = oView.getBindingContext();  // V4 Context
+
+              try {
+                // ✅ V4 way: set on the context, not the model
+                await oCtx.setProperty("status", "Submitted");
+                // Alternative: await oCtx.update({ status: "Submitted" });
+
+                // Then trigger FE save (handles draft save/activate)
+                await this._controller._saveDocument();
+
+                sap.m.MessageToast.show("Product Submitted Sucessfully");
+                  window.top.location.replace("#Shell-home");
+              } catch (e) {
+                sap.m.MessageBox.error(e.message || "Save failed");
+              }
+            }
+          }.bind(this)
         }
-      }.bind(this) // Ensure 'this' refers to your controller extension
+      );
+
+    },
+
+
+    _navigateToFirstTab: function (controller) {
+          var that = controller;
+        var oView = that._view || (typeof that.getView === "function" && that.getView());
+       const oProgress = oView.getModel("progressModel");
+    if (oProgress) {
+      oProgress.setProperty("/labels", "Step 1- Supplier Details");
     }
-  );
-},
-
-
-    _navigateToFirstTab: function () {
+  
 
       try {
-        const oView = this._view || (typeof this.getView === "function" && this.getView());
+        const oView = that._view || (typeof that.getView === "function" && that.getView());
         const oOP = oView && oView.getAggregation && oView.getAggregation('content')[0];
         const oAnchorBar = oOP && oOP.getAggregation && oOP.getAggregation("_anchorBar");
 

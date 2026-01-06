@@ -5,9 +5,9 @@
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
-     "version": "${version}"
+      "version": "${version}"
     },
-     "crossNavigation": {
+    "crossNavigation": {
       "inbounds": {
         "display": {
           "semanticObject": "submitsingle",
@@ -20,7 +20,7 @@
         }
       }
     },
-    "title": "Submit a New Product",
+    "title": "Submit New Product",
     "description": "{{appDescription}}",
     "resources": "resources.json",
     "sourceTemplate": {
@@ -106,9 +106,9 @@
       }
     },
     "resources": {
-       "css":[
+      "css": [
         {
-          "uri":"css/style.css"
+          "uri": "css/style.css"
         }
       ]
     },
@@ -164,8 +164,8 @@
                       "requiresSelection": false,
                       "text": "Next"
                     },
-                  "productCancel": {
-                      "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.productCancel",
+                    "productCancel": {
+                      "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressCancel",
                       "visible": true,
                       "enabled": true,
                       "text": "Cancel"
@@ -184,11 +184,23 @@
                       "press": "esp.productsubmission.submitsingleprd.ext.controller.FooterActions.onPressSave",
                       "visible": false,
                       "enabled": true,
-                      "text": "Submit",
+                      "text": "Save",
                       "position": {
                         "placement": "After",
                         "anchor": "productCancel"
                       }
+                    }
+                  }
+                },
+                "body": {
+                  "sections": {
+                    "SupplierReview": {
+                      "template": "esp.productsubmission.submitsingleprd.ext.fragment.SupplierReview",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "i18nReviewProductSubmission"
+                      },
+                      "title": "Review"
                     }
                   }
                 }
