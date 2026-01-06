@@ -431,13 +431,20 @@ annotate service.ProductSubmissions with @(
                 Label: 'Carton / Case Size',
                 Value: size
             },
+
+               {
+                $Type: 'UI.DataField',
+                Value: packSizes.hasGtin,
+                Label: 'Does your product have a GTIN (Barcode)?',
+            },
+
    
 
             // GTIN inputs for each pack type
             {
                 $Type: 'UI.DataField',
                 Label: 'Please provide the GTIN (Barcode) ',
-                Value: gtin
+                Value: packSizes.gtin
             }
         ],
     },
@@ -551,7 +558,7 @@ annotate service.ProductSubmissions with @(
             },
             {
                 $Type: 'UI.DataField',
-                Value: stateID,
+                Value: goodsLocation,
                 Label: 'What is the post code(s)where to your product''s furnished goods are located?',
             },
             {
@@ -738,7 +745,7 @@ annotate service.ProductSubmissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the name of your business',              
-                Value: supplier.description
+                Value: supplierID
             },
             {
                 $Type: 'UI.DataField',
@@ -878,12 +885,12 @@ annotate service.ProductSubmissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Select the applicable pack sizes that your product can be sold as. (MULTIPACK)',
-                Value: size //not defined field name
+                Value: packSizes.size //not defined field name
             },
             {
                 $Type: 'UI.DataField',
                 Label: 'Multipack Size',
-                Value: size
+                Value: packSizes.size
             },
  
             // Standard drinks (informational / computed)
@@ -897,22 +904,29 @@ annotate service.ProductSubmissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Select the applicable pack sizes that your product can be sold as',
-                Value: size
+                Value: packSizes.size
             },
  
             // Carton/Case Size
             {
                 $Type: 'UI.DataField',
                 Label: 'Carton / Case Size',
-                Value: size
+                Value: packSizes.size
             },
    
  
+            {
+                $Type: 'UI.DataField',
+                Value: packSizes.hasGtin,
+                Label: 'Does your product have a GTIN (Barcode)?',
+            },
+
+
             // GTIN inputs for each pack type
             {
                 $Type: 'UI.DataField',
                 Label: 'Please provide the GTIN (Barcode) ',
-                Value: gtin
+                Value: packSizes.gtin
             },
  
         ]
@@ -1429,11 +1443,46 @@ annotate service.ProductSubmissions with {
 };
 
 annotate service.ProductSubmissions with {
-    countryOrigin @Common.FieldControl : #Mandatory
+    countryOrigin @(
+        Common.FieldControl : #Mandatory,
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Country',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : countryOrigin,
+                    ValueListProperty : 'countryCode',
+                },
+            ],
+            Label : 'Country',
+        },
+        Common.ValueListWithFixedValues : true,
+    )
 };
 
 annotate service.ProductSubmissions with {
-    stateOrigin @Common.FieldControl : #Mandatory
+    stateOrigin @(
+        Common.FieldControl : #Mandatory,
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'State',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : stateOrigin,
+                    ValueListProperty : 'stateDescription',
+                },
+                {
+                    $Type : 'Common.ValueListParameterIn',
+                    ValueListProperty : 'countryCode',
+                    LocalDataProperty : countryOrigin,
+                },
+            ],
+            Label : 'State',
+        },
+        Common.ValueListWithFixedValues : true,
+    )
 };
 
 annotate service.ProductSubmissions with {
@@ -1471,7 +1520,22 @@ annotate service.ProductSubmissions with {
 };
 
 annotate service.ProductSubmissions with {
-    currency @Common.FieldControl : #Mandatory
+    currency @(
+        Common.FieldControl : #Mandatory,
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Currency',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : currency,
+                    ValueListProperty : 'currencyCode',
+                },
+            ],
+            Label : 'Currency',
+        },
+        Common.ValueListWithFixedValues : true,
+    )
 };
 
 annotate service.ProductSubmissions with {
@@ -1545,5 +1609,15 @@ annotate service.ProductSubmissions with {
 
 annotate service.ProductSubmissions with {
     supplierID @Common.FieldControl : #Mandatory
+};
+
+annotate service.Country with {
+    countryCode @(
+        Common.Text : countryDescription,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+)};
+
+annotate service.Currency with {
+    currencyCode @Common.Text : currencyDesc
 };
 

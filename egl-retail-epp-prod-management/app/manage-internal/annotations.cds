@@ -27,7 +27,7 @@ annotate service.Submissions with @(
             },
             {
                 $Type: 'UI.DataField',
-                Value: cdsDetails.stateID,
+                Value: goodsLocation,
                 Label: 'What is the post code(s)where to your product''s furnished goods are located?',
             },
             {
@@ -79,7 +79,7 @@ annotate service.Submissions with @(
             },
             {
                 $Type: 'UI.DataField',
-                Value: cdsDetails.stateID,
+                Value: goodsLocation,
                 Label: 'What is the post code(s)where to your product''s furnished goods are located?',
             },
             {
@@ -225,7 +225,7 @@ annotate service.Submissions with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the name of your business',
-                Value: supplier.description
+                Value: supplierID
             },
             {
                 $Type: 'UI.DataField',
@@ -394,7 +394,7 @@ annotate service.Submissions with @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Please provide the GTIN (Barcode) ',
-                Value: packSizes.gtin
+                Value: packSizes.hasGtin
             },
 
         ]
@@ -506,7 +506,7 @@ annotate service.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'What is the name of your business',
-                Value: supplier.description
+                Value: supplierID
             },
             {
                 $Type: 'UI.DataField',
@@ -653,33 +653,27 @@ annotate service.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Select the applicable pack sizes that your product can be sold as',
-                Value: packSellUnitEach
+                Value: packSizes.size
             },
 
-            // Carton/Case Size
+              // Carton/Case Size
             {
                 $Type: 'UI.DataField',
                 Label: 'Carton / Case Size',
-                Value: cartonCaseSize
+                Value: packSizes.size
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: packSizes.hasGtin,
+                Label: 'Does your product have a GTIN (Barcode)?',
             },
 
             // GTIN inputs for each pack type
             {
                 $Type: 'UI.DataField',
-                Label: 'Please provide the GTIN (Barcode) of the lowest sellable unit',
-                Value: gtinEach
+                Label: 'Please provide the GTIN (Barcode) ',
+                Value: packSizes.gtin
             },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Please provide the GTIN (Barcode) of the Multipack',
-                Value: gtinMultipack
-            },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Please provide the GTIN (Barcode) of the Carton/Case',
-                Value: gtinCarton
-            }
-
         ]
     },
     UI.FieldGroup #pricingPromoDetailReview: {
@@ -1116,7 +1110,7 @@ annotate service.Submissions with {
   };
 
   // Action Required dropdown
-   actionRequired@Common: {
+   actionRequired @Common: {
     ValueListWithFixedValues : true,
     ValueList : {
       $Type          : 'Common.ValueListType',
@@ -1133,21 +1127,21 @@ annotate service.Submissions with {
   };
 
   // Workstream dropdown
-  Workstream @Common: {
-    ValueListWithFixedValues : true,
-    ValueList : {
-      $Type          : 'Common.ValueListType',
-      Label          : 'Workstream',
-      CollectionPath : 'ProductSubmissions',
-      Parameters     : [
-        {
-          $Type             : 'Common.ValueListParameterInOut',
-          LocalDataProperty : Workstream,
-          ValueListProperty : 'Workstream'
-        }
-      ]
-    }
-  };
+//   Workstream @Common: {
+//     ValueListWithFixedValues : true,
+//     ValueList : {
+//       $Type          : 'Common.ValueListType',
+//       Label          : 'Workstream',
+//       CollectionPath : 'ProductSubmissions',
+//       Parameters     : [
+//         {
+//           $Type             : 'Common.ValueListParameterInOut',
+//           LocalDataProperty : Workstream,
+//           ValueListProperty : 'Workstream'
+//         }
+//       ]
+//     }
+//   };
 };
 
 
@@ -1158,7 +1152,7 @@ annotate service.Submissions with {
         category @(
         Common.Label : 'Category',
         );
-         subCategory@(
+         subCategory @(
         Common.Label : 'Sub Category',
         );
          status @(
@@ -1711,7 +1705,7 @@ annotate service.Submissions with @(
 
   UI.DataPoint #HdrLastUpdated : {
     Title : 'Last Updated',
-    Value : dateCreated
+    Value : modifiedAt
   },
 );
 
