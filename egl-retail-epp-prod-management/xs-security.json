@@ -3,56 +3,28 @@
   "tenant-mode": "shared",
   "scopes": [
     {
-      "name": "Submission.ReadByVendor",
+      "name": "$XSAPPNAME.Submission.ReadByVendor",
       "description": "Read submissions for a vendor"
     },
     {
-      "name": "Submission.CreateByVendor",
+      "name": "$XSAPPNAME.Submission.CreateByVendor",
       "description": "Create submission for vendor"
     },
     {
-      "name": "Submission.SubmitByVendor",
+      "name": "$XSAPPNAME.Submission.SubmitByVendor",
       "description": "Submit new product"
     },
     {
-      "name": "Submission.UpdateByVendor",
+      "name": "$XSAPPNAME.Submission.UpdateByVendor",
       "description": "Edit vendor submissions"
     },
     {
-      "name": "Submission.DisplayAll",
+      "name": "$XSAPPNAME.Submission.DisplayAll",
       "description": "Internal: Display all submissions"
     },
     {
-      "name": "Submission.EditAll",
+      "name": "$XSAPPNAME.Submission.EditAll",
       "description": "Internal: Edit all submissions"
-    },
-    {
-      "name": "SubmissionRequest.Send",
-      "description": "Send submission requests"
-    },
-    {
-      "name": "SubmissionRequestHistory.View",
-      "description": "View submission request history"
-    },
-    {
-      "name": "DataExport.Create",
-      "description": "Internal: Create Data Export files"
-    },
-    {
-      "name": "$XSAPPNAME.Submission.CreateByVendor",
-      "description": "Submission.CreateByVendor"
-    },
-    {
-      "name": "$XSAPPNAME.Submission.SubmitByVendor",
-      "description": "Submission.SubmitByVendor"
-    },
-    {
-      "name": "$XSAPPNAME.Submission.ReadByVendor",
-      "description": "Submission.ReadByVendor"
-    },
-    {
-      "name": "$XSAPPNAME.Submission.UpdateByVendor",
-      "description": "Submission.UpdateByVendor"
     }
   ],
   "role-templates": [
@@ -112,8 +84,7 @@
       "description": "ESP admin",
       "scope-references": [
         "Submission.DisplayAll",
-        "Submission.EditAll",
-        "DataExport.Create"
+        "Submission.EditAll"
       ]
     }
   ],
@@ -121,5 +92,6 @@
     "token-validity": 900,
     "refresh-token-validity": 2592000
   },
-  "attributes": []
+  "attributes": [],
+  "authorities-inheritance": false
 }
