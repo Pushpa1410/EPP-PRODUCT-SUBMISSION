@@ -138,7 +138,7 @@ entity Submissions:managed{
         wineVarietal       : String @mandatory;
         wineVintage        : String @mandatory;
         stateFieldControl  : Integer;
-        Progress           : Integer;
+        Progress           : Integer;       
 }
 
 entity CostDetails:managed {
@@ -179,7 +179,7 @@ entity PackSizes: managed{
     key packSizeID    : UUID;
     // key submissionID  : UUID;
         submission    : Association to Submissions not null;
-                           
+        productType   : String;                     
         gtin          : String;
         hasGtin       : Boolean;
         height        : Integer  @mandatory;

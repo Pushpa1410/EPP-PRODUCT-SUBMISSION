@@ -297,18 +297,12 @@ annotate SubmitSinglesrv.Submissions @(
                 $Type: 'UI.DataField',
                 Label: 'What type of Container does your product come in?',
                 Value: containerType
-            },
-            // Pack selectors (EACH / MULTIPACK) — code lists
-            {
-                $Type: 'UI.DataField',
-                Label: 'Select the applicable pack sizes that your product can be sold as. (MULTIPACK)',
-                Value: packSizes.size //not defined field name
-            },
-            {
-                $Type: 'UI.DataField',
-                Label: 'Multipack Size',
-                Value: packSizes.size
-            },
+            },  
+            // {
+            //     $Type: 'UI.DataField',
+            //     Label: 'Multipack Size',
+            //     Value: packSizes.size
+            // },
 
             // Standard drinks (informational / computed)
             {
@@ -321,7 +315,7 @@ annotate SubmitSinglesrv.Submissions @(
             {
                 $Type: 'UI.DataField',
                 Label: 'Select the applicable pack sizes that your product can be sold as',
-                Value: packSizes.size
+                Value: packSizes.productType //multi each and carton
             },
 
             // Carton/Case Size
@@ -1046,7 +1040,7 @@ annotate SubmitSinglesrv.PackSizes with @(
 
         {
             $Type: 'UI.DataField',
-            Value: submission.productType,
+            Value:  productType,
             Label: 'Product Type'
         },
         {
@@ -1149,7 +1143,7 @@ annotate SubmitSinglesrv.costDetails with @(
     UI.LineItem #CostDetailsTbl      : [
         {
             $Type: 'UI.DataField',
-            Value: stateID,
+            Value: costState,
             Label: 'State',
         },
         {
@@ -1336,25 +1330,59 @@ annotate SubmitSinglesrv.Submissions with {
     ]};
 };
 
-annotate SubmitSinglesrv.Submissions with {
-    subCategory @(
-        Common.ValueList               : {
-            $Type                       : 'Common.ValueListType',
-            CollectionPath              : 'SubCategories',
-            Parameters                  : [{
-                $Type            : 'Common.ValueListParameterInOut',
-                LocalDataProperty: subCategory,
-                ValueListProperty: 'subCategoryDescription',
-            },
+// annotate SubmitSinglesrv.Submissions with {
+//     subCategory @(
+//         Common.ValueList               : {
+//             $Type                       : 'Common.ValueListType',
+//             CollectionPath              : 'SubCategories',
+//             Parameters                  : [{
+//                 $Type            : 'Common.ValueListParameterInOut',
+//                 LocalDataProperty: subCategory,
+//                 ValueListProperty: 'subCategoryDescription',
+//             },
 
-            ],
-            Label                       : 'Sub Category',
-            PresentationVariantQualifier: 'vh_Product_subCategory',
+//             ],
+//             Label                       : 'Sub Category',
+//             PresentationVariantQualifier: 'vh_Product_subCategory',
+//         },
+//         Common.ValueListWithFixedValues: true,
+//         Common.FieldControl            : #Mandatory,
+//     )
+// };
+
+
+annotate SubmitSinglesrv.Submissions with {
+  subCategory @(
+    Common.ValueList: {
+      $Type         : 'Common.ValueListType',
+      CollectionPath: 'SubCategories',
+      Parameters    : [
+        // filter SubCategories by the selected Category code in Submissions.category
+        {
+          $Type            : 'Common.ValueListParameterIn',
+          LocalDataProperty: category,            // local field in Submissions
+          ValueListProperty: 'categoryCode'       // field in SubCategories
         },
-        Common.ValueListWithFixedValues: true,
-        Common.FieldControl            : #Mandatory,
-    )
+        // write the selected subcategory code into Submissions.subCategory
+        {
+          $Type            : 'Common.ValueListParameterOut',
+          LocalDataProperty: subCategory,
+          ValueListProperty: 'subCategoryCode'
+        },
+        // show description in VH result list
+        {
+          $Type            : 'Common.ValueListParameterDisplayOnly',
+          ValueListProperty: 'subCategoryDescription'
+        }
+      ],
+      Label                       : 'Sub Category',
+      PresentationVariantQualifier: 'vh_Product_subCategory' // optional; keep if used
+    },
+    Common.ValueListWithFixedValues: true,
+    Common.FieldControl            : #Mandatory
+  );
 };
+
 
 annotate SubmitSinglesrv.SubCategories with @(UI.PresentationVariant #vh_Product_subCategory: {
     $Type    : 'UI.PresentationVariantType',
@@ -1372,22 +1400,49 @@ annotate SubmitSinglesrv.SubCategories with {
     )
 };
 
+// annotate SubmitSinglesrv.Submissions with {
+//     category @(
+//         Common.ValueList               : {
+//             $Type         : 'Common.ValueListType',
+//             CollectionPath: 'Categories',
+//             Parameters    : [{
+//                 $Type            : 'Common.ValueListParameterInOut',
+//                 LocalDataProperty: category,
+//                 ValueListProperty: 'categoryDescription',
+//             }, ],
+//             Label         : 'Category',
+//         },
+//         Common.ValueListWithFixedValues: true,
+//         Common.FieldControl            : #Mandatory,
+//     )
+// };
+
+
 annotate SubmitSinglesrv.Submissions with {
-    category @(
-        Common.ValueList               : {
-            $Type         : 'Common.ValueListType',
-            CollectionPath: 'Categories',
-            Parameters    : [{
-                $Type            : 'Common.ValueListParameterInOut',
-                LocalDataProperty: category,
-                ValueListProperty: 'categoryDescription',
-            }, ],
-            Label         : 'Category',
+  category @(
+    Common.ValueList: {
+      $Type         : 'Common.ValueListType',
+      CollectionPath: 'Categories',
+      Parameters    : [
+        // write the selected category code into Submissions.category
+        {
+          $Type            : 'Common.ValueListParameterOut',
+          LocalDataProperty: category,
+          ValueListProperty: 'categoryCode'
         },
-        Common.ValueListWithFixedValues: true,
-        Common.FieldControl            : #Mandatory,
-    )
+        // show description in the VH result list
+        {
+          $Type            : 'Common.ValueListParameterDisplayOnly',
+          ValueListProperty: 'categoryDescription'
+        }
+      ],
+      Label: 'Category'
+    },
+    Common.ValueListWithFixedValues: true,
+    Common.FieldControl            : #Mandatory
+  );
 };
+
 
 annotate SubmitSinglesrv.Categories with {
     categoryCode @(
@@ -1463,7 +1518,7 @@ annotate SubmitSinglesrv.Submissions with {
             Parameters    : [{
                 $Type            : 'Common.ValueListParameterInOut',
                 LocalDataProperty: segment,
-                ValueListProperty: 'segmentCode',
+                ValueListProperty: 'segmentDescription',
             }, ],
             Label         : 'Segment',
         },
@@ -1484,7 +1539,7 @@ annotate SubmitSinglesrv.Submissions with {
             Parameters    : [{
                 $Type            : 'Common.ValueListParameterInOut',
                 LocalDataProperty: wineVintage,
-                ValueListProperty: 'vintageCode',
+                ValueListProperty: 'vintageDescription',
             }, ],
             Label         : 'Vintage',
         },
@@ -1522,7 +1577,7 @@ annotate SubmitSinglesrv.Submissions with {
             Parameters    : [{
                 $Type            : 'Common.ValueListParameterInOut',
                 LocalDataProperty: wineVarietal,
-                ValueListProperty: 'wineVarietalCode',
+                ValueListProperty: 'wineVarietalDescription',
             }, ],
             Label         : 'Wine Varietal',
         },
@@ -1809,3 +1864,20 @@ annotate SubmitSinglesrv.ProductComponent with {
         Common.Text.@UI.TextArrangement: #TextOnly,
     )
 };
+annotate SubmitSinglesrv.PackSizes with {
+    productType @(
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'ProductComponent',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : productType,
+                    ValueListProperty : 'productComponentDesc',
+                },
+            ],
+            Label : 'Pack Size',
+        },
+        Common.ValueListWithFixedValues : true,
+)};
+

@@ -265,6 +265,7 @@ sap.ui.define([
 
       } else if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
         oMM.removeAllMessages();
+       
         const sValue1 = oCtx.getProperty("productDescription");
         const sValue2 = oCtx.getProperty("category");
         const sValue3 = oCtx.getProperty("subCategory");
@@ -626,6 +627,7 @@ sap.ui.define([
         var lbl = "Step 7 — Cost Details";
       } if (sCurrentKey === "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails") {
         var lbl = "Step 8 — Container Deposit Scheme";
+        debugger;
       }
 
       const oCtx = oView.getBindingContext();
@@ -990,11 +992,11 @@ sap.ui.define([
       var oSubmitButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::SubmitId");
       if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::AdditionalProductDetail" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::CostDetails" || sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::ContainerDepositScheme") {
 
-        oSubmitButton.setVisible(true);  // Show button
+        oSubmitButton.setVisible(false);  // Show button
       }
-      else {
-        oSubmitButton.setVisible(false); // Hide button
-      }
+      // else {
+      //   oSubmitButton.setVisible(false); // Hide button
+      // }
       var oBackButton = sap.ui.getCore().byId("esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FooterBar::CustomAction::BtnBack");
 
       if (sCurrentKey == "esp.productsubmission.submitsingleprd::SubmissionsObjectPage--fe::FacetSection::productDetails") {
@@ -1052,12 +1054,8 @@ sap.ui.define([
               var oView = this._view || (typeof this.getView === "function" && this.getView());      // FE controller extension
               const oCtx = oView.getBindingContext();  // V4 Context
 
-              try {
-                // ✅ V4 way: set on the context, not the model
+              try {        
                 await oCtx.setProperty("status", "Submitted");
-                // Alternative: await oCtx.update({ status: "Submitted" });
-
-                // Then trigger FE save (handles draft save/activate)
                 await this._controller._saveDocument();
 
                 sap.m.MessageToast.show("Product Submitted Sucessfully");
@@ -1244,7 +1242,10 @@ sap.ui.define([
         stack.push.apply(stack, kids);
       }
       return null;
-    }
+    },
+
+
+
 
   };
 });
